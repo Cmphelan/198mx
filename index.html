@@ -92,11 +92,11 @@ body.xb::after{content:'';position:fixed;inset:0;pointer-events:none;background:
 #map{position:absolute;right:16px;top:60px;width:150px;height:150px}
 #spd{position:absolute;right:22px;bottom:18px;text-align:right;font-weight:900;font-style:italic;font-size:72px;line-height:.85}
 #spd small{display:block;font-size:20px;font-style:normal;font-weight:700}
-#pre{position:absolute;left:50%;top:calc(104px + var(--st));width:200px;height:9px;margin-left:-100px;background:#0007;opacity:0;transition:opacity .15s}
+#pre{position:absolute;left:50%;top:calc(116px + var(--st));width:200px;height:9px;margin-left:-100px;background:#0007;opacity:0;transition:opacity .15s}
 #preT{position:absolute;left:-60px;right:-60px;top:13px;text-align:center;font:italic 800 18px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
 #pre i{display:block;height:100%;width:0;background:var(--y)}
-#big{position:absolute;left:0;right:0;top:calc(44px + var(--st));text-align:center;font:italic 900 clamp(28px,4.4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
-#pop{position:absolute;left:0;right:0;top:calc(12px + var(--st));padding:0 31%;text-align:center;font:italic 800 clamp(16px,2.1vw,26px)/1.1 "Barlow Condensed",Impact,sans-serif;color:var(--y);transition:opacity .25s;opacity:0}
+#big{position:absolute;left:0;right:0;top:calc(54px + var(--st));text-align:center;font:italic 900 clamp(28px,4.4vw,54px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+#pop{position:absolute;left:0;right:0;top:calc(12px + var(--st));padding:0 29%;text-align:center;font:italic 800 clamp(21px,2.7vw,34px)/1.05 "Barlow Condensed",Impact,sans-serif;color:var(--y);transition:opacity .25s;opacity:0}
 #edit{position:fixed;left:50%;top:calc(10px + var(--st));transform:translateX(-50%);width:min(340px,42vw);background:#17181bf5;border:1px solid #ffffff26;border-radius:12px;color:#fff;padding:8px 14px 10px;font-weight:600;font-size:15px;z-index:3;text-align:center}#edit label{display:flex;align-items:center;gap:10px;margin:4px 0 6px}#edit input{flex:1;min-width:0;height:32px;accent-color:var(--r)}#edit .acts{margin:0!important}#edit .acts button{min-height:42px;font-size:19px}
 body.edit #hud,body.edit #top,body.edit #tut{visibility:hidden}body.edit .tb,body.edit #dp{outline:2px dashed #fff;outline-offset:3px;border-radius:50%}body.edit .sel{outline:4px solid var(--y)!important}
 #top{z-index:2;position:fixed;right:14px;top:10px;display:flex;gap:6px}
@@ -122,8 +122,8 @@ body.edit #hud,body.edit #top,body.edit #tut{visibility:hidden}body.edit .tb,bod
 @media(max-height:480px){#map{width:96px;height:96px}#board{display:none}#pos{font-size:54px}#lap{top:66px}}
 @media(max-width:640px){#map{width:96px;height:96px}#board{display:none}#spd{font-size:48px}}
 .touch #map{top:calc(8px + var(--st));right:calc(74px + var(--sr));width:88px;height:88px}.touch #spd{bottom:auto;right:calc(20px + var(--sr));top:calc(62px + var(--st));font-size:44px}
-.touch #pos{left:calc(20px + var(--sl))}.touch #lap{left:calc(22px + var(--sl))}.touch #top{right:calc(14px + var(--sr));top:calc(10px + var(--st))}.touch #pre{top:calc(62px + var(--st));width:150px;margin-left:-75px}
-@media(max-height:400px){.touch #pos{font-size:42px;top:calc(8px + var(--st))}.touch #pos small{font-size:22px}.touch #lap{font-size:18px;top:calc(48px + var(--st))}.touch #top{top:calc(6px + var(--st))}.touch #map{width:76px;height:76px;right:calc(70px + var(--sr))}.touch #spd{top:calc(58px + var(--st));font-size:32px}.touch #spd small{font-size:14px}.touch #big{font-size:26px;top:calc(31px + var(--st))}.touch #pop{font-size:18px;top:calc(9px + var(--st))}}
+.touch #pos{left:calc(20px + var(--sl))}.touch #lap{left:calc(22px + var(--sl))}.touch #top{right:calc(14px + var(--sr));top:calc(10px + var(--st))}.touch #pre{top:calc(72px + var(--st));width:150px;margin-left:-75px}
+@media(max-height:400px){.touch #pos{font-size:42px;top:calc(8px + var(--st))}.touch #pos small{font-size:22px}.touch #lap{font-size:18px;top:calc(48px + var(--st))}.touch #top{top:calc(6px + var(--st))}.touch #map{width:76px;height:76px;right:calc(70px + var(--sr))}.touch #spd{top:calc(58px + var(--st));font-size:32px}.touch #spd small{font-size:14px}}
 </style>
 <div id="hud" hidden>
   <div id="pos" class="num"></div><div id="lap" class="num"></div><div id="board"></div>
@@ -152,6 +152,7 @@ body.edit #hud,body.edit #top,body.edit #tut{visibility:hidden}body.edit .tb,bod
 @media(max-height:400px){.sheet{padding:6px 16px}.sheet>div{padding:11px 20px 13px}.sheet h2{font-size:28px;margin-bottom:6px}.sheet table{font-size:15px;line-height:1.02}.sheet td{padding:1px 8px}.sheet p{margin:4px 0;font-size:14px;line-height:1.25}.opt{gap:5px 18px}.opt .seg button{min-height:38px}.acts{margin-top:9px!important}.acts button{min-height:42px!important}}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#0e0f11;color:#fff;text-align:center;z-index:6}
 #load p{font:600 17px Barlow,sans-serif;margin:16px 20px 0;color:#ffffffc4}#load i{display:block;width:180px;height:4px;border-radius:2px;margin:18px auto 0;background:linear-gradient(90deg,#ffffff22 0 35%,var(--y) 35% 65%,#ffffff22 65%) 0/300% 100%;animation:ld 1.1s linear infinite}@keyframes ld{from{background-position:100% 0}to{background-position:-50% 0}}
+@media(max-height:460px){.touch #big{font-size:32px;top:calc(34px + var(--st))}.touch #pop{font-size:23px;top:calc(9px + var(--st))}}
 </style>
 <style>
 #bld{position:fixed;inset:0;pointer-events:none}#bld>*{position:absolute;pointer-events:auto}
@@ -220,7 +221,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-01k';
+const VER='2027-01-01l';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -931,7 +932,7 @@ function step(b,dt){
     const yr=b.stB*Math.min(2.5,gr/Math.max(sp,3.5))*clamp(sp/3.5)*(vf<0?-1:1)*(I.brake&&sp>6?1.18:1)*(b.wh>.1?.6:b.ls<-.5?1.07:1);b.yaw-=yr*dt;
     const ns=Math.sin(b.yaw),nc=Math.cos(b.yaw);
     // re-split velocity against the new heading, tyres pull it back in line
-    const vx=sl*vf+co*vl,vz=co*vf-sl*vl;let f2=vx*ns+vz*nc,l2=vx*nc-vz*ns;const grip=(on?7.5:4.2)*(I.brake?.55:1),l3=l2*Math.exp(-grip*dt);f2=Math.sign(f2)*Math.min(Math.abs(f2)+(I.gas?.5:.28)*(Math.abs(l2)-Math.abs(l3)),Math.sqrt(Math.max(0,vf*vf+vl*vl-l3*l3)));/* a turn never adds speed, and off the gas it costs some */b.slide=l3;b.vx=ns*f2+nc*l3;b.vz=nc*f2-ns*l3;vf=f2;
+    const vx=sl*vf+co*vl,vz=co*vf-sl*vl;let f2=vx*ns+vz*nc,l2=vx*nc-vz*ns;const grip=(on?7.5:4.2)*(I.brake?.55:1),l3=l2*Math.exp(-grip*dt);f2=Math.sign(f2)*Math.min(Math.abs(f2)+(I.gas?.5:.2)*(Math.abs(l2)-Math.abs(l3)),Math.sqrt(Math.max(0,vf*vf+vl*vl-l3*l3)));/* a turn never adds speed, and off the gas it costs some */b.slide=l3;b.vx=ns*f2+nc*l3;b.vz=nc*f2-ns*l3;vf=f2;
     {const t=V0===VE.atv?-b.sl*.9-yr*.06:clamp(Math.atan(yr*sp/13)*.95,-.9,.9);b.rlv=(b.rlv||0)+((t-b.roll)*(V0===VE.atv?120:62)-b.rlv*(V0===VE.atv?20:13.5))*dt;b.roll+=b.rlv*dt};b.pitch=damp(b.pitch,Math.atan(b.gp)+(V0===VE.atv?0:clamp(a/90,-.05,.08)),26,dt);b.pv=0;b.whip=damp(b.whip,0,9,dt);
     // preload: lean back on the run-up to squash the suspension, flick forward on the face to spring off the lip
     const ft=k.feat(b.idx);{const v=Math.hypot(b.vx,b.vz),c=b.vk||1,up=ft&&ft.u>ft.lip*.25&&ft.u<ft.lip+1&&v>8&&b.gp>.1,g=HANG;carry(b,up?Math.min(c,lerp(1,g,ss(.25,1,ft.u/ft.lip))):c+(1-c)*(1-Math.exp(-2.4*dt)))}b.ldz=sp>5&&((ft&&ft.u<ft.lip)||b.gp>.12);
@@ -995,13 +996,13 @@ function land(b,im,ga,v){
   if(sh){const f=b.isMe?.84:.88;b.vx*=f;b.vz*=f;b.cv-=1.6}
   b.pitch=wrap(b.pitch);const hard=Math.max(0,im-(b.isMe?9:12.9));if(hard>0){const f=Math.max(.6,1-hard*.045);b.vx*=f;b.vz*=f}
   puff(b.x,b.y+.1,b.z,im>5?10:4,1.6);
-  if(b.isMe){if(sh){pop(b.pop?'Came up short! More speed':'Came up short! Preload the big ones');snd.thud(.9);shake=.4}snd.thud(clamp(im/16)*.7);shake=Math.max(shake,clamp((im-4)/22)*.35)}
+  if(b.isMe){if(sh){pop(b.pop?'Came up short! More speed':'Came up short! Preload it');snd.thud(.9);shake=.4}snd.thud(clamp(im/16)*.7);shake=Math.max(shake,clamp((im-4)/22)*.35)}
   if(!b.ghost||b.isMe){
     let p=0,nm=[];const fl=Math.round(Math.abs(b.flip)/6.2832);if(fl){p+=fl*600*(fl>1?1.5:1);nm.push((fl>1?['','','Double ','Triple '][Math.min(3,fl)]:'')+(b.flip>0?'Backflip':'Front flip'))}
     for(const q in b.trs)if(b.trs[q]>.06){p+=TK[q].p+b.trs[q]*420;nm.push(TK[q].n)}if(b.maxW>.45){const g=b.maxW>1.15;p+=g?300:150;nm.push(g?'Big whip':'Whip')}
     const at=b.airT;if(nm.length>1)p*=1+.35*(nm.length-1);if(nm.length){p=Math.round(p/10)*10;const cl=im<5&&Math.abs(pd)<.3;if(cl)p=Math.round(p*1.25/10)*10;award(b,p,nm.join(' + ')+(cl?', clean landing':''));if(b.isMe)snd.cheer(.5)}
     else if(b.tk&&b.tk.nm==='rh'&&W.k.hops(b.tk.id,b.idx)>1){const h=W.k.hops(b.tk.id,b.idx);award(b,h>3?250:h>2?150:50,h>3?'Quadded it!':h>2?'Tripled it!':'Doubled it!')}
-    else if(rough&&!sh&&b.isMe)pop(b.tk&&!b.pop?'Came up short! Preload the jump':'Rough landing! Level out first');
+    else if(rough&&!sh&&b.isMe)pop(b.tk&&!b.pop?'Came up short! Preload it':'Rough landing! Level out first');
     else if(b.air>1.15&&!sh)award(b,100,'Big air '+b.air.toFixed(1)+' s');
     if(b.isMe&&im<4.5&&Math.abs(pd)<.25&&b.air>.6){const s=Math.sin(b.yaw),c=Math.cos(b.yaw);b.vx+=s*1.1;b.vz+=c*1.1}
     if(tut&&b.isMe)tutLand(b,fl)}
