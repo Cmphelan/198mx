@@ -7,4 +7,4 @@ export function connect(code,max,cb,urls){
   room.onPeerJoin(({peerId:i})=>{if(on.has(i))return;on.add(i);cb.join(i)});
   room.onPeerLeave(({peerId:i})=>{if(on.delete(i))cb.leave(i)});
   room.onError(e=>cb.error(e.code));
-  return{send:(d,i)=>{if(on.has(i))m.send(d,{target:i}).catch(()=>{})},state:(f,i)=>{if(!on.has(i)||busy[i]>2)return;busy[i]=(busy[i]||0)+1;s.send(f,{target:i}).catch(()=>{}).finally(()=>busy[i]--)},close:()=>{on.clear();room.leave()}}}
+  return{send:(d,i)=>{if(on.has(i))m.send(d,{target:i}).catch(()=>{})},state:(f,i)=>{if(!on.has(i)||busy[i]>2)return;busy[i]=(busy[i]||0)+1;s.send(f,{target:i}).catch(()=>{}).finally(()=>busy[i]--)},close:()=>{on.clear();return room.leave()}}}

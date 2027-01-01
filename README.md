@@ -34,7 +34,7 @@ Earn money for the bike shop with race prizes and by landing tricks, wheelies an
 
 ## Race friends
 
-Up to six people can race, each on their own device. On the **Race** tab pick **Race friends**. One person taps **Start a race** and gets a five-character code, the others type it in or open the link. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
+Up to six people can race, each on their own device. On the **Race** tab pick **Race friends**. One person taps **Start a race** and gets an eight-character code that lasts until the game is closed. The others type it in or open the link, and the host lets each person in or turns them away. Friends see a nickname from a built-in list, never typed text. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
 
 The devices find each other through free public Nostr relays (the message is encrypted with the code), then talk directly over WebRTC. There is no server and no account. Google's and Cloudflare's public STUN servers help them connect. On some strict networks a direct connection is not possible; the same Wi-Fi is the safest choice. The player who starts the race runs the pack, and each device runs its own rider.
 
