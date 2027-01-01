@@ -2,7 +2,7 @@
 
 ![198MX logo](logo.svg)
 
-An original 3D motocross racing game for the browser. Race dirt bikes or quads against Bandito Buritto and six other rivals on nine tracks, five outdoor and four supercross, over 1, 2, 3, 5, 7 or 10 laps. Hit big jumps, do tricks, kick rivals off their bikes and spend your prize money in the bike shop.
+An original 3D motocross racing game for the browser. Race dirt bikes or quads against Bandito Buritto and six other rivals on nine tracks, five outdoor and four supercross, over 1, 2, 3, 5, 7 or 10 laps. Hit big jumps, do tricks, kick rivals off their bikes, and go for the win, the most points, or both.
 
 ## Play
 
@@ -29,7 +29,7 @@ On an iPhone or iPad, tap the pause button, then **Move and resize**, to drag th
 
 For full screen on an iPhone, open the play link in Safari, tap Share, then **Add to Home Screen**, leave **Open as Web App** on, and start the game from its new icon. The Home Screen app keeps its own save, separate from Safari's.
 
-Earn money for the bike shop with race prizes and by landing tricks, wheelies and kicks. Colours are free. Money and upgrades are saved in the browser that you play in.
+Every race has two winners: the rider who finishes first, and the rider with the most points. Tricks, whips, flips, wheelies, big air, rhythm combos and kicks score points. All bikes and quads ride the same, and **My bike** changes how yours looks. Wins and best scores are saved in the browser that you play in.
 
 ## Race friends
 
