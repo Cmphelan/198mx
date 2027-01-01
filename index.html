@@ -64,6 +64,10 @@ body.xb::after{content:'';position:fixed;inset:0;pointer-events:none;background:
 @media(orientation:portrait){#menu{background:linear-gradient(0deg,#0b0c0ef2 0,#0b0c0ed9 48%,#0b0c0e00 72%)}#menu header{flex-wrap:wrap;gap:0 12px}#tabs{order:5;flex:1 0 100%;margin:0}#cash{margin-left:auto}#pane{width:100%;align-self:end;max-height:calc(var(--vh)*56);padding-bottom:110px}#go{left:20px}}
 /* race look: slanted tiles, photo cards */
 #tabs button,#menu .seg button,#go,#cash{font-style:italic}#tabs button{font-weight:800;letter-spacing:.01em;text-shadow:0 1px 6px #000a}#tabs button.on{color:var(--y);border-bottom-color:#0000}#tabs button.on::after{content:'';display:block;height:4px;margin:3px 2px 0;background:var(--y);transform:skewX(-24deg)}
+/* Excitebike on the menu: the same size as the others, in the blocky colours of an old game */
+#tabs #tabXb{text-shadow:none;letter-spacing:.03em}#tabXb i{font-style:inherit;display:inline-block;color:#fcb800;text-shadow:1px 1px 0 #a81000,2px 2px 0 #000}#tabXb i:nth-child(4n+2){color:#f87858}#tabXb i:nth-child(4n+3){color:#3cbcfc}#tabXb i:nth-child(4n){color:#58d854}
+#tabXb i:nth-child(4n+2){text-shadow:1px 1px 0 #7c0800,2px 2px 0 #000}#tabXb i:nth-child(4n+3){text-shadow:1px 1px 0 #0000a8,2px 2px 0 #000}#tabXb i:nth-child(4n){text-shadow:1px 1px 0 #005800,2px 2px 0 #000}
+@media(prefers-reduced-motion:no-preference){#tabXb i{animation:xbHop 5s steps(2,jump-none) infinite}@keyframes xbHop{0%,3%,100%{transform:none}1.5%{transform:translateY(-3px)}}#tabXb i:nth-child(2){animation-delay:0.07s}#tabXb i:nth-child(3){animation-delay:0.14s}#tabXb i:nth-child(4){animation-delay:0.21s}#tabXb i:nth-child(5){animation-delay:0.28s}#tabXb i:nth-child(6){animation-delay:0.35s}#tabXb i:nth-child(7){animation-delay:0.42s}#tabXb i:nth-child(8){animation-delay:0.49s}#tabXb i:nth-child(9){animation-delay:0.56s}#tabXb i:nth-child(10){animation-delay:0.63s}}
 @media(orientation:portrait){#menu{background:linear-gradient(0deg,#08090bf2 0,#08090bd0 48%,#08090b00 70%),linear-gradient(180deg,#08090be0 0,#08090b00 24%)}}#menu .seg{gap:5px;padding-left:5px}#menu .seg button{border-radius:3px!important;transform:skewX(-12deg);background:#14161bd9;box-shadow:inset 0 0 0 1px #ffffff24;padding:6px 17px;font-weight:800}#menu .seg button>*{display:inline-block}#menu .seg button.on{background:linear-gradient(180deg,#ff9440,#f2640a);box-shadow:0 3px 14px #ff7a1255;color:#14120f}
 #pane h3{font-style:italic;font-weight:800;font-size:17px;color:#fff;text-shadow:0 1px 5px #000c}
 .cards{gap:9px;padding:3px 3px 3px 8px}.card{border-radius:4px;transform:skewX(-6deg);background-size:cover!important;background-position:center!important;box-shadow:inset 0 0 0 1px #ffffff30,0 6px 18px #0007;width:clamp(158px,17vw,214px)}.card>*{transform:skewX(6deg)}.card b{font-style:italic;font-weight:900;font-size:clamp(18px,2.15vw + 1px,20px);text-shadow:0 1px 5px #000d}.card small{text-shadow:0 1px 4px #000}.card svg{width:34%;height:34%;right:4px;stroke:#fff;filter:drop-shadow(0 1px 3px #000a)}
@@ -75,7 +79,7 @@ body.xb::after{content:'';position:fixed;inset:0;pointer-events:none;background:
 </style>
 <section id="menu">
   <header><h1><img src="logo.svg" alt="198MX" width="1160" height="404"></h1>
-    <nav id="tabs"><button id="tabRace" class="on">Race</button><button id="tabShop">My bike</button><button id="tabBld">Track builder</button><button id="tabHow">How to ride</button><button id="tabXb">Excitebike</button></nav>
+    <nav id="tabs"><button id="tabRace" class="on">Race</button><button id="tabShop">My bike</button><button id="tabBld">Track builder</button><button id="tabHow">How to ride</button><button id="tabXb" aria-label="Excitebike"><i>E</i><i>x</i><i>c</i><i>i</i><i>t</i><i>e</i><i>b</i><i>i</i><i>k</i><i>e</i></button></nav>
     <span id="cash" class="num"></span><button id="sndB" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4,9.5V14.5H7.5L12,18.5V5.5L7.5,9.5Z"/><path class="w" d="M15.5,9A4.2,4.2 0 0 1 15.5,15M18,6.5A7.8,7.8 0 0 1 18,17.5"/><path class="x" d="M16,9.5L21,14.5M21,9.5L16,14.5"/></svg></button>
   </header>
   <div id="pane"></div>
@@ -221,7 +225,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-01t';
+const VER='2027-01-01u';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -1024,12 +1028,21 @@ function crashStep(b,dt){b.crash-=dt;const c=b.cr,a=b.ra;const gy=W.h(b.x,b.z);c
   b.vx=c.vx;b.vz=c.vz;b.vy=0;b.gnd=1;b.air=0;if(b.crash<=0){b.crash=0;let bi=b.idx,bd=1e9;for(let d=-20;d<=30;d++){const j=(b.idx+d+W.k.n)%W.k.n,q=(b.x-W.k.x[j])**2+(b.z-W.k.z[j])**2;if(q<bd){bd=q;bi=j}}let dl=bi-b.idx;if(dl>W.k.n/2)dl-=W.k.n;if(dl<-W.k.n/2)dl+=W.k.n;b.idx=bi;b.prog+=dl;respawn(b)}}
 /* draw one rider from its state */
 const AT=[.2,.44,-.08];
+// what you see follows the ride without jerks: when the speed, height or turning changes from one moment to the next (a takeoff,
+// a landing, a ghost's next point) the picture takes a tenth of a second to go along. It never lags behind a steady movement
+const SMW=[11,20,11,14,18];
+function smooth(b,dt){const s=b.sm||={r:null,v:[0,0,0,0,0],o:[0,0,0,0,0],w:[0,0,0,0,0]},q=[b.x,b.y,b.z,b.yaw+b.whip+(b.dr||0),b.pitch+b.wh],p=s.r;s.r=q;
+  if(!p||b.crash||Math.hypot(q[0]-p[0],q[2]-p[2])>2.5||Math.abs(q[1]-p[1])>2.5||Math.abs(wrap(q[3]-p[3]))>.6){s.o.fill(0);s.w.fill(0);s.hold=1;if(!p||b.crash)s.v.fill(0)}
+  else if(dt>0)for(let i=0;i<5;i++){const d=q[i]-p[i],v=(i>2?wrap(d):d)/dt,W=SMW[i],e=Math.exp(-W*dt);if(!s.hold)s.w[i]-=v-s.v[i];s.v[i]=v;const o=s.o[i],c=s.w[i]+W*o;s.o[i]=(o+c*dt)*e;s.w[i]=(s.w[i]-W*c*dt)*e}
+  if(p&&!b.crash&&Math.hypot(q[0]-p[0],q[2]-p[2])<=2.5)s.hold=0;
+  const o=s.o,l=(i,m)=>{if(Math.abs(o[i])>m){o[i]=Math.sign(o[i])*m;s.w[i]*=.5}};l(0,.45);l(2,.45);l(1,.3);l(3,.3);l(4,.35);return o}
 function draw(b,dt){const k=b.bk,cy=.68,R0=k.root;
   {const v=Math.hypot(b.vx,b.vz),t=b.gnd&&!b.crash&&b.V!==VE.atv&&!b.wh?-clamp(b.roll*.5+(b.rlv||0)*.075,-.75,.75)*clamp((v-4)/7):0;b.dr=damp(b.dr||0,t,b.gnd?7:9,dt)}
-  R0.rotation.order='YXZ';R0.rotation.set(-b.pitch-b.wh,b.yaw+b.whip+b.dr,b.roll+(b.V===VE.atv?0:0));
-  tv.set(0,cy,0).applyQuaternion(R0.quaternion);const a=b.ab,ox=tv.x*(1-a),oy=lerp(tv.y,cy,a),oz=tv.z*(1-a);tv.set(0,-cy,0).applyQuaternion(R0.quaternion);R0.position.set(b.x+ox+tv.x,b.y+oy+tv.y+(b.crash?.18:0),b.z+oz+tv.z);
+  const so=smooth(b,dt),rootY=b.gnd?Math.max(-.02,so[1]*b.ab):so[1],bodyY=so[1]-rootY;b.dx=b.x+so[0];b.dz=b.z+so[2];b.dy=b.y+so[1];
+  R0.rotation.order='YXZ';R0.rotation.set(-b.pitch-b.wh-so[4],b.yaw+so[3]+b.whip+b.dr,b.roll+(b.V===VE.atv?0:0));
+  tv.set(0,cy,0).applyQuaternion(R0.quaternion);{const g=b.gnd?0:1,e=Math.exp(-13*dt),o=(b.pa??g)-g,c=(b.pw||0)+13*o;b.pa=g+(o+c*dt)*e;b.pw=(b.pw||0)*e-13*c*dt*e}const a=b.pa,ox=tv.x*(1-a),oy=lerp(tv.y,cy,a),oz=tv.z*(1-a);tv.set(0,-cy,0).applyQuaternion(R0.quaternion);R0.position.set(b.dx+ox+tv.x,b.y+rootY+oy+tv.y+(b.crash?.18:0),b.dz+oz+tv.z);
   if(b.wh){const A=b.V===VE.atv,z=b.wh>0?(A?-.66:-.72):(A?.66:.745),r=A?.29:b.wh>0?.335:.35,c=Math.cos(b.wh),s=Math.sin(b.wh),f=z-z*c+r*s;R0.position.x+=Math.sin(b.yaw)*f;R0.position.z+=Math.cos(b.yaw)*f;R0.position.y+=r-r*c-z*s}
-  const cp=clamp(b.comp,-.16,.05);k.body.position.y=cp;for(const w of k.wr){w.rotation.x=b.spin;w.position.y=(b.V===VE.atv?.29:.335)-cp}
+  const c0=b.comp+bodyY,cp=c0<0?-.22*Math.tanh(-c0/.22):Math.min(c0,.08);k.body.position.y=cp;for(const w of k.wr){w.rotation.x=b.spin;w.position.y=(b.V===VE.atv?.29:.335)-cp}
   for(const w of k.wf){w.rotation.x=b.spf||0;w.position.y=(b.V===VE.atv?.29:.35-.98)-cp*(b.gnd?1:0);if(b.V===VE.atv)w.rotation.order='YXZ',w.rotation.y=-b.stB*.4}
   const sl=clamp(b.slide/9,-.5,.5);k.steer.rotation.y=b.gnd?-b.stB*.22-sl*.9-b.dr*.75:clamp(-b.whip*.6,-.62,.62)*(1-b.tb);if(b.V!==VE.atv){b.stY=damp(b.stY||0,k.steer.rotation.y,18,dt);k.steer.rotation.y=b.stY}
   const vis=!(b.ghost>0&&(b.ghost*10|0)%2);R0.visible=vis;if(!b.crash)b.rd.g.visible=vis;
@@ -1263,14 +1276,16 @@ function pack(dt,me,rest,pk){
 function estimate(){const L=W.t.laps*W.k.n;for(const b of bikes)if(!b.fin)b.fin=rT*(L/Math.max(b.prog,L*.3))+.5*Math.random()}
 /* ---------- camera ---------- */
 let cp=null;const ct=V(0,0,0);let cy0=0,fov=65;
-function camera(dt){const b=me;if(!b)return;const sp=Math.hypot(b.vx,b.vz);
+function camera(dt){const b=me;if(!b)return;const v0=Math.hypot(b.vx,b.vz),sp=b.csp=damp(b.csp??v0,v0,5,dt),bx=b.dx??b.x,by=b.dy??b.y,bz=b.dz??b.z;
   if(state==='menu'||state==='load'){const a=b.yaw+2.35+Math.sin(TU.value*.16)*.75,r=tab==='shop'?2.9:3.7,wide=IW>IH;cam.fov=42;cam.clearViewOffset();const px=b.x+Math.sin(a)*r,pz=b.z+Math.cos(a)*r;cam.position.set(px,Math.max(b.y+1.15,W.h(px,pz)+.4),pz);cam.lookAt(b.x,b.y+.82,b.z);const W1=IW,H1=IH;if(wide)cam.setViewOffset(W1,H1,-W1*.255,0,W1,H1);else cam.setViewOffset(W1,H1,0,H1*.22,W1,H1);cam.updateProjectionMatrix();return}
   cam.clearViewOffset();
   const hd=b.crash?cy0:(sp>2?Math.atan2(b.vx,b.vz):b.yaw);if(!cp){cy0=b.yaw;cp=V(b.x-Math.sin(cy0)*6,b.y+3,b.z-Math.cos(cy0)*6)}
   cy0+=wrap(hd-cy0)*(1-Math.exp(-(camMode===1?7:4.6)*dt));const s=Math.sin(cy0),c=Math.cos(cy0),D0=[touchOn?3.7:4.1,2.9,8][camMode]+sp*.03,H0=[2.2,1.95,4.5][camMode];
-  let tx=b.x-s*D0,tz=b.z-c*D0,ty=b.y+H0;ty=Math.max(ty,W.h(tx,tz)+.9,W.h(b.x-s*D0*.5,b.z-c*D0*.5)+.9);
-  cp.x=tx;cp.z=tz;cp.y=damp(cp.y,ty,b.gnd?(cp.y>ty?5:8):b.vy>0?2.6:3.4,dt);cp.y=Math.max(cp.y,ty-2.6);cp.y=Math.max(cp.y,W.h(tx,tz)+.7);shake=Math.max(0,shake-dt*1.3);const k=shake*.5;
-  cam.position.set(cp.x+(Math.random()-.5)*k,cp.y+(Math.random()-.5)*k,cp.z+(Math.random()-.5)*k);ct.set(b.x+s*3,lerp(b.y,cp.y-H0,.35+.3*b.ab)+1.15,b.z+c*3);cam.lookAt(ct);fov=damp(fov,60+sp*.48,4,dt);cam.fov=fov;cam.updateProjectionMatrix()}
+  const tx=bx-s*D0,tz=bz-c*D0,ty=Math.max(by+H0,W.h(tx,tz)+.9,W.h(bx-s*D0*.5,bz-c*D0*.5)+.9);
+  // the camera rises and sinks like something heavy, and a hard landing only dips it
+  cp.x=tx;cp.z=tz;{const w=b.gnd?7:5.2;b.cw??=w;b.cw=damp(b.cw,w,4,dt);if(Math.abs(ty-cp.y)>6){cp.y=ty;cp.v=0}cp.v=(cp.v||0);/* go along with about half of the climb or drop right away, so the bike stays in the picture */const vt=clamp((ty-(cp.t??ty))/Math.max(dt,.004),-14,14);cp.t=ty;cp.f=damp(cp.f||0,vt,9,dt);const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;for(let i=0;i<n;i++){cp.v+=((ty-cp.y)*b.cw*b.cw-(cp.v-cp.f*.5)*2*b.cw)*h;cp.y+=cp.v*h}}
+  {const lo=W.h(tx,tz)+.7;if(cp.y<lo){cp.y=lo;cp.v=Math.max(0,cp.v)}}shake=Math.max(0,shake-dt*1.3);b.shS=damp(b.shS||0,shake,18,dt);const k=b.shS*.13,t=TU.value;
+  cam.position.set(cp.x+c*k*.5*Math.sin(t*41),cp.y+k*Math.sin(t*53),cp.z-s*k*.5*Math.sin(t*41));ct.set(bx+s*3,lerp(by,cp.y-H0,b.clk=damp(b.clk??.35,.35+.3*b.ab,5,dt))+1.15,bz+c*3);cam.lookAt(ct);fov=damp(fov,60+sp*.48,4,dt);cam.fov=fov;cam.updateProjectionMatrix()}
 function hud(){const o=order(),p=o.indexOf(me)+1;if(tut){$('pos').textContent='';$('lap').textContent=''}else if(mode==='free'){$('pos').textContent='';$('lap').textContent='Free ride';$('board').innerHTML=''}
   else{$('pos').innerHTML=`${p}<small>${ord(p).slice(-2)}</small>`;$('lap').innerHTML=`Lap ${clamp(me.lapN+1,1,W.t.laps)}/${W.t.laps} &nbsp; ${fmt(me.fin||rT)}`;$('board').innerHTML=o.map((b,i)=>`<div class="${b.isMe?'me2':''}">${i+1} ${esc(b.name)}</div>`).join('')}
   $('spd').innerHTML=`${Math.round(Math.hypot(me.vx,me.vz)*2.237)}<small>mph</small>`;{const q=me.boost||me.pre,ft=me.gnd&&!me.crash&&W.k.feat(me.idx),near=ft&&(ft.nm==='big'||ft.nm==='dbl'||ft.nm==='trip'||tut)&&ft.nm!=='small'&&ft.u<ft.lip&&Math.hypot(me.vx,me.vz)>8,tx=me.boost?'Preloaded!':me.pre?(ft&&ft.u>-9?(touchOn?'Let go or push up':'Let go or press Up'):'Hold'):near&&!(tut&&tut.i<4)?(touchOn?'Pull the stick down':'Hold Down'):'';$('pre').style.opacity=q>0||tx?1:0;if($('preT').textContent!==tx)$('preT').textContent=tx;$('pre').firstElementChild.style.cssText=`width:${q*100}%;background:${me.boost?'#5fd35a':'var(--y)'}`}
@@ -1466,7 +1481,10 @@ function render(dt){TU.value+=dt;for(const b of bikes){draw(b,dt);if(b.tag){b.ta
   pts.material.uniforms.k.value=R.domElement.height/(2*Math.tan(cam.fov*Math.PI/360));pstep(dt);if(kdirty){kg.attributes.position.needsUpdate=true;kdirty=0}
   {const u=FX.fin.uniforms,sp=state==='race'&&me?clamp((Math.hypot(me.vx,me.vz)-13)/14):0;u.sp.value=sp;u.ex.value=W.t.arena?1.25:1.15}
   FX.draw(W.scene,cam)}
-function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=clamp(raw,.001,.05);last=now;if(state!=='load')snd.rock(state==='menu'||state==='build');if(!W||!me||state==='load')return;
+// browsers report each frame a little early or late. Even steps, with the difference paid back slowly, look smoother
+let pA=1/60,pE=0,fLow=0,fNo=0;
+function pace(d){if(Math.abs(d-pA)>pA*.35){pA+=(d-pA)*.2;pE=0;return d}pA+=(d-pA)*.06;pE+=d-pA;const c=clamp(pE*.1,-pA*.1,pA*.1);pE-=c;return pA+c}
+function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=pace(clamp(raw,.001,.05));last=now;if(state!=='load')snd.rock(state==='menu'||state==='build');if(!W||!me||state==='load')return;
   {const t=touchOn&&IW<600&&IH>IW&&(state==='race'||state==='count');if($('turn').hidden===t)$('turn').hidden=!t;if(t){snd.quiet();return}}
   if(state==='race'||state==='count'){tick(dt);if(!me)return;if(state!=='done')snd.eng(me,state==='race'&&!me.crash)}
   else if(state==='done'&&net)tick(dt);
@@ -1474,7 +1492,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=cl
   if(popT>0&&(popT-=dt)<=0)$('pop').style.opacity=0;if(bigT>0&&(bigT-=dt)<=0)$('big').textContent='';
   hT-=dt;if(hT<0&&(state==='race'||state==='count')){hT=.1;hud()}
   // keep it smooth: lower the resolution, then the shadows, if frames run slow
-  if(document.hasFocus()&&raw<.5){fAcc+=raw;if(++fN>=70){const f=fN/fAcc;const lo=Math.min(devicePixelRatio||1,isTouch?1.4:1);if(f<45&&PR>lo){PR=Math.max(lo,PR*.88);size()}else if(f<33&&!shSlow&&PR<=lo)shSlow=1;else if(f<28&&shSlow&&PR>lo*.7){PR*=.88;size()}fAcc=fN=0}}}
+  if(document.hasFocus()&&raw<.5){fAcc+=raw;if(++fN>=70){const f=fN/fAcc;const lo=Math.min(devicePixelRatio||1,isTouch?1.4:1);/* just under 60 already looks choppy. Stop when a smaller picture doesn't help, as with a phone in low power mode */if(fLow&&f<fLow*1.04)fNo++;fLow=0;if(f<(fNo<2?55:45)&&PR>lo){fLow=f;PR=Math.max(lo,PR*.88);size()}else if(f<33&&!shSlow&&PR<=lo)shSlow=1;else if(f<28&&shSlow&&PR>lo*.7){PR*=.88;size()}fAcc=fN=0}}}
 
 /* ---------- full screen: iPhones only allow it from the Home Screen, other devices can switch right here ---------- */
 const isApp=()=>navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||!!document.fullscreenElement;
