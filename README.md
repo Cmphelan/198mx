@@ -27,7 +27,7 @@ W, A, S and D work like the arrows. **Learn the controls** on the menu opens a s
 
 On an iPhone or iPad, tap the pause button, then **Move and resize**, to drag the controls where you like and change their size.
 
-For full screen, open the play link in Safari, tap Share, then Add to Home Screen, and start it from the new icon.
+For full screen on an iPhone, open the play link in Safari, tap Share, then **Add to Home Screen**, leave **Open as Web App** on, and start the game from its new icon. The Home Screen app keeps its own save, separate from Safari's.
 
 Earn money for the bike shop with race prizes and by landing tricks, wheelies and kicks. Colours are free. Money and upgrades are saved in the browser that you play in.
 
