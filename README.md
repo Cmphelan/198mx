@@ -64,12 +64,13 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 
 - `index.html`: the 3D game and its track builder
 - `excitebike.js`: the retro side-view mode
+- `model/`: the rider, rocks, crowd and track pictures (`rider.bin` and `rocks.bin` are simple packed meshes)
 - `net.js`: built networking code, loaded only for Race friends. It is [Trystero](https://github.com/dmotz/trystero) 0.27.1 (MIT) with the small wrapper in `net-src.js`. Rebuild: `npx esbuild net-src.js --bundle --minify --format=esm --target=safari16 --outfile=net.js` after `npm i @trystero-p2p/nostr@0.27.1`
 - `logo.svg`: the logo
 - `icon-180.png`, `icon-512.png`, `manifest.webmanifest`: the tab and home screen icon
 
 ## Photo textures
 
-The ground, rock, bark and sky pictures in `tex/` are made from CC0 (public domain) photos by [Poly Haven](https://polyhaven.com/): sandstone_cracks, forrest_ground_03, rock_05, aerial_grass_rock, bark_brown_02 and winter_lake_01. Everything else is made in code.
+The ground, rock, bark and sky pictures in `tex/` are made from CC0 (public domain) photos by [Poly Haven](https://polyhaven.com/): sandstone_cracks, forrest_ground_03, rock_05, aerial_grass_rock, bark_brown_02, muddy_tracks, cliff_side and kloofendal_48d_partly_cloudy_puresky. The rocks in `model/` are scans from Poly Haven (namaqualand_boulder_02 and namaqualand_boulders_01, CC0). The rider and the crowd in `model/` are made in Blender from [MakeHuman](http://www.makehumancommunity.org/) bodies, clothes and hair (CC0); the gear, helmet and boots are our own. Everything else is made in code.
 
 When you publish a change, also change `VER` in `index.html`. Open games compare it and load the new version by themselves from the menu.
