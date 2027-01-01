@@ -18,6 +18,7 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
 | Lean forward | Up | Stick up | Stick or pad up |
 | Preload for the big jumps | Hold Down before the ramp, then let go on the face. Pressing Up there jumps higher | Same on the stick | Same on the stick |
+| Scrub: lower and faster over a jump | Q or E on the face (or double-tap Left or Right) | Swipe quickly left or right on the face, with either thumb | Bumpers |
 | Backflip | Down in the air | Stick down in the air | Down in the air |
 | Trick | F and an arrow in the air, let go before you land | Kick and the stick | X and the stick |
 | Kick a rider next to you | F | Kick | X |
@@ -59,3 +60,9 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 - `excitebike.js`: the retro side-view mode
 - `logo.svg`: the logo
 - `icon-180.png`, `icon-512.png`, `manifest.webmanifest`: the tab and home screen icon
+
+## Photo textures
+
+The ground, rock, bark and sky pictures in `tex/` are made from CC0 (public domain) photos by [Poly Haven](https://polyhaven.com/): sandstone_cracks, forrest_ground_03, rock_05, aerial_grass_rock, bark_brown_02 and winter_lake_01. Everything else is made in code.
+
+When you publish a change, also change `VER` in `index.html`. Open games compare it and load the new version by themselves from the menu.

@@ -18,7 +18,7 @@ export function make(C){
   const{S,save,K,tch,$,riv,isTouch,edit}=C,X=S.xb||={tracks:[],best:{}};X.tracks||=[];X.best||={};
   const cv=document.createElement('canvas');cv.id='xb';document.body.insertBefore(cv,$('touch'));const g=cv.getContext('2d');
   let W=320,H=220,sc=2,on=false,scr='title',sel=0,hits=[],t=0,last=0,T=null,me=null,rs=[],cam=0,camZ=0,cnt=0,time=0,LAPS=2,solo=false,trk=null,msg='',msgT=0,bcur=0,bslot=0,bback=false,res=null,paused=false,prs=null;
-  const size=()=>{const d=Math.min(3,devicePixelRatio||1),w=innerWidth*d,h=innerHeight*d;sc=Math.max(1,Math.floor(Math.min(h/212,w/320)));W=Math.ceil(w/sc);H=Math.ceil(h/sc);cv.width=W;cv.height=H;cv.style.width=W*sc/d+'px';cv.style.height=H*sc/d+'px'};
+  const size=()=>{const d=Math.min(3,devicePixelRatio||1),w=document.body.clientWidth*d,h=document.body.clientHeight*d;sc=Math.max(1,Math.floor(Math.min(h/212,w/320)));W=Math.ceil(w/sc);H=Math.ceil(h/sc);cv.width=W;cv.height=H;cv.style.width=W*sc/d+'px';cv.style.height=H*sc/d+'px'};
   addEventListener('resize',()=>on&&size());
   const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0)};
   function text(s,x,y,c='#fff',k=1,al=0,sh='#000'){s=String(s).toUpperCase();const w=s.length*6*k-k;x=Math.round(al===1?x-w/2:al===2?x-w:x);y=Math.round(y);for(const[o,col]of sh?[[k,sh],[0,c]]:[[0,c]]){g.fillStyle=col;let X0=x+o;for(const ch of s){const q=F5[ch];if(q)for(let r=0;r<7;r++){const b=parseInt(q[r],32);for(let i=0;i<5;i++)if(b>>4-i&1)g.fillRect(X0+i*k,y+o+r*k,k,k)}X0+=6*k}}return w}
