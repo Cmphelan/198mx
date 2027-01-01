@@ -6,7 +6,7 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 
 ## Play
 
-**[Play it in your browser](https://cmphelan.github.io/roost-riders/)**, on a phone, tablet or computer. On a phone, turn it sideways for the best view.
+**[Play it in your browser](https://cmphelan.github.io/198mx/)**, on a phone, tablet or computer. On a phone, turn it sideways for the best view.
 
 ## Controls
 
