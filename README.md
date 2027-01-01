@@ -37,13 +37,17 @@ On the **Race** tab pick **Multiplayer**, then choose how to race.
 
 ### Race ghosts
 
-Ride one lap of any built-in track. The game records your best lap, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. Your best laps are saved in the browser that you play in.
+There is a new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. **Last week** shows who won.
+
+To race friends' ghosts, tap **Friends group** and make a group, then send the invite link or the ten-character code. The leaderboard shows everyone's best lap and points for the week, and you can race up to three ghosts at once, whether or not those friends are online.
+
+The group's rider names, bike colours, lap times, points and recorded laps are stored in an online database (Supabase). There is no account, email or password. Only people with the code can see a group, so give it only to people you know and use a nickname. **Leave and delete my times** removes everything of yours from the group, the person who made the group can remove someone for good, and groups that nobody uses for a year are deleted.
 
 ### Race live
 
 Up to six people can race, each on their own device. One person taps **Start a race** and gets an eight-character code that lasts until the game is closed. The others type it in or open the link, and the host lets each person in or turns them away. Friends see the rider name you type, so use a nickname. Names are checked and cut to 16 plain characters. The host picks the track and the number of laps. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
 
-The devices find each other through free public Nostr relays (the message is encrypted with the code), then talk directly over WebRTC. There is no server and no account. Google's and Cloudflare's public STUN servers help them connect. On some strict networks a direct connection is not possible; the same Wi-Fi is the safest choice. The player who starts the race runs the pack, and each device runs its own rider.
+The devices find each other through free public Nostr relays (the message is encrypted with the code), then talk directly over WebRTC. Live races need no game server and no account. Google's and Cloudflare's public STUN servers help them connect. On some strict networks a direct connection is not possible; the same Wi-Fi is the safest choice. The player who starts the race runs the pack, and each device runs its own rider.
 
 ## Build your own track
 
