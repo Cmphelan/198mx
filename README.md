@@ -1,4 +1,6 @@
-# Roost Riders
+# 198MX
+
+![198MX logo](logo.svg)
 
 An original 3D motocross racing game for the browser. Race dirt bikes or quads against Bandito Buritto and six other rivals on three tracks: Copper Canyon, Pine Hollow and Arena Night. Hit big jumps, do tricks, kick rivals off their bikes and spend your prize money in the bike shop.
 
@@ -37,3 +39,5 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 ## Files
 
 - `index.html`: the whole game
+- `logo.svg`: the logo
+- `icon-180.png`: the tab and home screen icon

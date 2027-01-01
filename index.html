@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Roost Riders</title>
-<meta name="claude:search" content="Roost Riders is a 3D motocross racing game played in the browser. Race dirt bikes or quads against seven rivals on a desert canyon, a pine forest and a night stadium track, hit big jumps, do flips and tricks, kick rivals off their bikes, and spend prize money in a bike shop. Realistic dirt, dust and riders with a yellow number-plate look. Also known as a dirt bike, MX, supercross or ATV game.">
+<title>198MX</title>
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="198MX"><meta name="theme-color" content="#ffd21f">
+<meta name="claude:search" content="198MX is a 3D motocross racing game played in the browser. Race dirt bikes or quads against seven rivals on a desert canyon, a pine forest and a night stadium track, hit big jumps, do flips and tricks, kick rivals off their bikes, and spend prize money in a bike shop. Realistic dirt, dust and riders with a yellow number-plate look. Also known as a dirt bike, MX, supercross or ATV game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@500;600&display=swap">
 <style>
@@ -25,6 +26,7 @@ button{cursor:pointer;border:0;color:inherit;background:none;font-size:18px;font
 #menu{position:fixed;inset:0 auto 0 0;width:min(440px,100%);background:var(--y);color:var(--k);display:flex;flex-direction:column;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
 #menu header{padding:20px 50px 0 24px}
 #menu h1{margin:0;font-size:52px;font-weight:900;font-style:italic;line-height:.86;text-transform:uppercase}
+#menu h1 img{display:block;width:calc(100% + 26px);height:auto;margin:-6px 0 0 -14px}@media(max-height:480px){#menu h1 img{width:190px;margin-bottom:-6px}}
 #tabs{display:flex;gap:4px;margin:14px 0 0;border-bottom:4px solid var(--k);align-items:flex-end}
 #tabs button{padding:8px 16px;font-size:20px;min-height:44px}
 #tabs button.on{background:var(--k);color:var(--y)}
@@ -59,7 +61,7 @@ button{cursor:pointer;border:0;color:inherit;background:none;font-size:18px;font
 @media(max-height:480px){#menu h1{font-size:28px}#menu header{padding-top:8px}#tabs{margin-top:4px}#go{min-height:48px;font-size:26px;margin-bottom:8px}}
 </style>
 <section id="menu">
-  <header><h1>Roost Riders</h1>
+  <header><h1><img src="logo.svg" alt="198MX" width="1160" height="404"></h1>
     <div id="tabs"><button id="tabRace" class="on">Race</button><button id="tabShop">Bike shop</button><span id="cash" class="num">$0</span></div>
   </header>
   <div id="pane"></div>
@@ -129,7 +131,7 @@ button{cursor:pointer;border:0;color:inherit;background:none;font-size:18px;font
 #load p{font:600 17px Barlow,sans-serif;margin:8px 20px}
 </style>
 <div id="sheet" class="sheet" hidden><div></div></div>
-<div id="load"><div>Grooming the track<p id="loadMsg">Setting up the start gate</p></div></div>
+<div id="load"><div><img src="logo.svg" alt="" width="1160" height="404" style="width:min(420px,80vw);height:auto;display:block;margin:0 auto 10px">Grooming the track<p id="loadMsg">Setting up the start gate</p></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","bgu":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js"}}</script>
 <script type="module">
@@ -173,8 +175,10 @@ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,g=(a,b)=>hgt[((b+N)%N)*N+
 function dt(a){const t=new T.DataTexture(a,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
 const detT=dt(dA),nrmT=dt(nA);
 const puffT=new T.CanvasTexture(cv(64,64,(c)=>{const im=c.createImageData(64,64);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const d=Math.hypot(x-31.5,y-31.5)/32,n=fbm(x/10,y/10,3);im.data.set([255,255,255,255*clamp((1-d)*1.5-(.9-n)*.9)],(y*64+x)*4)}c.putImageData(im,0,0)}));
-const ADS=[['ROOST','#ffd21f','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['HOLESHOT OIL','#e8401c','#fff'],['BIG AIR','#fff','#1d4fd8'],['BURITTO STAND','#1f7a3d','#ffe9b8'],['FULL SEND','#1d4fd8','#fff']];
+const ADS=[['198MX','#ffd21f','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['HOLESHOT OIL','#e8401c','#fff'],['BIG AIR','#fff','#1d4fd8'],['BURITTO STAND','#1f7a3d','#ffe9b8'],['FULL SEND','#1d4fd8','#fff']];
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
+
+const LOGO=new Image;LOGO.src='logo.svg';
 
 /* ---------- tracks ---------- */
 const TR=[
@@ -353,7 +357,7 @@ function buildWorld(i){
   {const q=at(k.s0,0),g=new T.Group,y=world.h(q.x,q.z);g.position.set(q.x,y,q.z);g.rotation.y=q.a;const mt=new T.MeshStandardMaterial({color:'#c9ccd0',metalness:.85,roughness:.35}),rod=(a,b,r)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,a.distanceTo(b),7),mt);m.position.copy(a).lerp(b,.5);m.quaternion.setFromUnitVectors(UP,tv.copy(b).sub(a).normalize());m.castShadow=true;g.add(m)};
     const w=hw+2.4;for(const s of[-1,1]){for(const[a,b]of[[-.3,-.3],[.3,-.3],[0,.3]])rod(V(s*w+a,-.5,b),V(s*w+a,7.2,b),.05);for(let h=0;h<7;h++)rod(V(s*w-.3,h,-.3),V(s*w+.3,h+1,-.3),.028)}
     for(const[a,b]of[[5.3,-.3],[7.2,-.3],[7.2,.3]])rod(V(-w,a,b),V(w,a,b),.05);
-    const bt=ctex(1024,160,(c,W0,H0)=>{c.fillStyle='#ffd21f';c.fillRect(0,0,W0,H0);c.fillStyle='#14120f';for(let a=0;a<4;a++)for(let b=0;b<4;b++)if((a+b)%2)for(const o of[0,W0-160])c.fillRect(o+a*40,b*40,40,40);c.font='italic 900 130px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('ROOST RIDERS',W0/2,88,640)});
+    const bt=ctex(1024,160,(c,W0,H0)=>{c.fillStyle='#ffd21f';c.fillRect(0,0,W0,H0);c.fillStyle='#14120f';for(let a=0;a<4;a++)for(let b=0;b<4;b++)if((a+b)%2)for(const o of[0,W0-160])c.fillRect(o+a*40,b*40,40,40);c.font='italic 900 130px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';if(LOGO.naturalWidth)c.drawImage(LOGO,W0/2-236,-3,472,164);else c.fillText('198MX',W0/2,88,640)});
     for(const s of[-1,1]){const m=new T.Mesh(new T.PlaneGeometry(w*2-.4,1.9),new T.MeshStandardMaterial({map:bt,roughness:.7,emissive:'#fff',emissiveMap:bt,emissiveIntensity:t.arena?.5:.05}));m.position.set(0,6.25,s*.36);if(s<0)m.rotation.y=Math.PI;g.add(m)}
     sc.add(g);const gt=world.gate=new T.Group,q2=at(k.s0-1,0);gt.position.set(q2.x,world.h(q2.x,q2.z),q2.z);gt.rotation.y=q2.a;for(let a=-6;a<=6;a++){const m=new T.Mesh(new T.BoxGeometry(hw*2/13-.08,.5,.05),new T.MeshStandardMaterial({color:a%2?'#e8401c':'#f4f2ea',metalness:.3,roughness:.5}));m.position.set(a*hw*2/13,.27,0);m.castShadow=true;gt.add(m)}sc.add(gt)}
   if(t.arena)arena(sc,world,rr);
@@ -442,7 +446,7 @@ function livery(st,P){const Wd=Math.round(2.5*P),H1=P;return ctex(Wd,H1*2,c=>{fo
     poly(shade(m,.55),.6,.805,.33,.74,.14,.86,.14,.85,.33,.727,.6,.79);
     poly(a,.5,1.05,.44,1.05,.33,.8,.37,.8);poly(a,.42,1.05,.4,1.05,.3,.8,.315,.8);
     poly(shade(m,.7),.16,1.05,.08,1.05,-.1,.96,-.04,.95);
-    txt('ROOST',.19,.925,.115,ink(m),.3,.1,ink(m)==='#ffffff'?dk:'#ffffff');
+    txt('198MX',.19,.925,.115,ink(m),.3,.1,ink(m)==='#ffffff'?dk:'#ffffff');
     txt('FULL SEND',.27,.625,.034,'#ffffff',.14,0);
     // side panel with the race number
     poly(bg,-.13,.3,-.13,1.2,-1.2,1.2,-1.2,.3);poly(m,-.0,.3,-.0,1.2,-.2,1.2,-.12,.3);poly(a,-.2,1.2,-.225,1.2,-.145,.3,-.12,.3);poly(dk,-.225,1.2,-.235,1.2,-.155,.3,-.145,.3);
@@ -562,7 +566,7 @@ function atvParts(K,c,{al,cs,mg,bl,gold,hq,dark}){
 function gearTex(c,P){return ctex(P*2,P*2,(g,Wd)=>{const k=P/512,J=c.jersey,A=c.accent===J?c.helmet===J?'#f4f4f2':c.helmet:c.accent,pn2=c.pants||'#22242b',R=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(x*k,y*k,w*k,h*k)},py=(col,...a)=>{g.fillStyle=col;g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i]*k,a[i+1]*k);g.fill()};
     // torso sheet: back is centred at x 256, chest at x 768
     R(J,0,0,1024,512);for(const x of[256,768]){py(A,x-256,150,x,250,x+256,150,x+256,210,x,312,x-256,210);py(shade(J,.55),x-256,222,x,324,x+256,222,x+256,240,x,342,x-256,240);R(shade(J,.6),x-256,470,512,42)}
-    g.textAlign='center';g.textBaseline='middle';g.fillStyle=ink(J);g.strokeStyle=ink(J)==='#ffffff'?'#14120f':'#ffffff';g.lineJoin='round';g.lineWidth=14*k;g.font=`italic 900 ${205*k}px ${FT}`;g.strokeText(c.num,256*k,262*k,260*k);g.fillText(c.num,256*k,262*k,260*k);g.lineWidth=8*k;g.font=`italic 900 ${84*k}px ${FT}`;g.strokeText('ROOST',768*k,255*k);g.fillText('ROOST',768*k,255*k);
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=ink(J);g.strokeStyle=ink(J)==='#ffffff'?'#14120f':'#ffffff';g.lineJoin='round';g.lineWidth=14*k;g.font=`italic 900 ${205*k}px ${FT}`;g.strokeText(c.num,256*k,262*k,260*k);g.fillText(c.num,256*k,262*k,260*k);g.lineWidth=8*k;g.font=`italic 900 ${84*k}px ${FT}`;g.strokeText('198MX',768*k,255*k);g.fillText('198MX',768*k,255*k);
     // sleeves, then trousers
     R(J,0,512,1024,256);py(A,0,560,1024,560,1024,600,0,600);py(shade(J,.55),0,606,1024,606,1024,618,0,618);R(A,0,736,1024,32);
     R(pn2,0,768,1024,256);for(const x of[0,512,1024]){py(A,x-70,768,x+70,768,x+120,985,x-120,985);py(shade(pn2,.5),x-84,768,x-70,768,x-120,985,x-134,985);py(shade(pn2,.5),x+70,768,x+84,768,x+134,985,x+120,985)}R(shade(pn2,1.7),0,985,1024,39);
@@ -910,7 +914,7 @@ $('go').onclick=()=>{snd.init();if(S.mode==='series'){series={r:0,p:{}};start('s
 window.roost={S,TR,get W(){return W},get bikes(){return bikes},get me(){return me},get state(){return state},set auto(v){auto=v},tick,render,start,K};
 (async()=>{try{await Promise.race([document.fonts.load('italic 900 92px "Barlow Condensed"'),new Promise(r=>setTimeout(r,2500))])}catch{}
  adT.image.getContext('2d');{const c=adT.image.getContext('2d');ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,1024,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,256,y+68,440);c.fillText(t,768,y+68,440)});adT.needsUpdate=true}
- await toMenu();requestAnimationFrame(frame)})();
+ await Promise.race([LOGO.decode().catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);await toMenu();requestAnimationFrame(frame)})();
 </script>
 </body>
 </html>
