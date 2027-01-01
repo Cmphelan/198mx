@@ -32,9 +32,9 @@ For full screen on an iPhone, open the play link in Safari, tap Share, then **Ad
 
 Earn money for the bike shop with race prizes and by landing tricks, wheelies and kicks. Colours are free. Money and upgrades are saved in the browser that you play in.
 
-## Race a friend
+## Race friends
 
-Two people can race on two devices. On the **Race** tab pick **Race a friend**. One taps **Start a race** and gets a five-character code, the other types it in or opens the link. The rest of the pack races too, and you can kick each other.
+Up to six people can race, each on their own device. On the **Race** tab pick **Race friends**. One person taps **Start a race** and gets a five-character code, the others type it in or open the link. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
 
 The devices find each other through free public Nostr relays (the message is encrypted with the code), then talk directly over WebRTC. There is no server and no account. Google's and Cloudflare's public STUN servers help them connect. On some strict networks a direct connection is not possible; the same Wi-Fi is the safest choice. The player who starts the race runs the pack, and each device runs its own rider.
 
@@ -64,7 +64,7 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 
 - `index.html`: the 3D game and its track builder
 - `excitebike.js`: the retro side-view mode
-- `net.js`: built networking code, loaded only for Race a friend. It is [Trystero](https://github.com/dmotz/trystero) 0.27.1 (MIT) with the small wrapper in `net-src.js`. Rebuild: `npx esbuild net-src.js --bundle --minify --format=esm --target=safari16 --outfile=net.js` after `npm i @trystero-p2p/nostr@0.27.1`
+- `net.js`: built networking code, loaded only for Race friends. It is [Trystero](https://github.com/dmotz/trystero) 0.27.1 (MIT) with the small wrapper in `net-src.js`. Rebuild: `npx esbuild net-src.js --bundle --minify --format=esm --target=safari16 --outfile=net.js` after `npm i @trystero-p2p/nostr@0.27.1`
 - `logo.svg`: the logo
 - `icon-180.png`, `icon-512.png`, `manifest.webmanifest`: the tab and home screen icon
 
