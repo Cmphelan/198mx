@@ -16,11 +16,15 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Trick | Space and an arrow in the air, let go before you land |
 | Backflip | Hold Down in the air |
 | Whip | Left or Right in the air |
-| Kick a rider next to you | F |
+| Lean back (hold with the gas for a wheelie) | Q |
+| Lean forward (add the brake for a stoppie) | E |
+| Kick a rider next to you | F or X |
 | Back to track | R |
 | Camera, sound, pause | C, M, P |
 
-Touch controls appear on phones and tablets, and a game controller works too. Money and upgrades are saved in the browser that you play in.
+Touch controls appear on phones and tablets: pull the stick down to lean back and push it up to lean forward. A game controller works too, with leaning on the right stick.
+
+Earn money for the bike shop with race prizes and by landing tricks, wheelies and kicks. Colours are free. Money and upgrades are saved in the browser that you play in.
 
 ## Run it locally
 
