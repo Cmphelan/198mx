@@ -12,8 +12,8 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 
 | Action | Keyboard | iPhone and iPad | Controller |
 | --- | --- | --- | --- |
-| Gas | Space | Gas | Right trigger or A |
-| Brake | Shift | Brake | Left trigger or B |
+| Gas | Shift | Gas | Right trigger or A |
+| Brake | Space | Brake | Left trigger or B |
 | Lean into turns | Left and Right | Stick left and right | Stick or pad |
 | Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
 | Lean forward | Up | Stick up | Stick or pad up |
@@ -43,7 +43,7 @@ Tap **Ride it** to race it against the pack. Tracks are saved in the browser.
 
 ## Excitebike mode
 
-**Excitebike** on the menu switches the whole game to a retro side view with its own pixel art, sound, five tracks and track builder. Up and Down change lanes, Left and Right lean back and forward, Space is gas, Shift is turbo (it heats the engine) and F kicks. On a phone, use the stick and the Gas, Turbo and Kick buttons. Blue arrows on the track cool the engine.
+**Excitebike** on the menu switches the whole game to a retro side view with its own pixel art, sound, five tracks and track builder. Up and Down change lanes, Left and Right lean back and forward, Shift is gas, Space is turbo (it heats the engine) and F kicks. On a phone, use the stick and the Gas, Turbo and Kick buttons. Blue arrows on the track cool the engine.
 
 ## Run it locally
 
