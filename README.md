@@ -31,6 +31,14 @@ For full screen, open the play link in Safari, tap Share, then Add to Home Scree
 
 Earn money for the bike shop with race prizes and by landing tricks, wheelies and kicks. Colours are free. Money and upgrades are saved in the browser that you play in.
 
+## Build your own track
+
+On the Race menu, under **Your tracks**, tap **Build a track**. Drag the dots to shape the loop, tap the track to add jumps, and pick desert, forest or stadium scenery. Tracks are saved in the browser.
+
+## Excitebike mode
+
+**Excitebike** on the menu switches the whole game to a retro side view with its own pixel art, sound, five tracks and track builder. Up and Down change lanes, Left and Right lean back and forward, Space is gas, Shift is turbo (it heats the engine) and F kicks. On a phone, use the stick and the Gas, Turbo and Kick buttons. Blue arrows on the track cool the engine.
+
 ## Run it locally
 
 Serve the folder and open the address it prints:
@@ -41,6 +49,7 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 
 ## Files
 
-- `index.html`: the whole game
+- `index.html`: the 3D game and its track builder
+- `excitebike.js`: the retro side-view mode
 - `logo.svg`: the logo
 - `icon-180.png`, `icon-512.png`, `manifest.webmanifest`: the tab and home screen icon
