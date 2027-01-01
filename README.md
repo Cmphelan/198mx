@@ -15,6 +15,7 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Gas | Shift | Gas | Right trigger or A |
 | Brake | Space | Brake | Left trigger or B |
 | Lean into turns | Left and Right | Stick left and right | Stick or pad |
+| Power slide | Left or Right and Space at the same moment, hold both, then gas to drive out | Stick sideways and Brake together | Stick and left trigger together |
 | Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
 | Lean forward | Up | Stick up | Stick or pad up |
 | Preload for the big jumps | Hold Down before the ramp, then let go on the face. Pressing Up there jumps higher | Same on the stick | Same on the stick |
