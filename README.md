@@ -31,9 +31,17 @@ For full screen on an iPhone, open the play link in Safari, tap Share, then **Ad
 
 Every race has two winners: the rider who finishes first, and the rider with the most points. Tricks, whips, flips, wheelies, big air, rhythm combos and kicks score points. All bikes and quads ride the same, and **My bike** changes how yours looks. Wins and best scores are saved in the browser that you play in.
 
-## Race friends
+## Multiplayer
 
-Up to six people can race, each on their own device. On the **Race** tab pick **Race friends**. One person taps **Start a race** and gets an eight-character code that lasts until the game is closed. The others type it in or open the link, and the host lets each person in or turns them away. Friends see the rider name you type, so use a nickname. Names are checked and cut to 16 plain characters. The host picks the track and the number of laps. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
+On the **Race** tab pick **Multiplayer**, then choose how to race.
+
+### Race ghosts
+
+Ride one lap of any built-in track. The game records your best lap, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. Your best laps are saved in the browser that you play in.
+
+### Race live
+
+Up to six people can race, each on their own device. One person taps **Start a race** and gets an eight-character code that lasts until the game is closed. The others type it in or open the link, and the host lets each person in or turns them away. Friends see the rider name you type, so use a nickname. Names are checked and cut to 16 plain characters. The host picks the track and the number of laps. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
 
 The devices find each other through free public Nostr relays (the message is encrypted with the code), then talk directly over WebRTC. There is no server and no account. Google's and Cloudflare's public STUN servers help them connect. On some strict networks a direct connection is not possible; the same Wi-Fi is the safest choice. The player who starts the race runs the pack, and each device runs its own rider.
 
@@ -63,15 +71,16 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 
 - `index.html`: the 3D game and its track builder
 - `excitebike.js`: the retro side-view mode
-- `music/`: the songs
+- `sound/`: the recorded bike engine and the code that plays it
+- `server/leaderboard.sql`: the online leaderboard's database
 - `model/`: the rider, rocks, crowd and track pictures (`rider.bin` and `rocks.bin` are simple packed meshes)
-- `net.js`: built networking code, loaded only for Race friends. It is [Trystero](https://github.com/dmotz/trystero) 0.27.1 (MIT) with the small wrapper in `net-src.js`. Rebuild: `npx esbuild net-src.js --bundle --minify --format=esm --target=safari16 --outfile=net.js` after `npm i @trystero-p2p/nostr@0.27.1`
+- `net.js`: built networking code, loaded only for live races. It is [Trystero](https://github.com/dmotz/trystero) 0.27.1 (MIT) with the small wrapper in `net-src.js`. Rebuild: `npx esbuild net-src.js --bundle --minify --format=esm --target=safari16 --outfile=net.js` after `npm i @trystero-p2p/nostr@0.27.1`
 - `logo.svg`: the logo
 - `icon-180.png`, `icon-512.png`, `manifest.webmanifest`: the tab and home screen icon
 
 ## Photo textures
 
-The songs in `music/` are from the [Rock Music Pack](https://opengameart.org/content/rock-music-pack) by Ragnar Random (CC0, public domain). The bike engine sound is made in the browser by the game itself.
+The bike engine is cut from [HONDA_85CR.wav](https://freesound.org/people/Olympia_94/sounds/704792/) by Olympia_94 (CC0, public domain). The menu music is played by the game itself.
 
 The ground, rock, bark and sky pictures in `tex/` are made from CC0 (public domain) photos by [Poly Haven](https://polyhaven.com/): sandstone_cracks, forrest_ground_03, rock_05, aerial_grass_rock, bark_brown_02, muddy_tracks, cliff_side and kloofendal_48d_partly_cloudy_puresky. The rocks in `model/` are scans from Poly Haven (namaqualand_boulder_02 and namaqualand_boulders_01, CC0). The rider and the crowd in `model/` are made in Blender from [MakeHuman](http://www.makehumancommunity.org/) bodies, clothes and hair (CC0); the gear, helmet and boots are our own. Everything else is made in code.
 
