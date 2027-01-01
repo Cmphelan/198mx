@@ -10,21 +10,22 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 
 ## Controls
 
-| Action | Keyboard |
-| --- | --- |
-| Gas, brake | Up and Down, or W and S |
-| Steer | Left and Right, or A and D |
-| Bigger jump | Hold Space on a ramp, let go at the top |
-| Trick | Space and an arrow in the air, let go before you land |
-| Backflip | Hold Down in the air |
-| Whip | Left or Right in the air |
-| Lean back (hold with the gas for a wheelie) | Q |
-| Lean forward (add the brake for a stoppie) | E |
-| Kick a rider next to you | F or X |
-| Back to track | R |
-| Camera, sound, pause | C, M, P |
+| Action | Keyboard | iPhone and iPad | Controller |
+| --- | --- | --- | --- |
+| Gas | Space | Gas | Right trigger or A |
+| Brake | Shift | Brake | Left trigger or B |
+| Lean into turns | Left and Right | Pad left and right | Stick or pad |
+| Lean back: wheelie | Down | Pad down | Stick or pad down |
+| Lean forward | Up | Pad up | Stick or pad up |
+| Preload for the big jumps | Hold Down before the ramp, then quickly Up on the face | Same on the pad | Same on the stick |
+| Backflip | Down in the air | Pad down in the air | Down in the air |
+| Trick | F and an arrow in the air, let go before you land | Kick and the pad | X and the stick |
+| Kick a rider next to you | F | Kick | X |
+| Back to track, camera, sound, pause | R, C, M, P | Buttons at the top | Y for camera, Start to pause |
 
-Touch controls appear on phones and tablets: pull the stick down to lean back and push it up to lean forward. A game controller works too, with leaning on the right stick.
+W, A, S and D work like the arrows. **Learn the controls** on the menu opens a short training track that teaches each one.
+
+On an iPhone or iPad, open the play link in Safari, tap Share, then Add to Home Screen, and start it from the new icon to play full screen.
 
 Earn money for the bike shop with race prizes and by landing tricks, wheelies and kicks. Colours are free. Money and upgrades are saved in the browser that you play in.
 
@@ -40,4 +41,4 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 
 - `index.html`: the whole game
 - `logo.svg`: the logo
-- `icon-180.png`: the tab and home screen icon
+- `icon-180.png`, `icon-512.png`, `manifest.webmanifest`: the tab and home screen icon
