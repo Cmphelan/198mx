@@ -17,13 +17,13 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Lean into turns | Left and Right | Stick left and right | Stick or pad |
 | Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
 | Lean forward | Up | Stick up | Stick or pad up |
-| Preload for the big jumps | Hold Down before the ramp, then quickly Up on the face | Same on the stick | Same on the stick |
+| Preload for the big jumps | Hold Down before the ramp, then let go on the face. Pressing Up there jumps higher | Same on the stick | Same on the stick |
 | Backflip | Down in the air | Stick down in the air | Down in the air |
 | Trick | F and an arrow in the air, let go before you land | Kick and the stick | X and the stick |
 | Kick a rider next to you | F | Kick | X |
 | Back to track, camera, sound, pause | R, C, M, P | Pause button, top right | Y for camera, Start to pause |
 
-W, A, S and D work like the arrows. **Learn the controls** on the menu opens a short training track that teaches each one.
+W, A, S and D work like the arrows. **How to ride** on the menu lists the controls and has a short training track that teaches each one.
 
 On an iPhone or iPad, tap the pause button, then **Move and resize**, to drag the controls where you like and change their size.
 
@@ -33,7 +33,13 @@ Earn money for the bike shop with race prizes and by landing tricks, wheelies an
 
 ## Build your own track
 
-On the Race menu, under **Your tracks**, tap **Build a track**. Drag the dots to shape the loop, tap the track to add jumps, and pick desert, forest or stadium scenery. Tracks are saved in the browser.
+Open **Track builder** on the menu. It is a 3D view in three steps:
+
+1. **Shape**: start from a ready-made loop, drag the white dots to bend it, and drag a blue dot to add a bend. Pinch to zoom.
+2. **Jumps**: move the marker along the track with a swipe or the arrows, then tap a jump to drop it in.
+3. **Scenery**: pick desert, forest or stadium, the laps and the name.
+
+Tap **Ride it** to race it against the pack. Tracks are saved in the browser.
 
 ## Excitebike mode
 
