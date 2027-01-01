@@ -18,6 +18,7 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
 | Lean forward | Up | Stick up | Stick or pad up |
 | Preload for the big jumps | Hold Down before the ramp, then let go on the face. Pressing Up there jumps higher | Same on the stick | Same on the stick |
+| Speed on the jumps | Every jump has a right speed. Too slow lands short, too fast lands past the downslope and costs you some speed | Same | Same |
 | Backflip | Down in the air | Stick down in the air | Down in the air |
 | Trick | F and an arrow in the air, let go before you land | Kick and the stick | X and the stick |
 | Kick a rider next to you | F | Kick | X |
@@ -37,7 +38,7 @@ On the **Race** tab pick **Multiplayer**, then choose how to race. On a phone or
 
 ### Race ghosts
 
-There is a brand new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. **Last week** shows who won.
+There is a brand new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. Five bots race around you too: you can kick them, and they can kick you when they are right beside you. Only real riders count on the leaderboard. **Last week** shows who won.
 
 Race ghosts opens with a code that the owner of this game gives to people they know. Everyone who is in shares one leaderboard, which shows each rider's best lap for the week, and you can race up to three ghosts at once, whether or not those friends are online.
 
@@ -87,7 +88,7 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 
 ## Photo textures
 
-The bike engine is cut from [HONDA_85CR.wav](https://freesound.org/people/Olympia_94/sounds/704792/) by Olympia_94 (CC0, public domain). The menu music is played by the game itself.
+The bike engine is cut from [Single Cylinder Motorcycle](https://freesound.org/people/richwise/sounds/361407/) by richwise (CC0, public domain), a four-stroke dirt bike. The menu music is played by the game itself.
 
 The ground, rock, bark and sky pictures in `tex/` are made from CC0 (public domain) photos by [Poly Haven](https://polyhaven.com/): sandstone_cracks, forrest_ground_03, rock_05, aerial_grass_rock, bark_brown_02, muddy_tracks, cliff_side and kloofendal_48d_partly_cloudy_puresky. The rocks in `model/` are scans from Poly Haven (namaqualand_boulder_02 and namaqualand_boulders_01, CC0). The rider and the crowd in `model/` are made in Blender from [MakeHuman](http://www.makehumancommunity.org/) bodies, clothes and hair (CC0); the gear, helmet and boots are our own. Everything else is made in code.
 
