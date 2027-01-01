@@ -39,7 +39,7 @@ On the **Race** tab pick **Multiplayer**, then choose how to race. On a phone or
 
 ### Race ghosts
 
-There is a brand new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. Five bots race around you too: you can kick them, and they can kick you when they are right beside you. Only real riders count on the leaderboard. **Last week** shows who won.
+There is a brand new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. Five bots race around you too: you can kick them, and they can kick you when they are right beside you. A kick only knocks a rider off when you are right up against them. From a little further away they wobble, and a second kick soon after finishes it. Only real riders count on the leaderboard. **Last week** shows who won.
 
 Race ghosts opens with a code that the owner of this game gives to people they know. Everyone who is in shares one leaderboard, which shows each rider's best lap for the week, and you can race up to three ghosts at once, whether or not those friends are online.
 

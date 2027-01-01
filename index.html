@@ -202,11 +202,12 @@ const save=()=>{try{localStorage.setItem('roost-riders',JSON.stringify(S))}catch
 /* ---------- renderer ---------- */
 const R=new T.WebGLRenderer({canvas:$('gl'),context:$('gl').getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'})||undefined,antialias:true,powerPreference:'high-performance'});
 R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
-let PR=Math.min(devicePixelRatio||1,isTouch?1.8:2);
+let PR=Math.min(devicePixelRatio||1,isTouch?1.5:2);
 // steps down in picture quality for when a device can't keep up: [pixels, edge smoothing, shadow size]. After the last step it draws an even 30 a second
-const DP=devicePixelRatio||1,QL=isTouch?[[1.8,4,2048],[1.55,4,1024],[1.3,2,1024],[1.1,2,1024]]:[[2,4,3072],[1.6,4,2048],[1.25,4,2048],[1,2,1024],[.8,2,1024]];let ql=0,half=0;
+const DP=devicePixelRatio||1,QL=isTouch?[[1.5,4,1024],[1.25,2,1024],[1.05,2,1024]]:[[2,4,3072],[1.6,4,2048],[1.25,4,2048],[1,2,1024],[.8,2,1024]];let ql=0,half=0;
 // resizing wipes the picture, so a new quality waits until right before the next frame is drawn: otherwise the screen flashes black
 let nq=-1;const setQ=i=>{nq=i},useQ=()=>{if(nq<0)return;ql=nq;nq=-1;PR=Math.min(DP,QL[ql][0]);size()};
+const QK='198mx-quality';if(isTouch)try{const q=JSON.parse(localStorage.getItem(QK));if(q&&q.l>0){ql=Math.min(QL.length-1,Date.now()-q.t<432e5?q.l:q.l-1);PR=Math.min(DP,QL[ql][0])}}catch{}
 const cam=new T.PerspectiveCamera(65,1,.15,2600);
 function size(){R.setPixelRatio(PR);R.setSize(IW,IH,false);cam.aspect=IW/IH;cam.updateProjectionMatrix()}
 addEventListener('resize',()=>{size();if(W&&me&&state==='pause')FX.draw(W.scene,cam)});size();
@@ -229,7 +230,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-01x';
+const VER='2027-01-01y';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -399,10 +400,10 @@ const PC=12;let _ppl;const crT=new T.Texture;crT.colorSpace=T.SRGBColorSpace;crT
     vec3 o0=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float h1=fract(sin(dot(o0.xz,vec2(12.99,78.23)))*43758.5),h2=fract(h1*57.31),st=floor(tm*(1.1+h2*1.7)+h1*9.),h3=fract(sin(st*7.13+h1*91.)*4375.5);
     float rw=h2<.3?(h3<.75?0.:1.):h3<.25?0.:h3<.5?1.:2.;vMapUv=(vec2(h1<.5?uv.x:1.-uv.x,uv.y)+vec2(floor(h2*${PC}.),rw))/vec2(${PC}.,3.);`)
     .replace('#include <beginnormal_vertex>',`vec3 o1=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;vec2 fw=normalize(cameraPosition.xz-o1.xz);vec3 objectNormal=vec3(0.,1.,0.);`)
-    .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=mat3(viewMatrix)*normalize(vec3(fw.x,.9,fw.y));')
+    .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=mat3(viewMatrix)*normalize(vec3(fw.x*.45,1.,fw.y*.45));')
     .replace('#include <project_vertex>',`float sc0=length(instanceMatrix[1].xyz);vec3 wp0=o1+vec3(fw.y,0.,-fw.x)*position.x*sc0+vec3(0.,position.y*sc0+max(0.,sin(tm*(4.+h2*3.)+h1*40.))*.07*step(1.5,rw),0.);vec4 mvPosition=viewMatrix*vec4(wp0,1.);gl_Position=projectionMatrix*mvPosition;`);
     s.fragmentShader='uniform float em;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*em;')};return m};
-  return _ppl={g,day:mk(0),night:mk(.5)}}
+  return _ppl={g,day:mk(.3),night:mk(.5)}}
 const leafy=m=>{const f=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{f.call(m,s,r);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);')};const k=m.customProgramCacheKey;m.customProgramCacheKey=()=>'leafy'+k.call(m);return m};
 function cross(w,h,n=2,sink=.1){const gs=[];for(let i=0;i<n;i++){const g=new T.PlaneGeometry(w,h);g.translate(0,h/2-sink,0);g.rotateY(Math.PI/n*i);gs.push(g)}const g=mergeGeometries(gs),a=g.attributes.normal;for(let i=0;i<a.count;i++)a.setXYZ(i,g.attributes.position.getX(i)/w*.7,.8,g.attributes.position.getZ(i)/w*.7);return g}
 const M4=new T.Matrix4,Q=new T.Quaternion,UP=V(0,1,0),tv=V(0,0,0),tv2=V(0,0,0),tv3=V(0,0,0),tc=new T.Color;
@@ -1020,11 +1021,14 @@ function step(b,dt){
   // dust
   if(b.gnd&&(near(b)||!me)){const sp=Math.abs(v2),p=(I.gas?.35:.08)+Math.abs(b.slide)*.12;if(sp>3&&Math.random()<p*dt*120*(b.isMe?1:.55)){puff(b.x-s2*.8,b.y+.12,b.z-c2*.8,1,1,-b.vx*.0,-b.vz*.0,Math.abs(b.slide)>1.2?1.5:1);if(Math.random()<.6*I.gas)clod(b.x-s2*.85,b.y+.15,b.z-c2*.85,b.vx*.45-s2*3-c2*b.slide*.6,2.4+Math.random()*2.6,b.vz*.45-c2*3+s2*b.slide*.6)}
     if(Math.hypot(b.x-(b.mx||0),b.z-(b.mz||0))>.7){if(b.mk&&Math.hypot(b.x-b.mx,b.z-b.mz)<3)mark(b.mx,b.mz,b.x,b.z,b.V===VE.atv);b.mx=b.x;b.mz=b.z;b.mk=1}}else b.mk=0;
-  if(b.kick>0&&b.kick<.28&&!b.kd){b.kd=1;let hit=null,hd=ghR&&!b.isMe?2.1:3;for(const o of bikes)if(o!==b&&!o.crash&&!o.ghost&&!o.gh&&!o.fin){const dx=o.x-b.x,dz=o.z-b.z,f=dx*s2+dz*c2,l=dx*c2-dz*s2;if(Math.abs(f)<2.5&&Math.abs(l)<3&&Math.abs(o.y-b.y)<1.6&&(Math.abs(l)<.5||Math.sign(l)===b.kside)){const q=Math.hypot(f,l);if(q<hd){hd=q;hit=o}}}
-    if(hit){const q=b.kside*6;if(hit.rem)net?.c.send({t:'kick',i:bikes.indexOf(hit),x:c2*q,z:-s2*q,by:bikes.indexOf(b)},net.host?hit.pid:mpHost().id);else{if(hit.isMe)hit.kT=rT;crash(hit,c2*q,-s2*q,b.name+' kicked you!')}snd.hit();b.kicks++;if(b.isMe)pop('Kicked '+hit.name+'!')}}
+  if(b.kick>0&&b.kick<.28&&!b.kd){b.kd=1;let hit=null,hd=b.isMe?2:ghR?2.1:3;for(const o of bikes)if(o!==b&&!o.crash&&!o.ghost&&!o.gh&&!o.fin){const dx=o.x-b.x,dz=o.z-b.z,f=dx*s2+dz*c2,l=dx*c2-dz*s2;if(Math.abs(f)<(b.isMe?1.5:2.5)&&Math.abs(l)<3&&Math.abs(o.y-b.y)<1.6&&(Math.abs(l)<.5||Math.sign(l)===b.kside)){const q=Math.hypot(f,l);if(q<hd){hd=q;hit=o}}}
+    if(!hit&&b.isMe&&!tut){b.vx*=.94;b.vz*=.94}
+    // bots: you have to be right up against a rider to knock them off. From a little further away they only wobble, and a second kick soon after finishes it
+    const soft=hit&&b.isMe&&!hit.rem&&!tut&&hd>1.35&&rT-(hit.wob||-99)>3;if(soft){hit.wob=rT;hit.vx=hit.vx*.86+c2*b.kside*2.4;hit.vz=hit.vz*.86-s2*b.kside*2.4;snd.thud(.5);pop(hit.name+' hangs on!')}
+    else if(hit){const q=b.kside*6;if(hit.rem)net?.c.send({t:'kick',i:bikes.indexOf(hit),x:c2*q,z:-s2*q,by:bikes.indexOf(b)},net.host?hit.pid:mpHost().id);else{if(hit.isMe)hit.kT=rT;crash(hit,c2*q,-s2*q,b.name+' kicked you!')}snd.hit();b.kicks++;if(b.isMe)pop('Kicked '+hit.name+'!')}}
 }
 const i1=s=>s;
-function doKick(b){if(b.kcd||b.crash)return;const s2=Math.sin(b.yaw),c2=Math.cos(b.yaw);let best=4,sd=0;for(const o of bikes)if(o!==b&&!o.crash&&!o.gh){const dx=o.x-b.x,dz=o.z-b.z,l=dx*c2-dz*s2,d=Math.hypot(dx,dz);if(d<best){best=d;sd=Math.sign(l)}}b.kside=sd||(b.inp.steer>0?-1:1);if(sd){b.vx+=c2*sd*2.2;b.vz-=s2*sd*2.2}b.kick=.45;b.kd=0;b.kcd=.8;if(b.isMe)snd.swish()}
+function doKick(b){if(b.kcd||b.crash)return;const s2=Math.sin(b.yaw),c2=Math.cos(b.yaw);let best=4,sd=0;for(const o of bikes)if(o!==b&&!o.crash&&!o.gh){const dx=o.x-b.x,dz=o.z-b.z,l=dx*c2-dz*s2,d=Math.hypot(dx,dz);if(d<best){best=d;sd=Math.sign(l)}}b.kside=sd||(b.inp.steer>0?-1:1);{const q=b.isMe&&!tut?1.3:2.2;if(sd){b.vx+=c2*sd*q;b.vz-=s2*sd*q}}b.kick=.45;b.kd=0;b.kcd=b.isMe&&!tut?1.6:.8;if(b.isMe)snd.swish()}
 function land(b,im,ga,v){
   const wh0=Math.abs(b.whip),pd=wrap(b.pitch-ga),soft=b.isMe?[1.1,.9,.78][S.diff]:9;const rough=b.isMe&&Math.abs(pd)>soft*.55;if(rough){b.vx*=.82;b.vz*=.82;b.cv-=1.5;shake=.35}b.rv=(b.rv||0)-Math.min(im,13)*.17;
   if(b.isMe){if(Math.abs(pd)>soft)return crash(b,0,0,pd>0?'Looped out!':'Over the bars!');if(b.tb>.6)return crash(b,0,0,'Let go sooner!');if(wh0>.9)return crash(b,0,0,'Sideways!')}
@@ -1066,7 +1070,7 @@ function draw(b,dt){const k=b.bk,cy=.68,R0=k.root;
   const c0=b.comp+bodyY,cp=c0<0?-.22*Math.tanh(-c0/.22):Math.min(c0,.08);k.body.position.y=cp;for(const w of k.wr){w.rotation.x=b.spin;w.position.y=(b.V===VE.atv?.29:.335)-cp}
   for(const w of k.wf){w.rotation.x=b.spf||0;w.position.y=(b.V===VE.atv?.29:.35-.98)-cp*(b.gnd?1:0);if(b.V===VE.atv)w.rotation.order='YXZ',w.rotation.y=-b.stB*.4}
   const sl=clamp(b.slide/9,-.5,.5);k.steer.rotation.y=b.gnd?-b.stB*.22-sl*.9-b.dr*.75:clamp(-b.whip*.6,-.62,.62)*(1-b.tb);if(b.V!==VE.atv){b.stY=damp(b.stY||0,k.steer.rotation.y,18,dt);k.steer.rotation.y=b.stY}
-  const vis=!(b.ghost>0&&(b.ghost*10|0)%2);R0.visible=vis;if(!b.crash)b.rd.g.visible=vis;
+  const vis=true;R0.visible=vis;if(!b.crash)b.rd.g.visible=vis;
   // rider pose
   const st=b.stB,t=b.tb*b.tb*(3-2*b.tb),air=b.ab,sp=Math.hypot(b.vx,b.vz),sit=b.sitB=damp(b.sitB||0,b.gnd&&(b.ps||sp<5||(Math.abs(st)>.55&&b.gp<.1))?1:0,7,dt),pr=b.pre;
   let hy=lerp(1.17,1.08,sit)-pr*.16+(b.boost&&b.gnd?.05:0)+cp*-.5-.05*air,hz=lerp(-.27,-.14,sit)-(b.gnd?clamp(b.gp,-.5,.5)*.12:-.05)-pr*.05,ln=lerp(.74,.42,sit)+pr*.25-(b.inp.brake&&b.gnd?.15:0);
@@ -1254,7 +1258,7 @@ let touchOn=isTouch;addEventListener('touchstart',()=>{if(!touchOn){touchOn=true
 function order(){return[...bikes].sort((a,b)=>(a.fin&&b.fin)?a.fin-b.fin:a.fin?-1:b.fin?1:b.prog-a.prog)}
 function pause(force){if(net&&(state==='race'||state==='count')){if(force)return;if(!$('sheet').hidden){$('sheet').hidden=true;return}pauseMenu();return}if(state==='pause'){if(editing){editCtl(false);return}if(!force)resume();return}if(state!=='race'&&state!=='count')return;prev=state;state='pause';snd.quiet();pauseMenu()}
 function pauseMenu(){const sg=(n,l,on)=>`<div class="seg">${l.map((t,i)=>`<button data-${n}="${i}" class="${i===on?'on':''}">${t}</button>`).join('')}</div>`;
-  sheet(`<h2>${net?'The race is still on':'Paused'}</h2><div class="opt"><b>Camera</b>${sg('cam',CAMS,camMode)}<b>Sound</b>${sg('snd',['On','Off'],S.mute?1:0)}<b>Controls</b>${touchOn&&!net?'<div class="seg"><button id="a4">Move and resize</button></div>':'<span>Arrows or WASD lean, Shift gas, Space brake, F kick or trick, R back to track</span>'}</div><div class="acts"><button id="a1">Keep riding</button>${net?'':'<button id="a2">Restart</button>'}<button id="a3">${fromB>=0?'Edit track':'Quit'}</button></div>`);
+  sheet(`<h2>${net?'The race is still on':'Paused'}</h2><div class="opt"><b>Camera</b>${sg('cam',CAMS,camMode)}<b>Sound</b>${sg('snd',['On','Off'],S.mute?1:0)}<b>Controls</b>${touchOn&&!net?'<div class="seg"><button id="a4">Move and resize</button></div>':'<span>Arrows or WASD lean, Shift gas, Space brake, F kick or trick, R back to track</span>'}</div><div class="acts"><button id="a1">Keep riding</button>${net?'':'<button id="a2">Restart</button>'}<button id="a3">${fromB>=0?'Edit track':'Quit'}</button></div>${fps?`<p style="opacity:.55;font-size:13px;margin:8px 0 0">${Math.round(fps)} frames a second, drawing ${half?'every other frame, ':''}${jsT.toFixed(1)} ms, quality ${QL.length-ql} of ${QL.length}</p>`:''}`);
   $('sheet').querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{camMode=+b.dataset.cam;S.cam=camMode;save();pauseMenu()});$('sheet').querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>{if(S.mute!==(b.dataset.snd==='1'))snd.mute();pauseMenu()});
   if($('a4'))$('a4').onclick=()=>editCtl(true);$('a1').onclick=resume;if($('a2'))$('a2').onclick=()=>start(tut?'tut':ghR?'ghost':series?'series':mode,W.i);$('a3').onclick=()=>{mpBye();leave()};$('a1').focus()}
 function resume(){if(editing)editCtl(false);if(state==='pause')state=prev;$('sheet').hidden=true;last=performance.now();document.activeElement?.blur()}
@@ -1311,7 +1315,7 @@ function camera(dt){const b=me;if(!b)return;const v0=Math.hypot(b.vx,b.vz),sp=b.
   cam.position.set(cp.x+c*k*.5*Math.sin(t*41),cp.y+k*Math.sin(t*53),cp.z-s*k*.5*Math.sin(t*41));ct.set(bx+s*3,lerp(by,cp.y-H0,b.clk=damp(b.clk??.35,.35+.3*b.ab,5,dt))+1.15,bz+c*3);cam.lookAt(ct);fov=damp(fov,60+sp*.48,4,dt);cam.fov=fov;cam.updateProjectionMatrix()}
 function hud(){const o=order(),p=o.indexOf(me)+1;if(tut){$('pos').textContent='';$('lap').textContent=''}else if(mode==='free'){$('pos').textContent='';$('lap').textContent='Free ride';$('board').innerHTML=''}
   else{$('pos').innerHTML=`${p}<small>${ord(p).slice(-2)}</small>`;$('lap').innerHTML=`Lap ${clamp(me.lapN+1,1,W.t.laps)}/${W.t.laps} &nbsp; ${fmt(me.fin||rT)}`;$('board').innerHTML=o.map((b,i)=>`<div class="${b.isMe?'me2':''}">${i+1} ${esc(b.name)}</div>`).join('')}
-  $('spd').innerHTML=`${Math.round(Math.hypot(me.vx,me.vz)*2.237)}<small>mph</small>`;{const q=me.boost||me.pre,ft=me.gnd&&!me.crash&&W.k.feat(me.idx),near=ft&&(ft.nm==='big'||ft.nm==='dbl'||ft.nm==='trip'||tut)&&ft.nm!=='small'&&ft.u<ft.lip&&Math.hypot(me.vx,me.vz)>8,tx=me.boost?'Preloaded!':me.pre?(ft&&ft.u>-9?(touchOn?'Let go or push up':'Let go or press Up'):'Hold'):near&&!(tut&&tut.i<4)?(touchOn?'Pull the stick down':'Hold Down'):'';$('pre').style.opacity=q>0||tx?1:0;if($('preT').textContent!==tx)$('preT').textContent=tx;$('pre').firstElementChild.style.cssText=`width:${q*100}%;background:${me.boost?'#5fd35a':'var(--y)'}`}
+  $('spd').innerHTML=`${Math.round(Math.hypot(me.vx,me.vz)*2.237)}<small>mph</small>`;{const q=me.boost||me.pre,ft=me.gnd&&!me.crash&&W.k.feat(me.idx),near=ft&&(ft.nm==='big'||ft.nm==='dbl'||ft.nm==='trip'||tut)&&ft.nm!=='small'&&ft.u<ft.lip&&Math.hypot(me.vx,me.vz)>8,tx=me.gnd&&Math.hypot(me.vx,me.vz)<7&&!tut?'':me.boost?'Preloaded!':me.pre?(ft&&ft.u>-9?(touchOn?'Let go or push up':'Let go or press Up'):'Hold'):near&&!(tut&&tut.i<4)?(touchOn?'Pull the stick down':'Hold Down'):'';$('pre').style.opacity=tx||q>0&&tut?1:0;if($('preT').textContent!==tx)$('preT').textContent=tx;$('pre').firstElementChild.style.cssText=`width:${q*100}%;background:${me.boost?'#5fd35a':'var(--y)'}`}
   const g=$('map').getContext('2d');g.clearRect(0,0,300,300);g.drawImage(W.map.c,0,0);for(const b of o.reverse()){const q=W.map.f(b.x,b.z);g.fillStyle=b.isMe?'#ff7a12':b.st.main;g.strokeStyle='#14120f';g.lineWidth=3;g.beginPath();g.arc(q[0],q[1],b.isMe?11:8,0,7);g.fill();g.stroke()}}
 /* ---------- racing friends: each device runs its own rider. The host (whoever started the race) also runs the bots and passes everyone's riders on ---------- */
 let net=null,relay=null;const MAXP=6,GRID=8,SLOT=[3,4,2,5,1,6,0,7],TKS=Object.keys(TK),PL=25;
@@ -1507,20 +1511,23 @@ function render(dt){TU.value+=dt;for(const b of bikes){draw(b,dt);if(b.tag){b.ta
   {const u=FX.fin.uniforms,sp=state==='race'&&me?clamp((Math.hypot(me.vx,me.vz)-13)/14):0;u.sp.value=sp;u.ex.value=W.t.arena?1.25:1.15}
   FX.draw(W.scene,cam)}
 // browsers report each frame a little early or late. Even steps, with the difference paid back slowly, look smoother
-let odd=0,rdt=0,pA=1/60,pE=0,fShort=0,oddF=0,trF=0,trQ=-1,capF=0;
+let odd=0,rdt=0,pA=1/60,pE=0,fShort=0,oddF=0,trF=0,trQ=-1,capF=0,qW=0,hW=0,hN=0,fps=0,jsT=0;
 function pace(d){if(Math.abs(d-pA)>pA*.35){pA+=(d-pA)*.2;pE=0;return d}pA+=(d-pA)*.06;pE+=d-pA;const c=clamp(pE*.1,-pA*.1,pA*.1);pE-=c;return pA+c}
 function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=pace(clamp(raw,.001,.05));last=now;if(state!=='load')snd.rock(state==='menu'||state==='build');if(!W||!me||state==='load')return;
   {const t=touchOn&&IW<600&&IH>IW&&(state==='race'||state==='count');if($('turn').hidden===t)$('turn').hidden=!t;if(t){snd.quiet();return}}
   if(state==='race'||state==='count'){tick(dt);if(!me)return;if(state!=='done')snd.eng(me,state==='race'&&!me.crash)}
   else if(state==='done'&&net)tick(dt);
-  if(state==='build'){bRender(dt);return}if(state==='pause'||state==='xb')return;rdt+=dt;if(!half||(odd^=1)){useQ();render(state==='done'&&!net?rdt*.3:rdt);rdt=0}
+  if(state==='build'){bRender(dt);return}if(state==='pause'||state==='xb')return;rdt+=dt;if(!(half||isTouch&&(state==='menu'||state==='done'))||(odd^=1)){useQ();const t0=performance.now();render(state==='done'&&!net?rdt*.3:rdt);jsT+=(performance.now()-t0-jsT)*.05;rdt=0}
   if(popT>0&&(popT-=dt)<=0)$('pop').style.opacity=0;if(bigT>0&&(bigT-=dt)<=0)$('big').textContent='';
   hT-=dt;if(hT<0&&(state==='race'||state==='count')){hT=.1;hud()}
-  // keep it smooth: a little under 60 a second already looks choppy, so go down a step soon. If every frame is late, it may be the screen itself
-  // that runs at 30 (low power mode): when two smaller steps change nothing, go back to the better picture and leave it
-  if(document.hasFocus()&&raw<.25&&state==='race'&&!capF){fAcc+=raw;fN++;if(raw<.025)fShort++;if(fAcc>1){const f=fN/fAcc,all=fShort<=fN*.06;
-    if(all&&f>27&&trF&&f<trF*1.08&&trQ>=0&&ql>=trQ+2){capF=1;setQ(trQ)}
-    else if(f<54){if(++oddF>1||f<48){oddF=0;if(all){if(!trF){trF=f;trQ=ql}}else trF=0;if(ql<QL.length-1)setQ(ql+1);else if(!all||f<27)half=1}}else{oddF=0;trF=0}fAcc=fN=fShort=0}}else fAcc=fN=fShort=0}
+  // keep it smooth: go down a step when it stays under 60, then give the change two seconds to work before judging again. If every frame is late, it may be the
+  // screen itself that runs at 30 (low power mode): when two smaller steps change nothing, go back to the better picture and leave it.
+  // The even 30 after the last step is not for good: try 60 again after a while, and wait longer after each time it fails
+  if(document.hasFocus()&&raw<.25&&state==='race'&&!capF){if(qW>0)qW-=raw;else{fAcc+=raw;fN++;if(raw<.025)fShort++}if(fAcc>1){const f=fps=fN/fAcc,all=fShort<=fN*.06;
+    if(half){if(f<40){half=0;capF=1}else if(f>=54){if((hW-=fAcc)<0){half=0;hN++;qW=1}}}
+    else if(all&&f>27&&trF&&f<trF*1.08&&trQ>=0&&ql>=trQ+2){capF=1;qGo(trQ)}
+    else if(f<54){if(++oddF>2||f<46&&oddF>1){oddF=0;if(all){if(!trF){trF=f;trQ=ql}}else trF=0;if(ql<QL.length-1)qGo(ql+1);else if(!all||f<27){half=1;hW=12*2**hN}}}else{oddF=0;trF=0}fAcc=fN=fShort=0}}else fAcc=fN=fShort=0}
+function qGo(i){setQ(i);qW=2;if(isTouch)try{localStorage.setItem(QK,JSON.stringify({l:i,t:Date.now()}))}catch{}}
 
 /* ---------- full screen: iPhones only allow it from the Home Screen, other devices can switch right here ---------- */
 const isApp=()=>navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||!!document.fullscreenElement;
@@ -1555,7 +1562,7 @@ function ui(){document.body.classList.toggle('tc',touchOn);$('cash').textContent
     $('pane').innerHTML=`${seg('mode',[['race','Race'],['series','Championship'],['free','Free ride'],['vs','Multiplayer']])}${sr?'<h3>Three rounds, the fastest total time wins</h3>':`<div class="seg tg"><h3>Track</h3>${[['o','Outdoor'],['s','Supercross'],...(S.tracks.length?[['m','My tracks']]:[])].map(([k,n])=>`<button data-tg="${k}" class="${tg===k?'on':''}">${n}</button>`).join('')}</div>`}<div class="cards">${(sr?[0,1,2]:tg==='o'?OUT:tg==='s'?SX:S.tracks.map((_,j)=>j+NB)).map(i=>card(i,`data-trk="${i}"`,sr||S.trk===i,sr?`<span class="n">${i+1}</span>`:'')).join('')}</div>
      <div class="row">${S.mode==='free'?'':`<div><h3>Laps</h3>${seg('laps',LAPS.map(n=>[n,n]))}</div>`}<div><h3>Ride</h3>${seg('veh',Object.entries(VE).map(([k,v])=>[k,v.n]))}</div><div><h3>Rivals</h3>${seg('diff',[[0,'Rookie'],[1,'Pro'],[2,'Champion']])}</div></div>${isTouch&&!isApp()?'<h3>Playing in the browser</h3><button class="lnk" data-fs="1">Play full screen</button>':''}`}
   else if(tab==='bld')$('pane').innerHTML=`<h3>Your tracks</h3><div class="cards">${S.tracks.length<12?'<button class="card new" data-edit="new"><b>New track</b></button>':''}${S.tracks.map((c,j)=>card(j+NB,`data-edit="${j}"`,0)).join('')}</div><p style="margin-top:14px">${S.tracks.length?'Tap a track to change it. Your tracks also show up on the Race screen.':'Shape the track, drop in jumps, pick the scenery, then race it against the pack.'}</p>`;
-  else if(tab==='how'){const t=touchOn;$('pane').innerHTML=`<div class="how">${[['Gas',t?'Hold Gas':'Shift'],['Brake',t?'Hold Brake':'Space'],['Turn',t?'Stick left or right':'Left, Right'],['Power slide',(t?'Push the stick sideways and hit Brake':'Press Left or Right and Space')+' at the same moment and hold both. Let go of the brake and hit the gas to drive out'],['Wheelie',(t?'Stick down':'Down')+'. Hold it too long and you tip over'],['Preload',(t?'Pull the stick down':'Hold Down')+' before a jump, then let go on the face. '+(t?'Pushing up':'Pressing Up')+' there jumps higher'],['Flip',(t?'Stick down':'Down')+' in the air'],['Tricks',(t?'Hold Kick and push the stick':'Hold F and an arrow')+' in the air. Let go before you land'],['Kick',(t?'Kick':'F')+' beside another rider'],...(t?[]:[['Other','R back to track, C camera, M sound, P pause']])].map(([a,c])=>`<b>${a}</b><span>${c}</span>`).join('')}</div><button class="lnk" data-tut="1">${S.tut?'Practise on the training track':'Learn on the training track'}</button>`}
+  else if(tab==='how'){const t=touchOn;$('pane').innerHTML=`<div class="how">${[['Gas',t?'Hold Gas':'Shift'],['Brake',t?'Hold Brake':'Space'],['Turn',t?'Stick left or right':'Left, Right'],['Power slide',(t?'Push the stick sideways and hit Brake':'Press Left or Right and Space')+' at the same moment and hold both. Let go of the brake and hit the gas to drive out'],['Wheelie',(t?'Stick down':'Down')+'. Hold it too long and you tip over'],['Preload',(t?'Pull the stick down':'Hold Down')+' before a jump, then let go on the face. '+(t?'Pushing up':'Pressing Up')+' there jumps higher'],['Flip',(t?'Stick down':'Down')+' in the air'],['Tricks',(t?'Hold Kick and push the stick':'Hold F and an arrow')+' in the air. Let go before you land'],['Kick',(t?'Kick':'F')+' when you are right up against another rider'],...(t?[]:[['Other','R back to track, C camera, M sound, P pause']])].map(([a,c])=>`<b>${a}</b><span>${c}</span>`).join('')}</div><button class="lnk" data-tut="1">${S.tut?'Practise on the training track':'Learn on the training track'}</button>`}
   else $('pane').innerHTML=`<div class="me"><label>Rider name<input id="nm" maxlength="16" value="${esc(S.name)}" autocomplete="off"></label><label>Number<input id="nu" maxlength="3" inputmode="numeric" value="${esc(S.num)}" autocomplete="off"></label></div><p>${S.wins.race?`<b>${S.wins.race} race win${S.wins.race===1?'':'s'}.</b> `:''}Every bike and quad rides the same. Pick the look you like.</p><div><h3>Ride</h3>${seg('veh',Object.entries(VE).map(([k,v])=>[k,v.n]))}</div>
    ${PARTS.map(([k,n,cs])=>`<h3>${n}</h3><div class="sw">${[...new Set([DEF.col[k],...cs])].map(c=>`<button data-col="${k}" data-c="${c}" aria-label="${n} ${c}" style="background:${c}" class="${S.col[k]===c?'on':''}"></button>`).join('')}</div>`).join('')}`;
   $('pane').scrollTop=top;const cs=$('pane').querySelector('.cards');if(cs)cs.scrollLeft=sx}
