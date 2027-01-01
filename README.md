@@ -2,7 +2,7 @@
 
 ![198MX logo](logo.svg)
 
-An original 3D motocross racing game for the browser. Race dirt bikes or quads against Bandito Buritto and six other rivals on three tracks: Copper Canyon, Pine Hollow and Arena Night. Hit big jumps, do tricks, kick rivals off their bikes and spend your prize money in the bike shop.
+An original 3D motocross racing game for the browser. Race dirt bikes or quads against Bandito Buritto and six other rivals on nine tracks, five outdoor and four supercross, over 1, 2, 3, 5, 7 or 10 laps. Hit big jumps, do tricks, kick rivals off their bikes and spend your prize money in the bike shop.
 
 ## Play
 
@@ -33,7 +33,7 @@ Earn money for the bike shop with race prizes and by landing tricks, wheelies an
 
 ## Race friends
 
-Up to six people can race, each on their own device. On the **Race** tab pick **Race friends**. One person taps **Start a race** and gets an eight-character code that lasts until the game is closed. The others type it in or open the link, and the host lets each person in or turns them away. Friends see a nickname from a built-in list, never typed text. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
+Up to six people can race, each on their own device. On the **Race** tab pick **Race friends**. One person taps **Start a race** and gets an eight-character code that lasts until the game is closed. The others type it in or open the link, and the host lets each person in or turns them away. Friends see the rider name you type, so use a nickname. Names are checked and cut to 16 plain characters. The host picks the track and the number of laps. Bots fill the other places on the eight-rider grid, and everyone can kick everyone.
 
 The devices find each other through free public Nostr relays (the message is encrypted with the code), then talk directly over WebRTC. There is no server and no account. Google's and Cloudflare's public STUN servers help them connect. On some strict networks a direct connection is not possible; the same Wi-Fi is the safest choice. The player who starts the race runs the pack, and each device runs its own rider.
 
@@ -43,7 +43,7 @@ Open **Track builder** on the menu. It is a 3D view in three steps:
 
 1. **Shape**: start from a ready-made loop, drag the white dots to bend it, and drag a blue dot to add a bend. Pinch to zoom.
 2. **Jumps**: move the marker along the track with a swipe or the arrows, then tap a jump to drop it in.
-3. **Scenery**: pick desert, forest or stadium, the laps and the name.
+3. **Scenery**: pick desert, forest or stadium, and the name.
 
 Tap **Ride it** to race it against the pack. Tracks are saved in the browser.
 
