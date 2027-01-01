@@ -14,18 +14,20 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | --- | --- | --- | --- |
 | Gas | Space | Gas | Right trigger or A |
 | Brake | Shift | Brake | Left trigger or B |
-| Lean into turns | Left and Right | Pad left and right | Stick or pad |
-| Lean back: wheelie | Down | Pad down | Stick or pad down |
-| Lean forward | Up | Pad up | Stick or pad up |
-| Preload for the big jumps | Hold Down before the ramp, then quickly Up on the face | Same on the pad | Same on the stick |
-| Backflip | Down in the air | Pad down in the air | Down in the air |
-| Trick | F and an arrow in the air, let go before you land | Kick and the pad | X and the stick |
+| Lean into turns | Left and Right | Stick left and right | Stick or pad |
+| Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
+| Lean forward | Up | Stick up | Stick or pad up |
+| Preload for the big jumps | Hold Down before the ramp, then quickly Up on the face | Same on the stick | Same on the stick |
+| Backflip | Down in the air | Stick down in the air | Down in the air |
+| Trick | F and an arrow in the air, let go before you land | Kick and the stick | X and the stick |
 | Kick a rider next to you | F | Kick | X |
-| Back to track, camera, sound, pause | R, C, M, P | Buttons at the top | Y for camera, Start to pause |
+| Back to track, camera, sound, pause | R, C, M, P | Pause button, top right | Y for camera, Start to pause |
 
 W, A, S and D work like the arrows. **Learn the controls** on the menu opens a short training track that teaches each one.
 
-On an iPhone or iPad, open the play link in Safari, tap Share, then Add to Home Screen, and start it from the new icon to play full screen.
+On an iPhone or iPad, tap the pause button, then **Move and resize**, to drag the controls where you like and change their size.
+
+For full screen, open the play link in Safari, tap Share, then Add to Home Screen, and start it from the new icon.
 
 Earn money for the bike shop with race prizes and by landing tricks, wheelies and kicks. Colours are free. Money and upgrades are saved in the browser that you play in.
 
