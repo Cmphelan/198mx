@@ -220,7 +220,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-01j';
+const VER='2027-01-01k';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -931,7 +931,7 @@ function step(b,dt){
     const yr=b.stB*Math.min(2.5,gr/Math.max(sp,3.5))*clamp(sp/3.5)*(vf<0?-1:1)*(I.brake&&sp>6?1.18:1)*(b.wh>.1?.6:b.ls<-.5?1.07:1);b.yaw-=yr*dt;
     const ns=Math.sin(b.yaw),nc=Math.cos(b.yaw);
     // re-split velocity against the new heading, tyres pull it back in line
-    const vx=sl*vf+co*vl,vz=co*vf-sl*vl;let f2=vx*ns+vz*nc,l2=vx*nc-vz*ns;const grip=(on?7.5:4.2)*(I.brake?.55:1),l3=l2*Math.exp(-grip*dt);f2+=Math.sign(f2)*(Math.abs(l2)-Math.abs(l3))*.5;b.slide=l3;b.vx=ns*f2+nc*l3;b.vz=nc*f2-ns*l3;vf=f2;
+    const vx=sl*vf+co*vl,vz=co*vf-sl*vl;let f2=vx*ns+vz*nc,l2=vx*nc-vz*ns;const grip=(on?7.5:4.2)*(I.brake?.55:1),l3=l2*Math.exp(-grip*dt);f2=Math.sign(f2)*Math.min(Math.abs(f2)+(I.gas?.5:.28)*(Math.abs(l2)-Math.abs(l3)),Math.sqrt(Math.max(0,vf*vf+vl*vl-l3*l3)));/* a turn never adds speed, and off the gas it costs some */b.slide=l3;b.vx=ns*f2+nc*l3;b.vz=nc*f2-ns*l3;vf=f2;
     {const t=V0===VE.atv?-b.sl*.9-yr*.06:clamp(Math.atan(yr*sp/13)*.95,-.9,.9);b.rlv=(b.rlv||0)+((t-b.roll)*(V0===VE.atv?120:62)-b.rlv*(V0===VE.atv?20:13.5))*dt;b.roll+=b.rlv*dt};b.pitch=damp(b.pitch,Math.atan(b.gp)+(V0===VE.atv?0:clamp(a/90,-.05,.08)),26,dt);b.pv=0;b.whip=damp(b.whip,0,9,dt);
     // preload: lean back on the run-up to squash the suspension, flick forward on the face to spring off the lip
     const ft=k.feat(b.idx);{const v=Math.hypot(b.vx,b.vz),c=b.vk||1,up=ft&&ft.u>ft.lip*.25&&ft.u<ft.lip+1&&v>8&&b.gp>.1,g=HANG;carry(b,up?Math.min(c,lerp(1,g,ss(.25,1,ft.u/ft.lip))):c+(1-c)*(1-Math.exp(-2.4*dt)))}b.ldz=sp>5&&((ft&&ft.u<ft.lip)||b.gp>.12);
