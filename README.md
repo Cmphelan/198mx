@@ -18,7 +18,6 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
 | Lean forward | Up | Stick up | Stick or pad up |
 | Preload for the big jumps | Hold Down before the ramp, then let go on the face. Pressing Up there jumps higher | Same on the stick | Same on the stick |
-| Scrub: lower and faster over a jump | Hold Left or Right as you ride up the jump (or tap Q or E) | Hold the stick left or right as you ride up the jump (or swipe with either thumb) | Stick left or right, or bumpers |
 | Backflip | Down in the air | Stick down in the air | Down in the air |
 | Trick | F and an arrow in the air, let go before you land | Kick and the stick | X and the stick |
 | Kick a rider next to you | F | Kick | X |
