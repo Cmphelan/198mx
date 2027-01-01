@@ -1,133 +1,164 @@
--- 198MX friends' leaderboard, for a Supabase project used only by this game.
--- The tables are closed to everyone. The game can only call the functions below,
--- and each one needs the group code. Changing or deleting an entry also needs the
--- secret that only that player's device has. Codes and secrets are stored as hashes.
+-- 198MX online leaderboard, for a Supabase project used only by this game.
+-- Everyone who knows the entry code shares one leaderboard. The code is not in this
+-- file or in the game: put it on the marked line below before you run this, and don't
+-- save a copy with the code in a public place.
+-- The tables are closed to everyone. The game can only call the functions below. Each
+-- player's device has its own secret, and the code and the secrets are stored as hashes.
+-- Running this again is safe: riders and times stay, and you get a new owner code.
 create schema if not exists mx;
 revoke all on schema mx from public, anon, authenticated;
 
-create table if not exists mx.grp (
-  code bytea primary key,
-  owner text not null,
-  out text[] not null default '{}',
-  made timestamptz not null default now(),
-  used timestamptz not null default now()
+-- the earlier version, with a separate code for each group
+drop function if exists public.mx_join(text, text, text, boolean, text), public.mx_submit(text, text, text, text, text, int, int, text, text, jsonb),
+  public.mx_board(text, text), public.mx_ghost(text, text, text), public.mx_people(text, text, text), public.mx_leave(text, text, text, text);
+drop function if exists mx.ok(text, text, text);
+drop table if exists mx.run, mx.person, mx.grp;
+
+create table if not exists mx.setting (
+  one boolean primary key default true check (one),
+  code bytea,
+  boss bytea
 );
-create table if not exists mx.person (
-  code bytea not null references mx.grp on delete cascade,
-  id text not null,
+create table if not exists mx.rider (
+  id text primary key,
   secret bytea not null,
   name text not null,
-  primary key (code, id)
+  boss boolean not null default false,
+  out boolean not null default false,
+  at timestamptz not null default now()
 );
-create table if not exists mx.run (
-  code bytea not null,
-  id text not null,
+create table if not exists mx.lap (
+  id text not null references mx.rider on delete cascade,
   trk text not null,
   ms int not null,
-  pts int not null,
   veh text not null,
   style jsonb not null,
   ghost text not null,
   at timestamptz not null default now(),
-  primary key (code, trk, id),
-  foreign key (code, id) references mx.person on delete cascade
+  primary key (trk, id)
 );
-alter table mx.grp enable row level security;
-alter table mx.person enable row level security;
-alter table mx.run enable row level security;
+create table if not exists mx.miss (at timestamptz not null default now());
+alter table mx.setting enable row level security;
+alter table mx.rider enable row level security;
+alter table mx.lap enable row level security;
+alter table mx.miss enable row level security;
 
 create or replace function mx.h(t text) returns bytea language sql immutable set search_path = '' as
 $$ select pg_catalog.sha256(pg_catalog.convert_to('198mx:' || t, 'UTF8')) $$;
 
--- is this device really that member?
-create or replace function mx.ok(p_code text, p_id text, p_secret text) returns boolean language sql stable set search_path = '' as
-$$ select exists (select 1 from mx.person where code = mx.h(p_code) and id = p_id and secret = mx.h(p_secret)) $$;
+-- big and small letters and spaces don't matter in a code
+create or replace function mx.hc(t text) returns bytea language sql immutable set search_path = '' as
+$$ select mx.h('code:' || pg_catalog.lower(pg_catalog.regexp_replace(t, '[[:space:]-]', '', 'g'))) $$;
+
+-- is this device really that rider, and still allowed in?
+create or replace function mx.ok(p_id text, p_secret text) returns boolean language sql stable set search_path = '' as
+$$ select exists (select 1 from mx.rider where id = p_id and secret = mx.h(p_secret) and not out) $$;
+
+create or replace function mx.boss(p_id text, p_secret text) returns boolean language sql stable set search_path = '' as
+$$ select exists (select 1 from mx.rider where id = p_id and secret = mx.h(p_secret) and boss) $$;
 
 create or replace function mx.clean(t text) returns text language sql immutable set search_path = '' as
 $$ select coalesce(nullif(pg_catalog.btrim(pg_catalog.left(pg_catalog.regexp_replace(coalesce(t, ''), '[<>&"`\\/[:cntrl:]]', '', 'g'), 16)), ''), 'Rider') $$;
 
-create or replace function public.mx_join(p_id text, p_secret text, p_code text, p_new boolean, p_name text)
+-- come in with the entry code, or with the owner code to be able to remove people
+create or replace function public.mx_enter(p_id text, p_secret text, p_code text, p_name text)
 returns text language plpgsql volatile security definer set search_path = '' as $$
-declare c bytea := mx.h(p_code); g mx.grp;
+declare s mx.setting; r mx.rider; c bytea := mx.hc(p_code); own boolean;
 begin
-  if p_code !~ '^[A-HJ-NP-Z2-9]{10}$' or p_id !~ '^[0-9a-f]{32}$' or p_secret !~ '^[0-9a-f]{32}$' then raise exception 'bad'; end if;
-  if p_new then
-    -- groups nobody has used for a year go away, and only so many can be made in a day
-    delete from mx.grp where used < pg_catalog.now() - interval '1 year';
-    if (select pg_catalog.count(*) from mx.grp where made > pg_catalog.now() - interval '1 day') >= 50 then raise exception 'busy'; end if;
-    insert into mx.grp (code, owner) values (c, p_id) on conflict do nothing;
+  if p_id !~ '^[0-9a-f]{32}$' or p_secret !~ '^[0-9a-f]{32}$' or p_code is null or pg_catalog.length(p_code) > 60 then raise exception 'bad'; end if;
+  -- one at a time, and after 60 wrong codes in an hour nobody new gets in for a while, so guessing is hopeless
+  select * into s from mx.setting for update;
+  if s.code is null then return 'off'; end if;
+  delete from mx.miss where at < pg_catalog.now() - interval '1 hour';
+  if (select pg_catalog.count(*) from mx.miss) >= 60 then return 'busy'; end if;
+  own := c = s.boss;
+  if not own and c <> s.code then insert into mx.miss default values; return 'no'; end if;
+  select * into r from mx.rider where id = p_id;
+  if found then
+    if r.secret <> mx.h(p_secret) then return 'no'; end if;
+    if r.out and not own then return 'out'; end if;
+    update mx.rider set name = mx.clean(p_name), boss = boss or own, out = false where id = p_id;
+  else
+    if not own and ((select pg_catalog.count(*) from mx.rider where not out) >= 40 or (select pg_catalog.count(*) from mx.rider) >= 400) then return 'full'; end if;
+    insert into mx.rider (id, secret, name, boss) values (p_id, mx.h(p_secret), mx.clean(p_name), own);
   end if;
-  select * into g from mx.grp where code = c for update;
-  if not found then return 'none'; end if;
-  if p_id = any (g.out) then return 'out'; end if;
-  if exists (select 1 from mx.person where code = c and id = p_id) then
-    if not mx.ok(p_code, p_id, p_secret) then return 'none'; end if;
-    update mx.person set name = mx.clean(p_name) where code = c and id = p_id;
-    return 'ok';
-  end if;
-  if (select pg_catalog.count(*) from mx.person where code = c) >= 30 then return 'full'; end if;
-  insert into mx.person (code, id, secret, name) values (c, p_id, mx.h(p_secret), mx.clean(p_name));
-  return 'ok';
+  return case when own or r.boss then 'boss' else 'ok' end;
 end $$;
 
-create or replace function public.mx_submit(p_id text, p_secret text, p_code text, p_trk text, p_name text, p_ms int, p_pts int, p_ghost text, p_veh text, p_style jsonb)
+create or replace function public.mx_submit(p_id text, p_secret text, p_trk text, p_name text, p_ms int, p_ghost text, p_veh text, p_style jsonb)
 returns text language plpgsql volatile security definer set search_path = '' as $$
-declare c bytea := mx.h(p_code);
 begin
-  if not mx.ok(p_code, p_id, p_secret) then raise exception 'not in group'; end if;
-  if p_trk !~ '^[0-9]-[0-9]{3,4}$' or p_ms is null or p_ms not between 5000 and 200000 or p_pts is null or p_pts not between 0 and 999990
-     or p_ghost !~ '^[A-Za-z0-9+/]+=*$' or pg_catalog.length(p_ghost) not between 1000 and 60000
-     or p_veh not in ('b250', 'b450', 'atv') or pg_catalog.jsonb_typeof(p_style) <> 'object' or pg_catalog.length(p_style::text) > 600
+  if not mx.ok(p_id, p_secret) then return 'out'; end if;
+  if p_trk is null or p_trk !~ '^[0-9]-[0-9]{3,4}$' or p_ms is null or p_ms not between 5000 and 200000
+     or p_ghost is null or p_ghost !~ '^[A-Za-z0-9+/]+=*$' or pg_catalog.length(p_ghost) not between 1000 and 60000
+     or p_veh is null or p_veh not in ('b250', 'b450', 'atv') or p_style is null or pg_catalog.jsonb_typeof(p_style) <> 'object' or pg_catalog.length(p_style::text) > 600
   then raise exception 'bad'; end if;
-  update mx.grp set used = pg_catalog.now() where code = c;
-  update mx.person set name = mx.clean(p_name) where code = c and id = p_id;
-  insert into mx.run as r (code, id, trk, ms, pts, veh, style, ghost) values (c, p_id, p_trk, p_ms, p_pts, p_veh, p_style, p_ghost)
-  on conflict (code, trk, id) do update set
-    pts = greatest(r.pts, excluded.pts),
-    veh = case when excluded.ms <= r.ms then excluded.veh else r.veh end,
-    style = case when excluded.ms <= r.ms then excluded.style else r.style end,
-    ghost = case when excluded.ms <= r.ms then excluded.ghost else r.ghost end,
-    ms = least(r.ms, excluded.ms), at = pg_catalog.now();
+  -- a rider has no use for more than a few tracks at once; old weeks go away after half a year
+  delete from mx.lap where at < pg_catalog.now() - interval '26 weeks';
+  if (select pg_catalog.count(*) from mx.lap where id = p_id) >= 40 and not exists (select 1 from mx.lap where id = p_id and trk = p_trk) then raise exception 'bad'; end if;
+  update mx.rider set name = mx.clean(p_name) where id = p_id;
+  insert into mx.lap as l (id, trk, ms, veh, style, ghost) values (p_id, p_trk, p_ms, p_veh, p_style, p_ghost)
+  on conflict (trk, id) do update set ms = excluded.ms, veh = excluded.veh, style = excluded.style, ghost = excluded.ghost, at = pg_catalog.now()
+    where excluded.ms <= l.ms;
   return 'ok';
 end $$;
 
-create or replace function public.mx_board(p_code text, p_trk text)
+-- null means: you are not in
+create or replace function public.mx_board(p_id text, p_secret text, p_trk text)
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select coalesce(pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object('id', r.id, 'name', p.name, 'ms', r.ms, 'pts', r.pts) order by r.ms), '[]'::jsonb)
-  from mx.run r join mx.person p on p.code = r.code and p.id = r.id where r.code = mx.h(p_code) and r.trk = p_trk
+  select pg_catalog.jsonb_build_object('boss', mx.boss(p_id, p_secret), 'l', (select coalesce(pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object('id', r.id, 'name', r.name, 'ms', l.ms) order by l.ms), '[]'::jsonb)
+    from mx.lap l join mx.rider r on r.id = l.id where l.trk = p_trk and not r.out))
+  where mx.ok(p_id, p_secret)
 $$;
 
-create or replace function public.mx_ghost(p_code text, p_trk text, p_who text)
+create or replace function public.mx_ghost(p_id text, p_secret text, p_trk text, p_who text)
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select pg_catalog.jsonb_build_object('ghost', ghost, 'veh', veh, 'style', style) from mx.run where code = mx.h(p_code) and trk = p_trk and id = p_who
+  select pg_catalog.jsonb_build_object('ghost', l.ghost, 'veh', l.veh, 'style', l.style) from mx.lap l join mx.rider r on r.id = l.id
+  where l.trk = p_trk and l.id = p_who and not r.out and mx.ok(p_id, p_secret)
 $$;
 
-create or replace function public.mx_people(p_id text, p_secret text, p_code text)
-returns jsonb language sql stable security definer set search_path = '' as $$
-  select pg_catalog.jsonb_build_object('own', g.owner = p_id,
-    'l', (select pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object('id', p.id, 'name', p.name) order by p.name) from mx.person p where p.code = g.code))
-  from mx.grp g where g.code = mx.h(p_code) and mx.ok(p_code, p_id, p_secret)
-$$;
-
--- leave and delete your own times, or, for whoever made the group, remove someone for good
-create or replace function public.mx_leave(p_id text, p_secret text, p_code text, p_who text)
+-- leave, and delete your own times
+create or replace function public.mx_leave(p_id text, p_secret text)
 returns text language plpgsql volatile security definer set search_path = '' as $$
-declare c bytea := mx.h(p_code); boss boolean;
 begin
-  if not mx.ok(p_code, p_id, p_secret) then return 'ok'; end if;
-  select owner = p_id into boss from mx.grp where code = c;
-  if p_who <> p_id then
-    if not boss then raise exception 'not yours'; end if;
-    update mx.grp set out = pg_catalog.array_append(out, p_who) where code = c and not p_who = any (out);
-  end if;
-  delete from mx.person where code = c and id = p_who;
-  if not exists (select 1 from mx.person where code = c) then delete from mx.grp where code = c;
-  elsif p_who = p_id and boss then update mx.grp set owner = (select id from mx.person where code = c order by id limit 1) where code = c; end if;
+  if mx.ok(p_id, p_secret) then delete from mx.rider where id = p_id; end if;
+  return 'ok';
+end $$;
+
+-- only for the owner: everyone who is in or was removed
+create or replace function public.mx_riders(p_id text, p_secret text)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object('id', id, 'name', name, 'boss', boss, 'out', out) order by out, at desc) from mx.rider where mx.boss(p_id, p_secret)
+$$;
+
+-- only for the owner: remove a rider and their times, or let them back in
+create or replace function public.mx_kick(p_id text, p_secret text, p_who text, p_out boolean)
+returns text language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not mx.boss(p_id, p_secret) then raise exception 'not yours'; end if;
+  if p_out is null or p_who = p_id then raise exception 'bad'; end if;
+  update mx.rider set out = p_out, boss = false where id = p_who;
+  if p_out then delete from mx.lap where id = p_who; end if;
+  return 'ok';
+end $$;
+
+-- only for the owner: a new entry code. Everyone who is already in stays in
+create or replace function public.mx_code(p_id text, p_secret text, p_code text)
+returns text language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not mx.boss(p_id, p_secret) then raise exception 'not yours'; end if;
+  if p_code is null or pg_catalog.length(pg_catalog.regexp_replace(p_code, '[[:space:]-]', '', 'g')) not between 8 and 40 then return 'short'; end if;
+  update mx.setting set code = mx.hc(p_code);
   return 'ok';
 end $$;
 
 revoke all on all functions in schema mx from public, anon, authenticated;
-revoke all on function public.mx_join(text, text, text, boolean, text), public.mx_submit(text, text, text, text, text, int, int, text, text, jsonb),
-  public.mx_board(text, text), public.mx_ghost(text, text, text), public.mx_people(text, text, text), public.mx_leave(text, text, text, text) from public;
-grant execute on function public.mx_join(text, text, text, boolean, text), public.mx_submit(text, text, text, text, text, int, int, text, text, jsonb),
-  public.mx_board(text, text), public.mx_ghost(text, text, text), public.mx_people(text, text, text), public.mx_leave(text, text, text, text) to anon;
+revoke all on function public.mx_enter(text, text, text, text), public.mx_submit(text, text, text, text, int, text, text, jsonb), public.mx_board(text, text, text),
+  public.mx_ghost(text, text, text, text), public.mx_leave(text, text), public.mx_riders(text, text), public.mx_kick(text, text, text, boolean), public.mx_code(text, text, text) from public, anon, authenticated;
+grant execute on function public.mx_enter(text, text, text, text), public.mx_submit(text, text, text, text, int, text, text, jsonb), public.mx_board(text, text, text),
+  public.mx_ghost(text, text, text, text), public.mx_leave(text, text), public.mx_riders(text, text), public.mx_kick(text, text, text, boolean), public.mx_code(text, text, text) to anon;
+
+-- the entry code goes between the quotes on the next line. The result shows your owner code: keep it to yourself
+with c as (select nullif('PUT-THE-ENTRY-CODE-HERE', 'PUT-THE-' || 'ENTRY-CODE-HERE') as entry, 'OWNER' || pg_catalog.upper(pg_catalog.left(pg_catalog.replace(pg_catalog.gen_random_uuid()::text, '-', ''), 12)) as owner),
+  s as (insert into mx.setting (code, boss) select mx.hc(entry), mx.hc(owner) from c on conflict (one) do update set code = coalesce(excluded.code, mx.setting.code), boss = excluded.boss returning code)
+select c.owner as "Your owner code", case when s.code is null then 'No entry code yet. Put it in the file and run it again' else 'Ready' end as "Status" from c, s;

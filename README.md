@@ -2,7 +2,7 @@
 
 ![198MX logo](logo.svg)
 
-An original 3D motocross racing game for the browser. Race dirt bikes or quads against Bandito Buritto and six other rivals on nine tracks, five outdoor and four supercross, over 1, 2, 3, 5, 7 or 10 laps. Hit big jumps, do tricks, kick rivals off their bikes, and go for the win, the most points, or both.
+An original 3D motocross racing game for the browser. Race dirt bikes or quads against Bandito Buritto and six other rivals on nine tracks, five outdoor and four supercross, over 1, 2, 3, 5, 7 or 10 laps. Hit big jumps, do tricks, kick rivals off their bikes, and go for the win.
 
 ## Play
 
@@ -29,7 +29,7 @@ On an iPhone or iPad, tap the pause button, then **Move and resize**, to drag th
 
 For full screen on an iPhone, open the play link in Safari, tap Share, then **Add to Home Screen**, leave **Open as Web App** on, and start the game from its new icon. The Home Screen app keeps its own save, separate from Safari's.
 
-Every race has two winners: the rider who finishes first, and the rider with the most points. Tricks, whips, flips, wheelies, big air, rhythm combos and kicks score points. All bikes and quads ride the same, and **My bike** changes how yours looks. Wins and best scores are saved in the browser that you play in.
+There are no points: the first rider over the line wins, and a championship goes to the fastest total time over three rounds. All bikes and quads ride the same, and **My bike** changes how yours looks. Wins and best times are saved in the browser that you play in.
 
 ## Multiplayer
 
@@ -37,11 +37,13 @@ On the **Race** tab pick **Multiplayer**, then choose how to race.
 
 ### Race ghosts
 
-There is a new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. **Last week** shows who won.
+There is a brand new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. **Last week** shows who won.
 
-To race friends' ghosts, tap **Friends group** and make a group, then send the invite link or the ten-character code. The leaderboard shows everyone's best lap and points for the week, and you can race up to three ghosts at once, whether or not those friends are online.
+Race ghosts opens with a code that the owner of this game gives to people they know. Everyone who is in shares one leaderboard, which shows each rider's best lap for the week, and you can race up to three ghosts at once, whether or not those friends are online.
 
-The group's rider names, bike colours, lap times, points and recorded laps are stored in an online database (Supabase). There is no account, email or password. Only people with the code can see a group, so give it only to people you know and use a nickname. **Leave and delete my times** removes everything of yours from the group, the person who made the group can remove someone for good, and groups that nobody uses for a year are deleted.
+Rider names, bike colours, lap times and recorded laps are stored in an online database (Supabase). There is no account, email or password, and the code is checked by the database, not by the page. Use a nickname. **Leave** deletes everything of yours. Only the owner can remove people or change the code. Lap times older than half a year are deleted.
+
+To run a leaderboard of your own, make a Supabase project, put an entry code in `server/leaderboard.sql`, run it there, and put the project's address and publishable key in `LB` in `index.html`. The result of the script shows an owner code. Type that one in the game to become the owner.
 
 ### Race live
 
@@ -74,6 +76,7 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 ## Files
 
 - `index.html`: the 3D game and its track builder
+- `weeks.js`: the weekly tracks, one line each. Add lines at the end for more weeks
 - `excitebike.js`: the retro side-view mode
 - `sound/`: the recorded bike engine and the code that plays it
 - `server/leaderboard.sql`: the online leaderboard's database
