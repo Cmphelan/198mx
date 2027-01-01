@@ -33,7 +33,7 @@ There are no points: the first rider over the line wins, and a championship goes
 
 ## Multiplayer
 
-On the **Race** tab pick **Multiplayer**, then choose how to race.
+On the **Race** tab pick **Multiplayer**, then choose how to race. On a phone or tablet, multiplayer only opens from the Home Screen icon, because a browser tab can forget who you are.
 
 ### Race ghosts
 
