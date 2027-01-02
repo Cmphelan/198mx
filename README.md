@@ -39,7 +39,7 @@ On the **Race** tab pick **Multiplayer**, then choose how to race. On a phone or
 
 ### Race ghosts
 
-There is a brand new track every week, the same one for everybody, and the leaderboard starts fresh every Monday. Ride one lap. The game records your best lap of the week, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. Bots race around you too (choose 0, 1, 3, 5 or 7 before you start): you can kick them, and they can kick you when they are right beside you. A kick only knocks a rider off when you are right up against them. From a little further away they wobble, and a second kick soon after finishes it. Only real riders count on the leaderboard. **Last week** shows who won.
+There are two brand new tracks every week, one motocross and one supercross, the same for everybody. Each has its own leaderboard, and both start fresh every Monday. Pick a track and ride one lap. The game records your best lap of the week on each, and next time a see-through copy of it rides with you. Ghosts can't be kicked and don't get in the way. Bots race around you too (choose 0, 1, 3, 5 or 7 before you start): you can kick them, and they can kick you when they are right beside you. A kick only knocks a rider off when you are right up against them. From a little further away they wobble, and a second kick soon after finishes it. Only real riders count on the leaderboard. **Last week** shows who won.
 
 Race ghosts opens with a code that the owner of this game gives to people they know. Everyone who is in shares one leaderboard, which shows each rider's best lap for the week, and you can race up to three ghosts at once, whether or not those friends are online.
 
@@ -78,7 +78,7 @@ The page loads three.js and two fonts from public CDNs, so it needs an internet 
 ## Files
 
 - `index.html`: the 3D game and its track builder
-- `weeks.js`: the weekly tracks, one line each. Add lines at the end for more weeks
+- `weeks.js`: the weekly tracks, two lists with one line per week (one motocross and one supercross each week). Add lines at the end of both for more weeks
 - `excitebike.js`: the retro side-view mode
 - `sound/`: the recorded bike engine and the code that plays it
 - `server/leaderboard.sql`: the online leaderboard's database
