@@ -230,7 +230,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-02a';
+const VER='2027-01-02b';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -905,7 +905,7 @@ function mkRacer(veh,st,name,isMe){const bk=makeBike(veh,st),rd=makeRider(st);bk
   const b={veh,V:VE[veh],st,name,isMe,bk,rd,x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,pitch:0,pv:0,roll:0,whip:0,gnd:1,air:0,idx:0,prog:0,lat:0,spin:0,comp:0,cv:0,ab:0,tr:null,tb:0,pre:0,crash:0,ghost:0,kick:0,kside:1,kcd:0,off:0,lane:0,laneT:0,skill:1,score:0,flip:0,trT:0,trs:{},inp:{},stB:0,slide:0,gp:0,sl:0,vk:1,boost:0,bT:0,preT:0,pop:0,tk:null,ldz:false,hs:0,wh:0,wv:0,whT:0,ls:0,lL:0,fin:0,best:0,lapT:0,lapN:0,mk:0,rx:0,cash:0,kicks:0};return b}
 function freeRacer(b){if(b.tag){W.scene.remove(b.tag);b.tag.material.map.dispose();b.tag.material.dispose()}W.scene.remove(b.bk.root,b.rd.g);b.bk.free();b.rd.free()}
 function myStyle(){return{...S.col,num:S.num||'1',name:S.name==='Player 1'?'':S.name,me:1}}
-function place(b,s,lat,v=0){const k=W.k,q=W.at(s,lat);b.idx=q.j;b.x=q.x;b.z=q.z;b.y=W.h(q.x,q.z);b.yaw=q.a;b.vx=Math.sin(q.a)*v;b.vz=Math.cos(q.a)*v;b.vy=0;b.tkN=null;b.boost=b.pop=b.wh=b.wv=b.whT=b.ls=b.pitch=b.pv=b.roll=b.whip=b.tb=b.flip=b.air=b.cv=b.comp=b.off=0;b.gnd=1;b.crash=b.csd=b.ps=0;b.tr=null;b.lat=lat;b.vk=1;b.whv=b.rlv=b.rs=b.rv=0;b.oI=null;if(b.rd.g.parent!==b.bk.body){b.bk.body.add(b.rd.g);b.rd.g.position.set(0,0,0);b.rd.g.rotation.set(0,0,0)}}
+function place(b,s,lat,v=0){const k=W.k,q=W.at(s,lat);b.idx=q.j;b.x=q.x;b.z=q.z;b.y=W.h(q.x,q.z);b.yaw=q.a;b.vx=Math.sin(q.a)*v;b.vz=Math.cos(q.a)*v;b.vy=0;b.tkN=null;b.boost=b.pop=b.wh=b.wv=b.whT=b.ls=b.pitch=b.pv=b.roll=b.whip=b.tb=b.flip=b.air=b.cv=b.comp=b.off=0;b.gnd=1;b.gT=9;b.crash=b.csd=b.ps=0;b.tr=null;b.lat=lat;b.vk=1;b.whv=b.rlv=b.rs=b.rv=0;b.oI=null;if(b.rd.g.parent!==b.bk.body){b.bk.body.add(b.rd.g);b.rd.g.position.set(0,0,0);b.rd.g.rotation.set(0,0,0)}}
 const G=19,VC=4,softV=v=>v>VC?VC+2.3*(1-Math.exp(-(v-VC)/4)):v,POP=4.3;// launch speed levels off near 6 m/s, a preload adds the rest
 function crash(b,ix=0,iz=0,why){if(b.crash||b.ghost>0||b.fin)return;b.crash=1.9;b.pitch+=b.wh;b.wh=b.wv=b.whT=0;b.tr=null;b.pre=0;b.cr={vx:b.vx*.6,vy:3+Math.random()*2,vz:b.vz*.6,rx:(Math.random()-.5)*5,rz:(Math.random()<.5?-1:1)*(3+Math.random()*3)};
   b.bk.body.updateWorldMatrix(true,false);W.scene.attach(b.rd.g);b.ra={vx:b.vx*.85+ix,vy:Math.max(b.vy,0)+4,vz:b.vz*.85+iz,rx:4+Math.random()*4,ry:(Math.random()-.5)*5,s:0};
@@ -919,14 +919,15 @@ const ratio=(b,q)=>{const x=Math.hypot(b.vx,b.vz)/(b.vk||1)/q.vr;return b.isMe&&
 function aim(b,q){if(q.nm==='rh')return aimR(b,q);const x=ratio(b,q)-(b.pop>=.45||b.big?0:.06),D=q.L-q.clr,sw=q.clr+D*.35;let u=x>1?sw+(x-1)/.11*(q.L-.5-sw):sw-(1-x)/.09*(sw-q.clr);
   if(b.big&&b.pop<.45)u=q.clr-1.4-Math.max(0,1-x)*14;u=clamp(u,Math.max(q.lip+4,q.clr-8),q.L+2.5);b.tu=u;
   let a=.5,c=13;for(let n=0;n<12;n++){const m=(a+c)/2;if(landAt(b,q,m)<u)a=m;else c=m}b.vy=(a+c)/2}
-// rhythm sections: the bike settles onto the nearest back side, so they flow without a preload and a preload carries you further
-function aimR(b,q){const k=W.k,x=ratio(b,q);const top=b.pop>.45?13:10,v0=clamp(b.vy*(1.15+Math.max(0,x-1.05)),1,top);let best=b.vy,bc=1e9,bd=0;
-  for(let v=b.pop<.45&&x<1.08?-2.6:.8;v<=(x<.85?2:top);v+=.3){const s=q.id+landAt(b,q,v),h=k.featAt(s),d=k.featAt(s+.7)-k.featAt(s-.7),c=5*Math.max(0,d)+2*Math.max(0,k.featAt(s+2)-h)-2*Math.min(.5,Math.max(0,-d))+Math.abs(v-v0)*.16;if(c<bc){bc=c;best=v;bd=d}}b.vy=bd>.12&&b.pop<.45&&x<1.08?-2.6:best}
+// rhythm sections: without a preload the rider soaks up the bumps, or skims low over them to the next back side. Right after a landing even less, so
+// the bike never bounces. Only a preload makes a real jump out of them
+function aimR(b,q){const k=W.k,x=ratio(b,q),low=b.pop<.45;const top=low?(b.gT<.6?1.2:2.8):13,v0=clamp(b.vy*(1.15+Math.max(0,x-1.05)),1,top);let best=b.vy,bc=1e9,bd=0;
+  for(let v=low?-2.6:.8;v<=(x<.85?Math.min(2,top):top);v+=.3){const s=q.id+landAt(b,q,v),h=k.featAt(s),d=k.featAt(s+.7)-k.featAt(s-.7),c=5*Math.max(0,d)+2*Math.max(0,k.featAt(s+2)-h)-2*Math.min(.5,Math.max(0,-d))+Math.abs(v-v0)*.16;if(c<bc){bc=c;best=v;bd=d}}b.vy=bd>.12&&low?-2.6:best}
 // same landing spot, but higher and slower
 const HANG=.84;
 function flight(b,q){const big=q.nm==='big'||q.nm==='trip'||q.nm==='dbl',d0=landAt(b,q,b.vy)-q.u,t=d0/Math.max(6,Math.hypot(b.vx,b.vz));
   // little hops get the most extra height, so every jump looks like one
-  const ov=q.nm==='rh'?0:Math.max(0,ratio(b,q)-1);carry(b,clamp(t/Math.max(t*1.28,.74)+ov*.7,.66,HANG+.1));if(q.nm==='rh'){aimR(b,q);return}const u0=b.tu||q.u+d0;
+  const ov=q.nm==='rh'?0:Math.max(0,ratio(b,q)-1);if(q.nm==='rh'&&b.pop<.45){carry(b,1);aimR(b,q);return}carry(b,clamp(t/Math.max(t*1.28,.74)+ov*.7,.66,HANG+.1));if(q.nm==='rh'){aimR(b,q);return}const u0=b.tu||q.u+d0;
   for(let n=0;n<60&&b.vy<14.5&&landAt(b,q,b.vy)<u0-.3;n++)b.vy+=.15}
 // carry k of the normal speed: climbing the face trades speed for height, the back side gives it back
 function carry(b,k){const f=k/(b.vk||1);b.vx*=f;b.vz*=f;b.vk=k}
@@ -1002,6 +1003,11 @@ function step(b,dt){
   b.sl=Math.atan((w.h(b.x+c2*.45,b.z-s2*.45)-w.h(b.x-c2*.45,b.z+s2*.45))/.9);
   const v2=b.vx*s2+b.vz*c2,gv=gp*v2;b.gp=gp;b.vy-=G*dt;if(b.gnd&&b.y-gc<.22&&b.vy-gv<2.2&&!b.pop)b.vy-=16*dt;b.y+=b.vy*dt;
   // after a short landing the bike has used up its bounce: it stays down and rolls over the rest of the jump
+  if(b.gnd)b.gT=(b.gT||0)+dt;
+  // just landed: the tires stay on the ground over small bumps and edges. A preload, or the face of a real jump, still takes off
+  if(b.gnd&&!b.boost&&b.gT<1.2&&b.y-gc>0&&b.y-gc<.7){const q=k.feat(b.idx),rh=q&&q.nm==='rh';if(rh||b.gT<.5&&!(q&&q.u>q.lip*.4&&q.u<q.lip+5)){b.y=gc;b.vy=Math.min(b.vy,gv)}}
+  // rolling over the bumps of a rhythm section costs some speed, so lap times stay as they were and a preload pays off
+  if(b.gnd&&!b.pop){const q=k.feat(b.idx);if(q&&q.nm==='rh'){const f=Math.exp(-.25*dt*clamp(Math.hypot(b.vx,b.vz)/8-1));b.vx*=f;b.vz*=f}}
   if(b.csd>0){b.csd-=dt;if(b.gnd&&b.y-gc<.7){b.y=gc;b.vy=Math.min(b.vy,gv)}}
   if(b.y<=gc+.004){const im=gv-b.vy;
     if(!b.gnd&&b.air>.12)land(b,im,Math.atan(gp),v2);
@@ -1029,7 +1035,7 @@ function step(b,dt){
 }
 const i1=s=>s;
 function doKick(b){if(b.kcd||b.crash)return;const s2=Math.sin(b.yaw),c2=Math.cos(b.yaw);let best=4,sd=0;for(const o of bikes)if(o!==b&&!o.crash&&!o.gh){const dx=o.x-b.x,dz=o.z-b.z,l=dx*c2-dz*s2,d=Math.hypot(dx,dz);if(d<best){best=d;sd=Math.sign(l)}}b.kside=sd||(b.inp.steer>0?-1:1);{const q=b.isMe&&!tut?1.3:2.2;if(sd){b.vx+=c2*sd*q;b.vz-=s2*sd*q}}b.kick=.45;b.kd=0;b.kcd=b.isMe&&!tut?1.6:.8;if(b.isMe)snd.swish()}
-function land(b,im,ga,v){
+function land(b,im,ga,v){b.gT=0;
   const wh0=Math.abs(b.whip),pd=wrap(b.pitch-ga),soft=b.isMe?[1.1,.9,.78][S.diff]:9;const rough=b.isMe&&Math.abs(pd)>soft*.55;if(rough){b.vx*=.82;b.vz*=.82;b.cv-=1.5;shake=.35}b.rv=(b.rv||0)-Math.min(im,13)*.17;
   if(b.isMe){if(Math.abs(pd)>soft)return crash(b,0,0,pd>0?'Looped out!':'Over the bars!');if(b.tb>.6)return crash(b,0,0,'Let go sooner!');if(wh0>.9)return crash(b,0,0,'Sideways!')}
   const q=b.tk&&W.k.feat(b.idx),sh=q&&q.id===b.tk.id&&q.u>q.lip+1&&q.u<q.clr&&(q.nm==='big'||q.nm==='trip'||q.nm==='dbl');b.clr=q?(q.id===b.tk.id?(q.u>=q.clr?q.nm:null):b.tk.nm):b.tk?b.tk.nm:null;
