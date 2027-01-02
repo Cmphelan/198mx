@@ -90,7 +90,7 @@ body.xb::after{content:'';position:fixed;inset:0;pointer-events:none;background:
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000a}
 #pos{position:absolute;left:20px;top:14px;font-weight:900;font-style:italic;font-size:76px;line-height:.9}
 #pos small{font-size:30px}
-#lap{position:absolute;left:22px;top:88px;font-size:24px;line-height:1.15;font-weight:700}.stk{position:sticky;bottom:0;padding:8px 0 2px;background:#17181b;box-shadow:0 22px 0 #17181b}@media(max-height:480px){#sheet #mpT td{padding-top:1px;padding-bottom:1px;font-size:18px;line-height:1.2}.bl{margin:4px 0!important}}.two{display:flex;gap:10px;margin:8px 0}.two button{flex:1;padding:14px;border-radius:12px;background:#ffffff14;color:#fff;text-align:left;box-shadow:inset 0 0 0 1px #ffffff26}.two b{display:block;font:italic 800 26px/1.1 'Barlow Condensed',sans-serif;color:var(--y)}.two span{font-size:15px;line-height:1.25}.tpick{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.wkK{margin:2px 0 6px}.wkK button{flex:1}.tpick .wkM{width:92px;height:56px;border-radius:8px;background:#0007}.wkM svg{width:100%;height:100%;display:block}.wkM path{fill:none;stroke:var(--y);stroke-width:4;stroke-linejoin:round}.tpick .wkN{flex:1}.tpick span{font-size:15px;opacity:.8}.tpick b{display:block}.tpick b{font:italic 800 22px/1 'Barlow Condensed',sans-serif}.tpick button{padding:0 14px;height:42px;border-radius:8px;background:#ffffff1f;color:#fff;font-size:17px}[data-gh]{cursor:pointer}#mpT td:nth-child(4){text-align:right;font-weight:800;color:var(--y)}#mpT .u td:nth-child(4){color:#14120f}#mpT .th td{opacity:.65;font-size:.8em;padding-top:0;padding-bottom:0}#mpT .mx{color:var(--y);font-weight:800}#mpT td:nth-child(4){text-align:right;padding-left:18px}
+#lap{position:absolute;left:22px;top:88px;font-size:24px;line-height:1.15;font-weight:700}.stk{position:sticky;bottom:0;padding:8px 0 2px;background:#17181b;box-shadow:0 22px 0 #17181b}@media(max-height:480px){#sheet #mpT td{padding-top:1px;padding-bottom:1px;font-size:18px;line-height:1.2}.bl{margin:4px 0!important}}.two{display:flex;gap:10px;margin:8px 0}.two button{flex:1;padding:14px;border-radius:12px;background:#ffffff14;color:#fff;text-align:left;box-shadow:inset 0 0 0 1px #ffffff26}.two b{display:block;font:italic 800 26px/1.1 'Barlow Condensed',sans-serif;color:var(--y)}.two span{font-size:15px;line-height:1.25}.tpick{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.wkK{margin:2px 0 6px}@media(max-height:480px) and (min-width:600px){.wkH{display:flex;align-items:center;gap:18px;margin-bottom:6px}.wkH h2{margin:0!important;white-space:nowrap}.wkH .wkK{flex:1;margin:0}}.wkK button{flex:1}.tpick .wkM{width:92px;height:56px;border-radius:8px;background:#0007}.wkM svg{width:100%;height:100%;display:block}.wkM path{fill:none;stroke:var(--y);stroke-width:4;stroke-linejoin:round}.tpick .wkN{flex:1}.tpick span{font-size:15px;opacity:.8}.tpick b{display:block}.tpick b{font:italic 800 22px/1 'Barlow Condensed',sans-serif}.tpick button{padding:0 14px;height:42px;border-radius:8px;background:#ffffff1f;color:#fff;font-size:17px}[data-gh]{cursor:pointer}#mpT td:nth-child(4){text-align:right;font-weight:800;color:var(--y)}#mpT .u td:nth-child(4){color:#14120f}#mpT .th td{opacity:.65;font-size:.8em;padding-top:0;padding-bottom:0}#mpT .mx{color:var(--y);font-weight:800}#mpT td:nth-child(4){text-align:right;padding-left:18px}
 #board{position:absolute;left:20px;top:152px;font:700 17px/1.35 "Barlow Condensed",sans-serif}
 #board div.me2{color:var(--y)}
 #map{position:absolute;right:76px;top:14px;width:150px;height:150px}
@@ -230,7 +230,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-02j';
+const VER='2027-01-02k';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -443,7 +443,7 @@ function buildWorld(ti){
     d(x,z){const a=Math.round((x+HALF)/CS),b=Math.round((z+HALF)/CS);return a<0||b<0||a>GN||b>GN?99:D[b*n+a]}};
   const sc=world.scene=new T.Scene,sunD=world.sunD=V(...t.sun).normalize();
   sc.fog=new T.FogExp2(t.fog,t.fd);
-  const sky=world.sky=mkSky(t);
+  const sky=world.sky=mkSky(t);sky.renderOrder=2;
   const ps=new T.Scene;const sk2=mkSky(t);sk2.scale.setScalar(.01);ps.add(sk2);const pg=new T.PMREMGenerator(R);world.env=pg.fromScene(ps,0,.1,100);
   DT.value.set(t.dust).lerp(tc.set(t.dirt),.5);
   {const gd=new T.Mesh(new T.CircleGeometry(60,24),new T.MeshBasicMaterial({color:tc.clone().set(t.dirt).multiplyScalar(.55)}));gd.rotation.x=-Math.PI/2;gd.position.y=-.6;ps.add(gd);world.env2=pg.fromScene(ps,0,.1,100);PM.envMap=world.env2.texture;PM.envMapIntensity=t.arena?1.5:.95;PM.needsUpdate=true}pg.dispose();
@@ -465,21 +465,23 @@ function buildWorld(ti){
      uniform sampler2D det,tA,nA,tB,nB,tC,nC,tM,nM;vec3 mn;float mh;uniform float sA,strata;varying vec3 vT,vW;varying vec3 vP;varying vec2 vL;float rt,sl,vT1;vec3 wn;
      float rh(float x){x+=(texture2D(det,vec2(.3,vT.y*.0041)).g-.5)*4.+(texture2D(det,vec2(x*.02,vT.y*.016)).g-.5)*2.2;return texture2D(det,vec2(x*.12,vT.y*.0053)).r*.75+texture2D(det,vec2(x*.31+.4,vT.y*.013)).r*.25;}`).replace('#include <color_fragment>',`#include <color_fragment>
      wn=normalize(vW);vec2 p=vP.xz;sl=smoothstep(.9,.74,wn.y)*(1.-vT.z);
-     float n2=texture2D(det,p*.047+.3).g,n3=texture2D(det,p*.0085).g,mk=smoothstep(.42,.58,texture2D(det,p*.027).g);
-     vec3 a=mix(texture2D(tA,p*sA).rgb,texture2D(tA,p.yx*sA*.41+.3).rgb,mk)*4.,b=mix(texture2D(tB,p*.42).rgb,texture2D(tB,p.yx*.17+.2).rgb,mk*.7)*4.;
-     vec3 an=abs(wn);float ax=an.x/(an.x+an.z+.001);
+     // every part is only looked up where it shows: that halves the work, and the picture stays the same. vT.z is 1 on the track and 0 beside it
+     float n2=texture2D(det,p*.047+.3).g,n3=texture2D(det,p*.0085).g,ed=0.;
+     vec3 a=vec3(0.),b=a,c=a,an=abs(wn);float ax=an.x/(an.x+an.z+.001);mh=.5;rt=0.;mn=vec3(0.);
+     if(vT.z<.95){float mk=smoothstep(.42,.58,texture2D(det,p*.027).g);a=mix(texture2D(tA,p*sA).rgb,texture2D(tA,p.yx*sA*.41+.3).rgb,mk)*4.;}
      // the racing surface: photo of churned dirt laid along the track, two sizes mixed so it never repeats
-     vec2 q1=vT.xy*vec2(.36,.27),q2=vT.xy*vec2(-.125,.11)+.37;float q3=smoothstep(.35,.65,texture2D(det,vT.xy*vec2(.05,.013)).g);
-     vec3 m1=texture2D(nM,q1).xyz,m2=texture2D(nM,q2).xyz;mh=mix(m1.z,m2.z,.3+.4*q3);mn.xy=(m1.xy*2.-1.)*mix(1.,.55,q3)+(m2.xy*2.-1.)*vec2(-1.,1.)*mix(.5,1.,q3);
-     b=mix(texture2D(tM,q1).rgb,texture2D(tM,q2).rgb,.25+.5*q3)*4.;
-     float r0=rh(vT.x);rt=vT.z*smoothstep(.5,.64,r0);
-     b=pow(b,vec3(1.35))*mix(.5,1.32,smoothstep(.12,.8,mh-rt*.18+n2*.15-.07));
-     vec3 c=mix(texture2D(tC,vP.xy*.075).rgb,texture2D(tC,vP.zy*.075).rgb,ax)*4.;c=c*(.72+.5*mix(texture2D(tC,vP.xy*.017+.2).rgb,texture2D(tC,vP.zy*.017+.2).rgb,ax).g*2.);
-     float ed=smoothstep(.25,.75,vT.z+(mh-.5)*.7*(1.-abs(vT.z*2.-1.)));vT1=ed;
+     if(vT.z>.05){vec2 q1=vT.xy*vec2(.36,.27),q2=vT.xy*vec2(-.125,.11)+.37;float q3=smoothstep(.35,.65,texture2D(det,vT.xy*vec2(.05,.013)).g);
+      vec3 m1=texture2D(nM,q1).xyz,m2=texture2D(nM,q2).xyz;mh=mix(m1.z,m2.z,.3+.4*q3);mn.xy=(m1.xy*2.-1.)*mix(1.,.55,q3)+(m2.xy*2.-1.)*vec2(-1.,1.)*mix(.5,1.,q3);
+      b=mix(texture2D(tM,q1).rgb,texture2D(tM,q2).rgb,.25+.5*q3)*4.;
+      float r0=rh(vT.x);rt=vT.z*smoothstep(.5,.64,r0);
+      b=pow(b,vec3(1.35))*mix(.5,1.32,smoothstep(.12,.8,mh-rt*.18+n2*.15-.07));
+      ed=smoothstep(.25,.75,vT.z+(mh-.5)*.7*(1.-abs(vT.z*2.-1.)));}
+     if(sl>0.){c=mix(texture2D(tC,vP.xy*.075).rgb,texture2D(tC,vP.zy*.075).rgb,ax)*4.;c=c*(.72+.5*mix(texture2D(tC,vP.xy*.017+.2).rgb,texture2D(tC,vP.zy*.017+.2).rgb,ax).g*2.);}
+     vT1=ed;
      diffuseColor.rgb*=mix(mix(a,b,ed),c,sl)*mix(.66+.68*n2,.84+.32*n2,ed)*(.8+.4*n3);
      diffuseColor.rgb*=mix(1.,mix(1.06,.78,rt),ed);`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor-=vT1*(.34*smoothstep(.5,.1,mh)+rt*.16);').replace('#include <normal_fragment_maps>',`
-     vec2 g1=texture2D(nA,vP.xz*sA).xy*2.-1.,g3=mix(texture2D(nC,vP.xy*.075).xy,texture2D(nC,vP.zy*.075).xy,ax)*2.-1.;
-     mn.x-=clamp((rh(vT.x+.07)-rh(vT.x-.07))*3.4,-.5,.5);vec2 g2=vL*mn.x*1.15+vec2(-vL.y,vL.x)*mn.y*1.15;
+     vec2 g1=vec2(0.),g3=g1;if(vT.z<.95)g1=texture2D(nA,vP.xz*sA).xy*2.-1.;if(sl>0.)g3=mix(texture2D(nC,vP.xy*.075).xy,texture2D(nC,vP.zy*.075).xy,ax)*2.-1.;
+     float fr=1.-smoothstep(34.,48.,vViewPosition.z);if(vT.z>.05&&fr>0.)mn.x-=fr*clamp((rh(vT.x+.07)-rh(vT.x-.07))*3.4,-.5,.5);vec2 g2=vL*mn.x*1.15+vec2(-vL.y,vL.x)*mn.y*1.15;
      vec2 nn=mix(g1*1.2,g2,vT1)*(1.-sl);
      normal=normalize((viewMatrix*vec4(normalize(wn+vec3(nn.x,0.,nn.y)+sl*1.5*vec3(g3.x*(1.-ax),g3.y,g3.x*ax)),0.)).xyz);`)};
   const C=40,nc=GN/C,E=C+1,mk=(st)=>{const a=[];for(let z=0;z<C;z+=st)for(let x=0;x<C;x+=st){const p=z*E+x,q=p+st,r=p+st*E,s=r+st;a.push(p,r,q,q,r,s)}
@@ -497,7 +499,9 @@ function buildWorld(ti){
     const g=new T.PlaneGeometry(3400,3400,190,190);g.rotateX(-Math.PI/2);const p=g.attributes.position,c=new Float32Array(p.count*3);
     for(let j=0;j<p.count;j++){const x=p.getX(j),z=p.getZ(j),e=Math.max(Math.abs(x),Math.abs(z));p.setY(j,base(x,z)-(e<222?30:.6))}
     g.computeVertexNormals();for(let j=0;j<p.count;j++){const ny=g.attributes.normal.getY(j);tc.copy(cO[0]).lerp(cO[2],noise(p.getX(j)/60,p.getZ(j)/60));tc.lerp(rock,ss(.9,.6,ny));if(i) tc.lerp(tc.clone().set('#24381d'),.55);c.set([tc.r,tc.g,tc.b],j*3)}
-    g.setAttribute('color',new T.BufferAttribute(c,3));sc.add(new T.Mesh(g,triM(new T.MeshStandardMaterial({vertexColors:true,roughness:1}),i?TX.moss:TX.cliff,i?TX.rock_n:TX.cliff_n,i?.03:.02)))}
+    g.setAttribute('color',new T.BufferAttribute(c,3));const hm=triM(new T.MeshStandardMaterial({vertexColors:true,roughness:1}),i?TX.moss:TX.cliff,i?TX.rock_n:TX.cliff_n,i?.03:.02),tl={},ix=g.index.array;
+    for(let q=0;q<ix.length;q+=3){let u=0,x=0,z=0;for(let e=0;e<3;e++){const j=ix[q+e];if(Math.max(Math.abs(p.getX(j)),Math.abs(p.getZ(j)))<222)u++;x+=p.getX(j)/3;z+=p.getZ(j)/3}if(u===3)continue;const k=Math.floor((x+1700)/486)+'_'+Math.floor((z+1700)/486);(tl[k]??=[]).push(ix[q],ix[q+1],ix[q+2])}
+    for(const k in tl){const q=new T.BufferGeometry;for(const a in g.attributes)q.setAttribute(a,g.attributes[a]);q.setIndex(tl[k]);const bb=new T.Box3;for(const j of tl[k])bb.expandByPoint(tv.fromBufferAttribute(p,j));q.boundingSphere=bb.getBoundingSphere(new T.Sphere);const m=new T.Mesh(q,hm);m.renderOrder=1;m.matrixAutoUpdate=false;sc.add(m)}}
   /* scenery */
   world.solid=[];const free=(x,z,d)=>world.d(x,z)>d;
   if(i===1){const l=[];for(let q=0;q<5200&&l.length<1500;q++){const x=(rr()-.5)*470,z=(rr()-.5)*470;if(!free(x,z,13)||noise(x/34,z/34)<.36)continue;const s=.75+rr()*.8;l.push({x,z,y:world.h(x,z),r:rr()*6,s});world.solid.push([x,z,.45])}
@@ -904,7 +908,14 @@ const RIV=[{name:'Bandito Buritto',num:'7',main:'#e6bd79',accent:'#3f9146',helme
  {name:'Sandy Banks',num:'99',main:'#17171a',accent:'#18b7c9',helmet:'#18b7c9',jersey:'#17171a',rim:'#18b7c9',seat:'#17171a'}];
 let bikes=[],me=null;
 function mkRacer(veh,st,name,isMe){const bk=makeBike(veh,st),rd=makeRider(st);bk.body.add(rd.g);W.scene.add(bk.root);
-  const b={veh,V:VE[veh],st,name,isMe,bk,rd,x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,pitch:0,pv:0,roll:0,whip:0,gnd:1,air:0,idx:0,prog:0,lat:0,spin:0,comp:0,cv:0,ab:0,tr:null,tb:0,pre:0,crash:0,ghost:0,kick:0,kside:1,kcd:0,off:0,lane:0,laneT:0,skill:1,score:0,flip:0,trT:0,trs:{},inp:{},stB:0,slide:0,gp:0,sl:0,vk:1,boost:0,bT:0,preT:0,pop:0,tk:null,ldz:false,hs:0,wh:0,wv:0,whT:0,ls:0,lL:0,fin:0,best:0,lapT:0,lapN:0,mk:0,rx:0,cash:0,kicks:0};return b}
+  const b={veh,V:VE[veh],st,name,isMe,bk,rd,x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,pitch:0,pv:0,roll:0,whip:0,gnd:1,air:0,idx:0,prog:0,lat:0,spin:0,comp:0,cv:0,ab:0,tr:null,tb:0,pre:0,crash:0,ghost:0,kick:0,kside:1,kcd:0,off:0,lane:0,laneT:0,skill:1,score:0,flip:0,trT:0,trs:{},inp:{},stB:0,slide:0,gp:0,sl:0,vk:1,boost:0,bT:0,preT:0,pop:0,tk:null,ldz:false,hs:0,wh:0,wv:0,whT:0,ls:0,lL:0,fin:0,best:0,lapT:0,lapN:0,mk:0,rx:0,cash:0,kicks:0};return lighten(b)}
+// Bikes and riders far away, and their shadows, don't need every spoke and bolt: two simpler versions sit behind the full one in the same index. Points closer together than c become one
+function thin(g,c,look){const P=g.attributes.position,N=look&&g.attributes.normal,C=look&&g.attributes.color,src=g.index?g.index.array:null,n=src?src.length:P.count,mp=new Map,to=new Int32Array(P.count).fill(-1),out=[],seen=new Set;
+  const id=v=>{let t=to[v];if(t>=0)return t;let k=(Math.round(P.getX(v)/c)+128)*65536+(Math.round(P.getY(v)/c)+128)*256+Math.round(P.getZ(v)/c)+128;if(N)k=k*27+(Math.round(N.getX(v))+1)*9+(Math.round(N.getY(v))+1)*3+Math.round(N.getZ(v))+1;if(C)k=k*64+(C.getX(v)*3.9|0)*16+(C.getY(v)*3.9|0)*4+(C.getZ(v)*3.9|0);t=mp.get(k);if(t===undefined)mp.set(k,t=v);return to[v]=t};
+  for(let q=0;q<n;q+=3){const a=id(src?src[q]:q),b=id(src?src[q+1]:q+1),d=id(src?src[q+2]:q+2);if(a===b||b===d||a===d)continue;const lo=Math.min(a,b,d),hi=Math.max(a,b,d),k=(lo*P.count+a+b+d-lo-hi)*P.count+hi;if(seen.has(k))continue;seen.add(k);out.push(a,b,d)}return out}
+const LOD=new WeakMap;function lighten(b){b.bk.root.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;const g=o.geometry,ky=g.index||g.attributes.position,had=LOD.get(ky);if(had){if(had.ix)g.setIndex(had.ix);g.lod=had.lod}if(!g.lod){const n=g.index?g.index.count:g.attributes.position.count,f=thin(g,.018,1),w=thin(g,.035,0);if(n<300||f.length>n*.8&&w.length>n*.8){g.lod=[[0,n],[0,n],[0,n]]}
+      else{const a=new(g.attributes.position.count>65535?Uint32Array:Uint16Array)(n+f.length+w.length);if(g.index)a.set(g.index.array);else for(let i=0;i<n;i++)a[i]=i;a.set(f,n);a.set(w,n+f.length);g.setIndex(new T.BufferAttribute(a,1));g.lod=[[0,n],[n,f.length],[n+f.length,w.length]]}LOD.set(ky,{lod:g.lod,ix:g.index});if(g.index)LOD.set(g.index,{lod:g.lod,ix:g.index})}
+    const d=g.drawRange,L=g.lod,use=k=>{d.start=L[k][0];d.count=L[k][1]};use(0);o.onBeforeRender=(R,s,c)=>use(c===cam&&b.cd>15?1:0);o.onBeforeShadow=()=>use(2)});return b}
 function freeRacer(b){if(b.tag){W.scene.remove(b.tag);b.tag.material.map.dispose();b.tag.material.dispose()}W.scene.remove(b.bk.root,b.rd.g);b.bk.free();b.rd.free()}
 function myStyle(){return{...S.col,num:S.num||'1',name:S.name==='Player 1'?'':S.name,me:1}}
 function place(b,s,lat,v=0){const k=W.k,q=W.at(s,lat);b.idx=q.j;b.x=q.x;b.z=q.z;b.y=W.h(q.x,q.z);b.yaw=q.a;b.vx=Math.sin(q.a)*v;b.vz=Math.cos(q.a)*v;b.vy=0;b.tkN=null;b.boost=b.pop=b.wh=b.wv=b.whT=b.ls=b.pitch=b.pv=b.roll=b.whip=b.tb=b.flip=b.air=b.cv=b.comp=b.off=0;b.gnd=1;b.crash=b.csd=b.ps=0;b.tr=null;b.lat=lat;b.vk=1;b.whv=b.rlv=b.rs=b.rv=0;b.oI=null;if(b.rd.g.parent!==b.bk.body){b.bk.body.add(b.rd.g);b.rd.g.position.set(0,0,0);b.rd.g.rotation.set(0,0,0)}}
@@ -1500,7 +1511,7 @@ let ghSel=null,ghB=null,ghN=0;
 const GBN=[0,1,3,5,7],gBots=()=>GBN.includes(S.gbots)?S.gbots:5;
 async function ghHome(msg,w=wkNow()){if(LB.url&&!S.in){ghGate(msg);return}const now=w===wkNow(),q=++ghN;await wkLoad();if(!WEEKS.length){sheet('<h2>Weekly race</h2><p>Could not load this week\'s track. Check your internet and try again.</p><div class="acts"><button id="a3">Back</button></div>');$('a3').onclick=mpHome;return}if(q!==ghN)return;const sl=wkSl(w),s=sl.find(v=>wkSx(w,v)===!!S.wkSx)??sl[0],tr=mkWeek(w,s);for(const k in GB)if(+k.split('-')[1]<wkNow()-1)delete GB[k];
   const show=(B,load)=>{const pick=new Set(now&&ghSel||[]),win=!now&&B?.rows[0],row=(r,k)=>`<tr ${now?`data-gh="${esc(r.id)}"`:''} class="${r.me?'u':''}"><td>${k+1}</td><td>${esc(r.name)}${r.me?' (you)':''}</td><td>${fmt(r.t)}</td><td>${pick.has(r.id)?'Racing':''}</td></tr>`;
-    sheet(`<h2>${now?'Weekly race':'Last week'}</h2>${msg?`<p class="mpN">${esc(msg)}</p>`:''}${sl.length>1?`<div class="seg wkK">${sl.map(v=>`<button data-sl="${v}" class="${v===s?'on':''}">${wkSx(w,v)?'Supercross':'Motocross'}</button>`).join('')}</div>`:''}<div class="tpick"><div class="wkM">${thumb(tr)}</div><div class="wkN"><b>${esc(tr.name)}</b><span>${now?wkLeft():win?esc(win.name)+' won the week':'Final results'}</span></div>${now&&w<=W0?'':`<button id="gX">${now?'Last week':'This week'}</button>`}</div>
+    sheet(`<div class="wkH"><h2>${now?'Weekly race':'Last week'}</h2>${sl.length>1?`<div class="seg wkK">${sl.map(v=>`<button data-sl="${v}" class="${v===s?'on':''}">${wkSx(w,v)?'Supercross':'Motocross'}</button>`).join('')}</div>`:''}</div>${msg?`<p class="mpN">${esc(msg)}</p>`:''}<div class="tpick"><div class="wkM">${thumb(tr)}</div><div class="wkN"><b>${esc(tr.name)}</b><span>${now?wkLeft():win?esc(win.name)+' won the week':'Final results'}</span></div>${now&&w<=W0?'':`<button id="gX">${now?'Last week':'This week'}</button>`}</div>
     ${now?`<div class="opt"><b>Bots</b><div class="seg">${GBN.map(n=>`<button data-gb="${n}" class="${n===gBots()?'on':''}">${n}</button>`).join('')}</div></div>`:''}
     ${load?'<p>Loading times...</p>':B.rows.length?`<table id="mpT"><tr class="th"><td></td><td></td><td>One lap</td><td></td></tr>${B.rows.map(row).join('')}</table>${now?'<p>Tap a rider to race that ghost, up to three.</p>':''}`:`<p>${now?'No times on this track yet. Ride one lap to set the first one.':'Nobody rode this track.'}</p>`}
     ${B?.off===2?'<p class="mpN">Could not reach the leaderboard. Your own times still work.</p>':''}
@@ -1564,6 +1575,7 @@ function warm(){const l=[];W.scene.traverse(o=>{if((o.isMesh||o.isPoints||o.isSp
 function shadows(){const l=bikes.filter(b=>!b.gh).map(b=>[b===me?-1:Math.hypot(b.x-cam.position.x,b.z-cam.position.z),b]).sort((a,b)=>a[0]-b[0]);l.forEach(([d,b],i)=>{const on=i<3&&d<26;if(b.shOn===on)return;b.shOn=on;if(!b.shL){b.shL=[];b.bk.root.traverse(o=>{if(o.isMesh&&o.castShadow)b.shL.push(o)})}for(const o of b.shL)o.castShadow=on})}
 function render(dt){TU.value+=dt;for(const b of bikes){draw(b,dt);if(b.tag){b.tag.position.set(b.x,b.y+2.45,b.z);b.tag.visible=state!=='menu'}}camera(dt);if(state!=='menu')for(const b of bikes)if(b!==me&&b.bk.root.visible){const d=Math.hypot(b.x-cam.position.x,b.z-cam.position.z);if(d<2.7&&(b.x-me.x)*Math.sin(cy0)+(b.z-me.z)*Math.cos(cy0)<-.9)b.bk.root.visible=false}
   W.sky.position.copy(cam.position);W.sun.target.position.set(me.x+Math.sin(cy0)*9,me.y,me.z+Math.cos(cy0)*9);W.sun.position.copy(W.sun.target.position).addScaledVector(W.sunD,90);
+  for(const b of bikes)b.cd=Math.hypot(b.x-cam.position.x,b.z-cam.position.z);
   W.lod=W.scene.userData.lod||[];props(W);shadows();
   for(const c of W.ch){const d=Math.hypot(c.x-cam.position.x,c.z-cam.position.z);c.m.geometry=c.gs[d<75?0:d<150?1:2]}
   pts.material.uniforms.k.value=R.domElement.height/(2*Math.tan(cam.fov*Math.PI/360));pstep(dt);if(kdirty){kg.attributes.position.needsUpdate=true;kdirty=0}
