@@ -208,7 +208,7 @@ let PR=Math.min(devicePixelRatio||1,isTouch?1.5:2);
 const DP=devicePixelRatio||1,QL=isTouch?[[1.5,4,1024],[1.25,2,1024],[1.05,2,1024],[.88,2,1024]]:[[2,4,3072],[1.6,4,2048],[1.25,4,2048],[1,2,1024],[.8,2,1024]];let ql=0,half=0;
 // resizing wipes the picture, so a new quality waits until right before the next frame is drawn: otherwise the screen flashes black
 let nq=-1;const setQ=i=>{nq=i},useQ=()=>{if(nq<0)return;ql=nq;nq=-1;PR=Math.min(DP,QL[ql][0]);size()};
-const VER='2027-01-02r';
+const VER='2027-01-02s';
 const QK='198mx-quality2';if(isTouch)try{const q=JSON.parse(localStorage.getItem(QK));if(q&&q.l>0){ql=Math.min(QL.length-1,q.v===VER&&Date.now()-q.t<36e5?q.l:q.l-1);PR=Math.min(DP,QL[ql][0])}}catch{}
 const cam=new T.PerspectiveCamera(65,1,.15,2600);
 function size(){R.setPixelRatio(PR);R.setSize(IW,IH,false);cam.aspect=IW/IH;cam.updateProjectionMatrix()}
@@ -901,10 +901,11 @@ function riderOld(st){
    free(){g.traverse(o=>o.geometry&&o.geometry.dispose());tx.dispose();gm.dispose()}}}
 /* ---- rider model: one skinned body, made in Blender from CC0 MakeHuman (model/rider.bin) ---- */
 let RM=null;const BNS=['pel','tor','hd','ual','uar','fal','far','hdl','hdr','thl','thr','shl','shr','ftl','ftr'];
-const binF=n=>fetch('model/'+n+'.bin?v='+VER).then(r=>r.ok?r.arrayBuffer():Promise.reject()),binR=b=>{const n=new Uint32Array(b,0,1)[0],H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),AT={int16:Int16Array,int8:Int8Array,uint16:Uint16Array,uint8:Uint8Array};return[H,k=>new AT[H[k][0]](b,4+n+H[k][1],H[k][2])]};
+// a file that fails on a weak connection is asked for again, twice
+const askF=(f,n=2)=>f().catch(e=>n?new Promise(r=>setTimeout(r,n>1?700:2500)).then(()=>askF(f,n-1)):Promise.reject(e)),binF=n=>askF(()=>fetch('model/'+n+'.bin?v='+VER).then(r=>r.ok?r.arrayBuffer():Promise.reject())),binR=b=>{const n=new Uint32Array(b,0,1)[0],H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),AT={int16:Int16Array,int8:Int8Array,uint16:Uint16Array,uint8:Uint8Array};return[H,k=>new AT[H[k][0]](b,4+n+H[k][1],H[k][2])]};
 // scanned rocks (Poly Haven, CC0)
 let RK=null;const RKR=binF('rocks').then(b=>{const[,ar]=binR(b),t=new T.Texture,n=new T.Texture;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;RK={m:new T.MeshStandardMaterial({map:t,normalMap:n,roughness:.95,normalScale:new T.Vector2(1.3,1.3)}),g:['a','b'].map(k=>{const g=new T.BufferGeometry,f=(a,d,z)=>new T.BufferAttribute(Float32Array.from(a,v=>v/z),d);g.setAttribute('position',f(ar(k+'_p'),3,32000));g.setAttribute('normal',f(ar(k+'_n'),3,127));g.setAttribute('uv',f(ar(k+'_u'),2,65535));g.setIndex(new T.BufferAttribute(ar(k+'_i'),1));return g})};return Promise.all([pic('rocks',t),pic('rocks_n',n)])}).catch(e=>console.warn('rocks',e));
-const RMR=Promise.all([binF('rider'),...['gear_n','gear_ao'].map(n=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{const t=new T.Texture(im);t.anisotropy=4;t.channel=1;t.needsUpdate=true;return t})})]).then(([b,nt,ao])=>{
+const ridF=()=>Promise.all([binF('rider'),...['gear_n','gear_ao'].map((n,_,l,k=0)=>askF(()=>{const im=new Image;im.src='model/'+n+'.webp'+(k++?'?'+VER+k:'');return im.decode().then(()=>{const t=new T.Texture(im);t.anisotropy=4;t.channel=1;t.needsUpdate=true;return t})}))]).then(([b,nt,ao])=>{
   const[H,ar]=binR(b),R={H,nt,ao,S:{}},ba=(a,k,d,nr)=>new T.BufferAttribute(a instanceof Function?0:k?Float32Array.from(a,v=>v*k):a,d,nr);
   // look of every hard part: roughness, metal
   const RO={helm:[.16,0],peak:[.24,0],gog:[.45,0],lens:[.06,.75],trim:[.8,0],pad:[.95,0],boot:[.42,0],btrim:[.46,0],bacc:[.4,0],sole:[.9,0],alu:[.28,.9],glove:[.85,0],glove2:[.6,0],skin:[.6,0],brace:[.5,0],brac2:[.45,0]};
@@ -912,7 +913,7 @@ const RMR=Promise.all([binF('rider'),...['gear_n','gear_ao'].map(n=>{const im=ne
     for(let i=0;i<u.length;i+=2){let x=u[i]/16000,y=u[i+1]/16000;if(!sl)y=1-y;else{const q=H.slots[sl[i/2]];if(q==='helm')y=.5+y/2;else if(q==='trim'){x*=.5;y=.3+(y-.42)*.9}else if(q==='peak'){x=.5+x/2;y=.02+y*.46}else{x=.25;y=.12}}uv[i]=x;uv[i+1]=y}g.uv=ba(uv,0,2);
     if(!sl)g.uv1=ba(ar('c_v'),1/65535,2);else{const q=new Float32Array(sl.length*2);sl.forEach((v,i)=>q.set(RO[H.slots[v]],i*2));g.rm=ba(q,0,2)}
     R.S[k]={g,i:new T.BufferAttribute(ar(k+'_i'),1),a:ar(k+'_a'),sl}}
-  RM=R}).catch(e=>console.warn('rider model',e));
+  RM=R}).catch(e=>{console.warn('rider model',e);RMR=null});let RMR=ridF();
 // painted helmet: shell on the top half, peak bottom right, plain white elsewhere
 function helmTex(c,P){const h=c.helmet,A0=c.accent===h?(c.jersey===h?'#17171a':c.jersey):c.accent,bk='#15151a',lt=lum(h)>.6?'#17171a':'#f4f4f2';return ctex(P,P,(g,W0)=>{const k=P/512,pl=(col,a)=>{g.fillStyle=col;g.beginPath();a.forEach((p,i)=>i%2||g.lineTo(p*k,a[i+1]*k));g.fill()};g.fillStyle='#fff';g.fillRect(0,0,W0,W0);g.fillStyle=h;g.fillRect(0,0,W0,256*k);
   // y runs from the crown (0) to the chin (256); x 256 is the front, 128 and 384 the sides
@@ -934,7 +935,9 @@ function riderGL(st){const c=st,g=new T.Group,R=RM,rg=R.H.rig,L={},bones=BNS.map
   const tx=kitTex(c,(st.me?1024:512)*(isTouch?.75:1)),hx=helmTex(c,st.me?1024:512),cm=CMC(new T.MeshStandardMaterial({map:tx,normalMap:R.nt,normalScale:new T.Vector2(2.3,2.3),aoMap:R.ao,aoMapIntensity:1.1,roughness:.84,side:T.DoubleSide})),hm=HMC(new T.MeshStandardMaterial({vertexColors:true,map:hx,roughness:1,metalness:1,side:T.DoubleSide}));hx.wrapS=T.RepeatWrapping;
   const DN=V(0,-1,0),a=V(0,0,0),b=V(0,0,0),j=V(0,0,0),p=V(0,0,0),d=V(0,0,0),I4=new T.Quaternion,sh=V(0,0,0);
   const two=(m1,m2,m3,l1,l2,A,B,pole,lv)=>{d.copy(B).sub(A);let D=d.length();const mx=(l1+l2)*.995;if(D>mx){d.multiplyScalar(mx/D);D=mx}d.normalize();const x=(D*D+l1*l1-l2*l2)/(2*D),y=Math.sqrt(Math.max(0,l1*l1-x*x));p.copy(pole).addScaledVector(d,-pole.dot(d)).normalize();j.copy(A).addScaledVector(d,x).addScaledVector(p,y);m1.position.copy(A);m1.quaternion.setFromUnitVectors(DN,tv.copy(j).sub(A).normalize());m2.position.copy(j);tv3.copy(A).addScaledVector(d,D);m2.quaternion.setFromUnitVectors(DN,tv.copy(tv3).sub(j).normalize());m3.position.copy(tv3);m3.quaternion.copy(m2.quaternion).slerp(I4,lv)};
-  const pose=o=>{L.pel.position.set(o.hx||0,o.hy,o.hz);L.pel.rotation.set(o.ln*.5,(o.tw||0)*.35,-(o.sd||0)*.5);L.tor.position.set(o.hx||0,o.hy+.05,o.hz);L.tor.rotation.set(o.ln,o.tw||0,-(o.sd||0));L.tor.updateMatrix();
+  // hands stay on the bars: where the arms are too short, the rider turns back and moves toward them
+  const fit=o=>{for(let n=0;n<5;n++){let w=0;L.tor.position.set(o.hx||0,o.hy+.05,o.hz);L.tor.rotation.set(o.ln,o.tw||0,-(o.sd||0));L.tor.updateMatrix();let X=0,Y=0,Z=0;for(const s of[1,-1]){const H=s>0?o.Lh:o.Rh;a.set(s*rg.sh[0],rg.sh[1],rg.sh[2]).applyMatrix4(L.tor.matrix);b.set(H[0]-s*.02,H[1]+.043,H[2]-.093).sub(a);const D=b.length(),e=D-(rg.arm[0]+rg.arm[1])*.985;if(e>0){w=Math.max(w,e);X+=b.x/D*e;Y+=b.y/D*e;Z+=b.z/D*e}}if(w<.004)break;o.tw*=.8;o.hx+=X*.5;o.hz+=Z*.6;o.hy+=Y*.25;o.ln+=w*.7}};
+  const pose=o=>{if(o.fit)fit(o);L.pel.position.set(o.hx||0,o.hy,o.hz);L.pel.rotation.set(o.ln*.5,(o.tw||0)*.35,-(o.sd||0)*.5);L.tor.position.set(o.hx||0,o.hy+.05,o.hz);L.tor.rotation.set(o.ln,o.tw||0,-(o.sd||0));L.tor.updateMatrix();
     L.hd.position.copy(sh.set(...rg.hd).applyMatrix4(L.tor.matrix));L.hd.rotation.set(o.ln*.16+(o.hd||0),o.lk||0,o.tl||0);
     for(const s of[1,-1]){const e=s>0?'l':'r',H=s>0?o.Lh:o.Rh,F=s>0?o.Lf:o.Rf;a.set(s*rg.sh[0],rg.sh[1],rg.sh[2]).applyMatrix4(L.tor.matrix);two(L['ua'+e],L['fa'+e],L['hd'+e],rg.arm[0],rg.arm[1],a,b.set(H[0]-s*.02,H[1]+.043,H[2]-.093),tv2.set(s*1,.42+.95*Math.max(0,s*(o.el||0)),-.55+.3*Math.max(0,s*(o.el||0))),.85);a.set((o.hx||0)+s*rg.hip,o.hy-.03,o.hz);two(L['th'+e],L['sh'+e],L['ft'+e],rg.leg[0],rg.leg[1],a,b.set(F[0],F[1]+.05,F[2]-.035),tv2.set(s*.22,.35,1),.72)}};
   pose({hy:1.13,hz:-.27,ln:.82,hd:.05,Lh:[.35,1.2,.315],Rh:[-.35,1.2,.315],Lf:[.2,.44,-.08],Rf:[-.2,.44,-.08]});
@@ -969,7 +972,7 @@ const LOD=new WeakMap;function lighten(b){b.bk.root.traverse(o=>{if(!o.isMesh||A
     const d=g.drawRange,L=g.lod,use=k=>{d.start=L[k][0];d.count=L[k][1]};use(0);o.onBeforeRender=(R,s,c)=>use(c===cam&&b.cd>15?1:0);o.onBeforeShadow=()=>use(2)});return b}
 function freeRacer(b){if(b.tag){W.scene.remove(b.tag);b.tag.material.map.dispose();b.tag.material.dispose()}W.scene.remove(b.bk.root,b.rd.g);b.bk.free();b.rd.free()}
 function myStyle(){return{...S.col,num:S.num||'1',name:S.name==='Player 1'?'':S.name,me:1}}
-function place(b,s,lat,v=0){const k=W.k,q=W.at(s,lat);b.idx=q.j;b.x=q.x;b.z=q.z;b.y=W.h(q.x,q.z);b.yaw=q.a;b.vx=Math.sin(q.a)*v;b.vz=Math.cos(q.a)*v;b.vy=0;b.tkN=null;b.pre=b.preT=b.boost=b.pop=b.wh=b.wv=b.whT=b.ls=b.pitch=b.pv=b.roll=b.whip=b.tb=b.flip=b.air=b.cv=b.comp=b.off=0;b.gnd=1;b.crash=b.csd=b.ps=0;b.tr=null;b.lat=lat;b.vk=1;b.whv=b.rlv=b.rs=b.rv=0;b.oI=null;if(b.rd.g.parent!==b.bk.body){b.bk.body.add(b.rd.g);b.rd.g.position.set(0,0,0);b.rd.g.rotation.set(0,0,0)}}
+function place(b,s,lat,v=0){const k=W.k,q=W.at(s,lat);b.idx=q.j;b.x=q.x;b.z=q.z;b.y=W.h(q.x,q.z);b.yaw=q.a;b.vx=Math.sin(q.a)*v;b.vz=Math.cos(q.a)*v;b.vy=0;b.tkN=null;b.pre=b.preT=b.boost=b.pop=b.wh=b.wv=b.whT=b.ls=b.pitch=b.pv=b.roll=b.whip=b.tb=b.flip=b.air=b.cv=b.comp=b.off=0;b.gnd=1;b.crash=b.csd=b.ps=0;b.tr=null;b.lat=lat;b.vk=1;b.whv=b.rlv=b.rs=b.rv=0;b.oI=null;/* back on the bike, always in place and at its own size (the 450's body is a little larger, and coming off it in a crash passes that on) */{const g=b.rd.g;if(g.parent!==b.bk.body)b.bk.body.add(g);g.position.set(0,0,0);g.rotation.set(0,0,0);g.scale.set(1,1,1)}}
 const PRE=2.8,G=19,GA=12.5,VC=4,softV=v=>v>VC?VC+2.3*(1-Math.exp(-(v-VC)/4)):v,POP=4.3;// launch speed levels off near 6 m/s, a preload adds the rest
 function crash(b,ix=0,iz=0,why){if(b.crash||b.ghost>0||b.fin)return;b.crash=1.9;b.pitch+=b.wh;b.wh=b.wv=b.whT=0;b.tr=null;b.pre=0;b.cr={vx:b.vx*.6,vy:3+Math.random()*2,vz:b.vz*.6,rx:(Math.random()-.5)*5,rz:(Math.random()<.5?-1:1)*(3+Math.random()*3)};
   b.bk.body.updateWorldMatrix(true,false);W.scene.attach(b.rd.g);b.ra={vx:b.vx*.85+ix,vy:Math.max(b.vy,0)+4,vz:b.vz*.85+iz,rx:4+Math.random()*4,ry:(Math.random()-.5)*5,s:0};
@@ -1179,7 +1182,7 @@ function draw(b,dt){const k=b.bk,cy=b.V===VE.atv?.68:.9,R0=k.root;
   if(b.kick>0){const q=Math.sin(clamp((.45-b.kick)/.45)*Math.PI),e=b.kside>0?'Lf':'Rf';o[e]=mix3(o[e],[b.kside*1.0,1.02,.1],q);o.hx-=b.kside*.08*q;o.sd-=b.kside*.25*q}
   if(b.fin&&b.place===1&&b.gnd){o.Rh=mix3(o.Rh,[-.45,2.05,-.05],.5+.5*Math.sin(TU.value*6));o.ln=.2}
   if(b.crash){const f=TU.value*9;o={hy:1,hz:0,ln:.1,Lh:[.5+.1*Math.sin(f),1.6+.2*Math.cos(f),.2],Rh:[-.5,1.5-.2*Math.cos(f*1.1),.25],Lf:[.3,.3,.2*Math.sin(f)],Rf:[-.3,.35,-.25*Math.sin(f)]}}
-  b.rd.pose(o)}
+  o.fit=!b.crash&&t<.02&&!(b.fin&&b.place===1);b.rd.pose(o)}
 
 /* ---------- rivals ---------- */
 function ai(b,dt){const me=b.at&&bikes.includes(b.at)?b.at:bikes.find(o=>o.isMe)||b,k=W.k,sp=Math.hypot(b.vx,b.vz),I=b.inp;b.laneT-=dt;if(b.laneT<0){b.laneT=2+Math.random()*3;b.laneG=(Math.random()-.5)*W.hw*1.15}
@@ -1369,7 +1372,7 @@ function pop(t){const e=$('pop');e.classList.remove('yeah');e.textContent=t;e.st
 function big(t,d=1){$('big').textContent=t;bigT=d}
 const fmt=s=>{const m=s/60|0;return m+':'+(s%60).toFixed(2).padStart(5,'0')};
 function clearBikes(){bikes.forEach(freeRacer);bikes=[];me=null}
-async function load(i,msg){state='load';$('load').hidden=false;$('loadMsg').textContent=msg||TR[i].name;await new Promise(r=>setTimeout(r,40));await Promise.race([Promise.all([TXR,RMR,RKR,CRR]),new Promise(r=>setTimeout(r,9000))]);if(!W||W.i!==i||W.old){clearBikes();buildWorld(i);W.scene.add(pts,marks)}kp.fill(0);kg.attributes.position.needsUpdate=true;pd.forEach(p=>p.l=0)}
+async function load(i,msg){state='load';$('load').hidden=false;$('loadMsg').textContent=msg||TR[i].name;await new Promise(r=>setTimeout(r,40));/* never start with a half-loaded rider: wait for that one longer, and ask for it again if it failed earlier */const rd=RM||(RMR||=ridF()),tm=n=>new Promise(r=>setTimeout(r,n));await Promise.all([Promise.race([Promise.all([TXR,RKR,CRR]),tm(9000)]),Promise.race([rd,tm(30000)])]);if(!W||W.i!==i||W.old){clearBikes();buildWorld(i);W.scene.add(pts,marks)}kp.fill(0);kg.attributes.position.needsUpdate=true;pd.forEach(p=>p.l=0)}
 function showBike(){clearBikes();me=mkRacer(S.veh,myStyle(),S.name,true);bikes=[me];gateDown=true;const q=W.k.s0+14;place(me,q,0);me.sitB=.0}
 async function toMenu(){save();tut=null;$('tut').hidden=true;snd.quiet();series=null;$('hud').hidden=$('touch').hidden=$('top').hidden=$('sheet').hidden=true;await load(S.trk);showBike();mode='free';$('menu').hidden=false;state='menu';$('load').hidden=true;ui();checkUpd()}
 async function start(md,trk){const vs=md==='vs'&&net?net:null;if(md==='vs')md='race';if(md==='ghost')md='race';else ghR=null;tut=null;$('tut').hidden=true;document.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));document.body.classList.toggle('trn',md==='tut');mode=md==='series'?'race':md==='tut'?'free':md;if(md==='tut')trk=3;await load(trk);W.t.laps=md==='tut'?99:vs&&!vs.host?vs.laps:ghR?1:S.laps;clearBikes();$('menu').hidden=$('sheet').hidden=true;
