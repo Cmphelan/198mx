@@ -230,7 +230,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-01y';
+const VER='2027-01-01z';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -1182,11 +1182,11 @@ addEventListener('keyup',e=>{K[e.code]=0;shK(e)});addEventListener('blur',()=>{f
 const nextCam=()=>{camMode=(camMode+1)%3;S.cam=camMode;save();pop('Camera: '+CAMS[camMode])},setMute=()=>{snd.mute();pop(S.mute?'Sound off':'Sound on')};
 $('bPause').onclick=()=>state==='xb'?XB.pause():pause();$('tutS').onclick=()=>{$('tutS').blur();if(tut&&!tut.ok)tutNext()};
 // touch: a thumb near a button presses it, any other touch on the joystick's side of the screen drives the joystick
-const CTL={dp:'Joystick',tGas:'Gas',tBrk:'Brake',tKick:'Kick'};let editing=false,eSel=null;
+const CTL={dp:'Joystick',tGas:'Gas',tBrk:'Brake',tKick:'Kick'};let editing=false,eSel=null,letGo=()=>{};
 function layCtl(){S.ctl||={};for(const i in CTL){const e=$(i),c=S.ctl[i],y=e.style;y.left=y.top=y.right=y.bottom=y.scale='';if(!c)continue;const w=e.offsetWidth,h=w*c.s/2;if(!w)continue;y.right=y.bottom='auto';y.left=clamp(c.x*IW,h+2,IW-h-2)-w/2+'px';y.top=clamp(c.y*IH,h+2,IH-h-2)-w/2+'px';y.scale=c.s}}
 addEventListener('resize',()=>layCtl());
 const mid=i=>{const q=$(i).getBoundingClientRect();return{x:q.left+q.width/2,y:q.top+q.height/2,r:q.width/2}};
-function editCtl(on){editing=on;document.body.classList.toggle('edit',on);$('edit').hidden=!on;$('touch').hidden=false;$('sheet').hidden=on||state!=='pause';eSel=null;if(on)eShow();else{for(const i in CTL)$(i).classList.remove('sel');save();if(state==='pause')pauseMenu()}}
+function editCtl(on){letGo();editing=on;document.body.classList.toggle('edit',on);$('edit').hidden=!on;$('touch').hidden=false;$('sheet').hidden=on||state!=='pause';eSel=null;if(on)eShow();else{for(const i in CTL)$(i).classList.remove('sel');save();if(state==='pause')pauseMenu()}}
 function eShow(){for(const i in CTL)$(i).classList.toggle('sel',i===eSel);$('eN').textContent=eSel?CTL[eSel]:'All sizes';$('eS').value=100*(eSel?S.ctl[eSel]?.s||1:Object.keys(CTL).reduce((a,i)=>a+(S.ctl[i]?.s||1)/4,0))}
 const eKeep=i=>S.ctl[i]||=(({x,y})=>({x:x/IW,y:y/IH,s:1}))(mid(i));
 $('eS').oninput=e=>{const v=e.target.value/100,l=eSel?[eSel]:Object.keys(CTL);l.forEach(eKeep);l.forEach(i=>S.ctl[i].s=v);layCtl()};$('eD').onclick=()=>editCtl(false);$('eR').onclick=()=>{S.ctl={};layCtl();eSel=null;eShow()};
@@ -1195,13 +1195,28 @@ $('eS').oninput=e=>{const v=e.target.value/100,l=eSel?[eSel]:Object.keys(CTL);l.
  upd=()=>{const was=tch.kick;for(const[k,i]of B){let v=0;for(const p of P.values())if(p.k===k||(k==='gas'&&p.k==='kick'&&p.gas))v=1;tch[k]=v;$(i).classList.toggle('dn',!!v)}if(tch.kick&&!was)kickQ=1},
  near1=(e,m)=>{let b=null,bd=m;for(const[k,i]of B){const q=mid(i),D=Math.hypot(e.clientX-q.x,e.clientY-q.y)/Math.max(q.r,24);if(D<bd){bd=D;b=k}}return b},
  stick=e=>{let x=(e.clientX-ox)/R1,y=(e.clientY-oy)/R1;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}const ax=Math.abs(x),ay=Math.abs(y),s=S.ctl?.dp?.s||1;tch.x=ax>.14?Math.sign(x)*Math.min(1,Math.pow((ax-.14)/.86,1.25)*1.08):0;tch.ln=ay>.32&&ay>ax*.8?Math.sign(y)*clamp((ay-.2)/.65):0;nb.style.transform=`translate(${x*R1/s}px,${y*R1/s}px)`;show()},
- slide=e=>{const p=P.get(e.pointerId),k=near1(e,1.6);if(k){if(k==='gas')p.gas=1;if(k==='brk')p.gas=0;p.k=k}upd()},
+ slide=e=>{const p=P.get(e.pointerId),k=near1(e,1.6);if(k){if(k==='gas')p.gas=1;if(k==='brk')p.gas=0;p.k=k}else if(p.k&&!near1(e,2.4)){p.k=null;p.gas=0}upd()},
  off=e=>{if(dr&&dr.id===e.pointerId){dr=null;return}if(e.pointerId===id){id=null;tch.x=tch.ln=0;nb.style.transform='';d.style.translate='';show()}if(P.delete(e.pointerId))upd()};
- z.onpointerdown=e=>{e.preventDefault();try{z.setPointerCapture(e.pointerId)}catch{}snd.init();
+ const down=e=>{snd.init();
   if(editing){let b=null,bd=1.3;for(const i in CTL){const q=mid(i),D=Math.hypot(e.clientX-q.x,e.clientY-q.y)/Math.max(q.r,26);if(D<bd){bd=D;b=i}}eSel=b;if(b){const q=mid(b);eKeep(b);dr={id:e.pointerId,i:b,x:e.clientX-q.x,y:e.clientY-q.y}}eShow();return}
   const k=near1(e,1.5);if(k){P.set(e.pointerId,{k:null,gas:0});slide(e);return}
   if(id!==null)return;const c=mid('dp');if((c.x<IW/2)!==(e.clientX<IW/2))return;id=e.pointerId;R1=c.r*.8;ox=clamp(e.clientX,c.r+4,IW-c.r-4);oy=clamp(e.clientY,c.r+4,IH-c.r-4);d.style.translate=`${ox-c.x}px ${oy-c.y}px`;stick(e)};
- z.onpointermove=e=>{if(dr&&dr.id===e.pointerId){const c=S.ctl[dr.i];c.x=clamp((e.clientX-dr.x)/IW);c.y=clamp((e.clientY-dr.y)/IH);layCtl()}else{if(e.pointerId===id)stick(e);else if(P.has(e.pointerId))slide(e)}};z.onpointerup=z.onpointercancel=z.onlostpointercapture=off}
+ const move=e=>{if(dr&&dr.id===e.pointerId){const c=S.ctl[dr.i];c.x=clamp((e.clientX-dr.x)/IW);c.y=clamp((e.clientY-dr.y)/IH);layCtl()}else{if(e.pointerId===id)stick(e);else if(P.has(e.pointerId))slide(e)}};
+ // Phones sometimes never say that a finger was lifted (a notification, a swipe from the edge, a menu opening), which left the gas or the stick pressed.
+ // So every touch event compares what is held with the fingers that are really on the glass, and lets go of the rest
+ const TE='ontouchstart'in window,lost=new Set,fk=t=>({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY}),held=()=>[...P.keys(),id,dr&&dr.id].filter(q=>q!==null),
+ sync=e=>{const on=new Set([...e.touches].map(t=>'t'+t.identifier));for(const q of held())if(typeof q==='string'&&!on.has(q))off({pointerId:q});for(const q of lost)if(!on.has(q))lost.delete(q)};
+ letGo=()=>{for(const q of held()){if(typeof q==='string'&&!(dr&&dr.id===q))lost.add(q);off({pointerId:q})}P.clear();upd();tch.x=tch.ln=0;kickQ=0};
+ if(TE){for(const t of['touchstart','touchend','touchcancel'])addEventListener(t,sync,{capture:true,passive:true});
+  z.addEventListener('touchstart',e=>{e.preventDefault();for(const t of e.changedTouches){const q=fk(t);off(q);lost.delete(q.pointerId);down(q)}},{passive:false});
+  // a finger that stayed down while everything was let go (a pause, say) counts again as soon as it moves
+  z.addEventListener('touchmove',e=>{e.preventDefault();sync(e);for(const t of e.changedTouches){const q=fk(t);if(lost.delete(q.pointerId)&&!editing)down(q);move(q)}},{passive:false})}
+ const ms=e=>!TE||e.pointerType==='mouse';
+ z.onpointerdown=e=>{e.preventDefault();if(!ms(e))return;try{z.setPointerCapture(e.pointerId)}catch{}down(e)};z.onpointermove=e=>ms(e)&&move(e);z.onpointerup=z.onpointercancel=z.onlostpointercapture=e=>ms(e)&&off(e)}
+const freeAll=()=>{for(const k in K)K[k]=0;letGo()};
+for(const t of['blur','pagehide','orientationchange'])addEventListener(t,freeAll);document.addEventListener('visibilitychange',freeAll);
+// a Mac never reports keys that are let go while Command is down
+addEventListener('keyup',e=>{if(e.key==='Meta')freeAll()});
 for(const t of['gesturestart','dblclick','contextmenu'])addEventListener(t,e=>{if(touchOn)e.preventDefault()},{passive:false});
 // iPhones only let sound start when a finger lifts, so any tap wakes it up
 for(const t of['touchend','pointerup','click','keydown'])addEventListener(t,()=>snd.init(),{capture:true,passive:true});
@@ -1253,10 +1268,10 @@ async function start(md,trk){const vs=md==='vs'&&net?net:null;if(md==='vs')md='r
   for(let i=0;i<nr;i++){const r=RIV[i],b=mkRacer((vs?vs.atv:S.veh==='atv')?'atv':i%2?'b450':'b250',r,r.name,false);b.base=sk*(1-.018*i+(i===0?.012:0));b.skill=b.base;al.push(b)}
   me=mkRacer(S.veh,myStyle(),S.name||'Player 1',true);if(vs){vs.hs.forEach((h,k)=>{if(k===vs.my){al.push(me);return}const o=mkRacer(h.veh,h.st,h.name,false);o.hum=1;o.pid=h.pid;o.tag=tagFor(h.name);W.scene.add(o.tag);al.push(o)});vs.sT=0;for(const b of al)b.rem=b!==me&&(!vs.host||!!b.hum)}else al.splice(nr?4:0,0,me);if(ghR){rT=0;for(const g of ghR.l){const o=mkRacer(g.veh,g.st,g.name,false);o.gh=g;o.rem=1;o.tag=tagFor(g.me?'Your best':g.name);W.scene.add(o.tag);ghLook(o);al.push(o)}rec={d:new DataView(new ArrayBuffer(GS*GMAX)),n:0,t:0,p:null}}else rec=null;bikes=al;
   bikes.forEach((b,i)=>{if(vs){const H=vs.hs.length,k=i-nr;i=k>=0?SLOT[k]:SLOT.slice(H).sort((a,b)=>a-b)[i]}place(b,W.k.s0-2.4,nr?(i-((ghR?nr+1:al.length)-1)/2)*Math.min(1.5,(W.hw*2-1.5)/7.5):0);b.prog=-3;if(b.gh)ghPlay(b,0);b.lane=b.laneG=b.lat});
-  W.gate.visible=true;W.gate.rotation.x=0;gateDown=false;cT=3.6;rT=0;lastC=9;doneT=0;state='count';$('hud').hidden=$('top').hidden=false;document.body.classList.toggle('touch',touchOn);$('touch').hidden=!touchOn;layCtl();$('load').hidden=true;cp=null;$('pop').style.opacity=0;if(vs&&vs.hold)big('Waiting for riders',99);else big(TR[trk].name,1.2);document.activeElement?.blur();if(md==='tut'){tut={i:0,t:0,a:0,b:0,ok:0};tutShow();cT=.9}warm()}
+  W.gate.visible=true;W.gate.rotation.x=0;gateDown=false;cT=3.6;rT=0;lastC=9;doneT=0;state='count';freeAll();$('hud').hidden=$('top').hidden=false;document.body.classList.toggle('touch',touchOn);$('touch').hidden=!touchOn;layCtl();$('load').hidden=true;cp=null;$('pop').style.opacity=0;if(vs&&vs.hold)big('Waiting for riders',99);else big(TR[trk].name,1.2);document.activeElement?.blur();if(md==='tut'){tut={i:0,t:0,a:0,b:0,ok:0};tutShow();cT=.9}warm()}
 let touchOn=isTouch;addEventListener('touchstart',()=>{if(!touchOn){touchOn=true;if(state==='race'||state==='count'){document.body.classList.add('touch');$('touch').hidden=false;layCtl()}}},{passive:true});
 function order(){return[...bikes].sort((a,b)=>(a.fin&&b.fin)?a.fin-b.fin:a.fin?-1:b.fin?1:b.prog-a.prog)}
-function pause(force){if(net&&(state==='race'||state==='count')){if(force)return;if(!$('sheet').hidden){$('sheet').hidden=true;return}pauseMenu();return}if(state==='pause'){if(editing){editCtl(false);return}if(!force)resume();return}if(state!=='race'&&state!=='count')return;prev=state;state='pause';snd.quiet();pauseMenu()}
+function pause(force){if(net&&(state==='race'||state==='count')){if(force)return;if(!$('sheet').hidden){$('sheet').hidden=true;return}pauseMenu();return}if(state==='pause'){if(editing){editCtl(false);return}if(!force)resume();return}if(state!=='race'&&state!=='count')return;prev=state;state='pause';freeAll();snd.quiet();pauseMenu()}
 function pauseMenu(){const sg=(n,l,on)=>`<div class="seg">${l.map((t,i)=>`<button data-${n}="${i}" class="${i===on?'on':''}">${t}</button>`).join('')}</div>`;
   sheet(`<h2>${net?'The race is still on':'Paused'}</h2><div class="opt"><b>Camera</b>${sg('cam',CAMS,camMode)}<b>Sound</b>${sg('snd',['On','Off'],S.mute?1:0)}<b>Controls</b>${touchOn&&!net?'<div class="seg"><button id="a4">Move and resize</button></div>':'<span>Arrows or WASD lean, Shift gas, Space brake, F kick or trick, R back to track</span>'}</div><div class="acts"><button id="a1">Keep riding</button>${net?'':'<button id="a2">Restart</button>'}<button id="a3">${fromB>=0?'Edit track':'Quit'}</button></div>${fps?`<p style="opacity:.55;font-size:13px;margin:8px 0 0">${Math.round(fps)} frames a second, drawing ${half?'every other frame, ':''}${jsT.toFixed(1)} ms, quality ${QL.length-ql} of ${QL.length}</p>`:''}`);
   $('sheet').querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{camMode=+b.dataset.cam;S.cam=camMode;save();pauseMenu()});$('sheet').querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>{if(S.mute!==(b.dataset.snd==='1'))snd.mute();pauseMenu()});
