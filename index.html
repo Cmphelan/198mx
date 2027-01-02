@@ -208,7 +208,8 @@ let PR=Math.min(devicePixelRatio||1,isTouch?1.5:2);
 const DP=devicePixelRatio||1,QL=isTouch?[[1.5,4,1024],[1.25,2,1024],[1.05,2,1024],[.88,2,1024]]:[[2,4,3072],[1.6,4,2048],[1.25,4,2048],[1,2,1024],[.8,2,1024]];let ql=0,half=0;
 // resizing wipes the picture, so a new quality waits until right before the next frame is drawn: otherwise the screen flashes black
 let nq=-1;const setQ=i=>{nq=i},useQ=()=>{if(nq<0)return;ql=nq;nq=-1;PR=Math.min(DP,QL[ql][0]);size()};
-const QK='198mx-quality2';if(isTouch)try{const q=JSON.parse(localStorage.getItem(QK));if(q&&q.l>0){ql=Math.min(QL.length-1,Date.now()-q.t<432e5?q.l:q.l-1);PR=Math.min(DP,QL[ql][0])}}catch{}
+const VER='2027-01-02p';
+const QK='198mx-quality2';if(isTouch)try{const q=JSON.parse(localStorage.getItem(QK));if(q&&q.l>0){ql=Math.min(QL.length-1,q.v===VER&&Date.now()-q.t<36e5?q.l:q.l-1);PR=Math.min(DP,QL[ql][0])}}catch{}
 const cam=new T.PerspectiveCamera(65,1,.15,2600);
 function size(){R.setPixelRatio(PR);R.setSize(IW,IH,false);cam.aspect=IW/IH;cam.updateProjectionMatrix()}
 addEventListener('resize',()=>{size();if(W&&me&&state==='pause')FX.draw(W.scene,cam)});size();
@@ -233,7 +234,6 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-02o';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -524,9 +524,9 @@ function buildWorld(ti){
     const rl=[];for(let q=0;q<4000&&rl.length<(i?170:420);q++){const x=(rr()-.5)*460,z=(rr()-.5)*460;if(!free(x,z,12))continue;const s=Math.pow(rr(),3)*2.5+.3;rl.push({x,z,y:world.h(x,z)+s*.1,s,sy:s*(.7+rr()*.6),r:rr()*6});if(s>.6)world.solid.push([x,z,s*.8])}
 rl.forEach((o,q)=>{o.y+=o.s*.12;const v=.8+rr()*.35;o.c=new T.Color(i?'#a8a598':'#e0a183').multiplyScalar(v)});if(RK)for(const q of[0,1])scatter(sc,RK.g[q],RK.m,rl.filter((o,e)=>e%2===q),{cast:1,recv:1,color:1})}
   {const r=RNG(77),cl=[],st=[],bs=[],side=(a,w)=>{const j=r()*k.n|0,o=(r()<.5?-1:1)*(hw+a+Math.pow(r(),2)*w);return[k.x[j]+k.tz[j]*o,k.z[j]-k.tx[j]*o]},ok=(x,z,d)=>free(x,z,d)&&Math.abs(x)<236&&Math.abs(z)<236,cD2=new T.Color(t.dirt);
-    for(let q=0;q<(isTouch?1500:3200);q++){const[x,z]=side(-.5,2.6);if(!ok(x,z,hw-.6))continue;const s=.05+Math.pow(r(),2.5)*.15,v=.75+r()*.6;cl.push({x,z,y:world.h(x,z)+s*.25,s,sy:s*(.5+r()*.4),r:r()*6,c:cD2.clone().multiplyScalar(v)})}
-    const cg=new T.IcosahedronGeometry(1,0),p=cg.attributes.position,rn=RNG(5),sh={};for(let e=0;e<p.count;e++){const h=p.getX(e).toFixed(2)+p.getY(e).toFixed(2)+p.getZ(e).toFixed(2),f=sh[h]||=.7+rn()*.5;p.setXYZ(e,p.getX(e)*f,p.getY(e)*f,p.getZ(e)*f)}cg.computeVertexNormals();scatter(sc,cg,new T.MeshLambertMaterial(),cl,{recv:1,color:1,only:1});
-    if(!t.arena&&RK){for(let q=0;q<(isTouch?170:300);q++){const[x,z]=side(2.6,9);if(!ok(x,z,hw+2.4))continue;const s=.12+Math.pow(r(),2)*.38,v=.75+r()*.4;st.push({x,z,y:world.h(x,z)+s*.1,s,sy:s*(.6+r()*.5),r:r()*6,c:new T.Color(i?'#a8a598':'#e0a183').multiplyScalar(v)})}scatter(sc,simpler(RK.g[1]),RK.m,st,{recv:1,color:1,only:1})}}
+    for(let q=0;q<(isTouch?900:3200);q++){const[x,z]=side(-.5,2.6);if(!ok(x,z,hw-.6))continue;const s=.05+Math.pow(r(),2.5)*.15,v=.75+r()*.6;cl.push({x,z,y:world.h(x,z)+s*.25,s,sy:s*(.5+r()*.4),r:r()*6,c:cD2.clone().multiplyScalar(v)})}
+    const cg=new T.IcosahedronGeometry(1,0),p=cg.attributes.position,rn=RNG(5),sh={};for(let e=0;e<p.count;e++){const h=p.getX(e).toFixed(2)+p.getY(e).toFixed(2)+p.getZ(e).toFixed(2),f=sh[h]||=.7+rn()*.5;p.setXYZ(e,p.getX(e)*f,p.getY(e)*f,p.getZ(e)*f)}cg.computeVertexNormals();scatter(sc,cg,new T.MeshLambertMaterial(),cl,{recv:1,color:1,only:!isTouch});
+    if(!t.arena&&RK){for(let q=0;q<(isTouch?110:300);q++){const[x,z]=side(2.6,9);if(!ok(x,z,hw+2.4))continue;const s=.12+Math.pow(r(),2)*.38,v=.75+r()*.4;st.push({x,z,y:world.h(x,z)+s*.1,s,sy:s*(.6+r()*.5),r:r()*6,c:new T.Color(i?'#a8a598':'#e0a183').multiplyScalar(v)})}scatter(sc,simpler(RK.g[1]),RK.m,st,{recv:1,color:1,only:!isTouch})}}
   if(i===0){const tb0=(p,r,n,rb)=>{const c=new T.CatmullRomCurve3(p.map(a=>V(...a))),sg=rb*2,g=new T.CylinderGeometry(1,1,1,sg,n,true),P=g.attributes.position,C=new Float32Array(P.count*3);for(let e=0;e<P.count;e++){const j=e%(sg+1),v=1-(e/(sg+1)|0)/n,a=j/sg*6.28318,o=j%2,q=Math.sqrt(1-Math.pow(clamp((v-.86)/.14)*.985,2))*(o?.78:1.06)*r*(.9+.1*ss(0,.3,v));c.getPointAt(v,tv);c.getTangentAt(v,tv2);const X=V(0,0,1).cross(tv2).normalize(),Y=tv2.clone().cross(X);tv.addScaledVector(X,Math.cos(a)*q).addScaledVector(Y,Math.sin(a)*q);P.setXYZ(e,tv.x,tv.y,tv.z);C.set(o?[.3,.38,.2]:[1,1,.86],e*3)}g.setAttribute('color',new T.BufferAttribute(C,3));g.computeVertexNormals();return g},
     cg=mergeGeometries([tb0([[0,-.2,0],[.03,1.8,0],[0,3.9,.04]],.25,12,13),tb0([[.1,1.55,0],[.62,1.62,0],[.8,1.95,0],[.8,2.95,0]],.15,12,9),tb0([[-.1,2.05,0],[-.52,2.12,0],[-.68,2.4,0],[-.68,3.15,0]],.14,12,9)]),l=[];
     for(let q=0;q<2000&&l.length<170;q++){const x=(rr()-.5)*450,z=(rr()-.5)*450;if(!free(x,z,12))continue;l.push({x,z,y:world.h(x,z)-.1,s:.7+rr()*.7,r:rr()*6});world.solid.push([x,z,.4])}
@@ -931,7 +931,7 @@ function riderGL(st){const c=st,g=new T.Group,R=RM,rg=R.H.rig,L={},bones=BNS.map
   const CO={helm:'#fff',peak:'#fff',gog:'#1a1a1e',lens:'#e0650f',trim:'#fff',pad:'#1c1c20',boot,btrim:bt,bacc:A,sole:'#141416',alu:'#c9ccd0',glove:'#1d1d21',glove2:A,skin,brace:'#1a1a1e',brac2:A};
   const geo=(k,col)=>{const q=R.S[k],o=new T.BufferGeometry;for(const a in q.g)o.setAttribute(a,q.g[a]);o.setIndex(q.i);if(col)o.setAttribute('color',new T.BufferAttribute(col,3));return o};
   const hk=st.me?'h':'l',q=R.S[hk],col=new Float32Array(q.a.length*3),cs=R.H.slots.map(n=>new T.Color(CO[n]));for(let i=0;i<q.a.length;i++){const a=.25+.75*Math.min(1,q.a[i]/190),z=cs[q.sl[i]];col[i*3]=z.r*a;col[i*3+1]=z.g*a;col[i*3+2]=z.b*a}
-  const tx=kitTex(c,st.me?1024:512),hx=helmTex(c,st.me?1024:512),cm=CMC(new T.MeshStandardMaterial({map:tx,normalMap:R.nt,normalScale:new T.Vector2(2.3,2.3),aoMap:R.ao,aoMapIntensity:1.1,roughness:.84,side:T.DoubleSide})),hm=HMC(new T.MeshStandardMaterial({vertexColors:true,map:hx,roughness:1,metalness:1,side:T.DoubleSide}));hx.wrapS=T.RepeatWrapping;
+  const tx=kitTex(c,(st.me?1024:512)*(isTouch?.75:1)),hx=helmTex(c,st.me?1024:512),cm=CMC(new T.MeshStandardMaterial({map:tx,normalMap:R.nt,normalScale:new T.Vector2(2.3,2.3),aoMap:R.ao,aoMapIntensity:1.1,roughness:.84,side:T.DoubleSide})),hm=HMC(new T.MeshStandardMaterial({vertexColors:true,map:hx,roughness:1,metalness:1,side:T.DoubleSide}));hx.wrapS=T.RepeatWrapping;
   const DN=V(0,-1,0),a=V(0,0,0),b=V(0,0,0),j=V(0,0,0),p=V(0,0,0),d=V(0,0,0),I4=new T.Quaternion,sh=V(0,0,0);
   const two=(m1,m2,m3,l1,l2,A,B,pole,lv)=>{d.copy(B).sub(A);let D=d.length();const mx=(l1+l2)*.995;if(D>mx){d.multiplyScalar(mx/D);D=mx}d.normalize();const x=(D*D+l1*l1-l2*l2)/(2*D),y=Math.sqrt(Math.max(0,l1*l1-x*x));p.copy(pole).addScaledVector(d,-pole.dot(d)).normalize();j.copy(A).addScaledVector(d,x).addScaledVector(p,y);m1.position.copy(A);m1.quaternion.setFromUnitVectors(DN,tv.copy(j).sub(A).normalize());m2.position.copy(j);tv3.copy(A).addScaledVector(d,D);m2.quaternion.setFromUnitVectors(DN,tv.copy(tv3).sub(j).normalize());m3.position.copy(tv3);m3.quaternion.copy(m2.quaternion).slerp(I4,lv)};
   const pose=o=>{L.pel.position.set(o.hx||0,o.hy,o.hz);L.pel.rotation.set(o.ln*.5,(o.tw||0)*.35,-(o.sd||0)*.5);L.tor.position.set(o.hx||0,o.hy+.05,o.hz);L.tor.rotation.set(o.ln,o.tw||0,-(o.sd||0));L.tor.updateMatrix();
@@ -1286,14 +1286,14 @@ const nextCam=()=>{camMode=(camMode+1)%3;S.cam=camMode;save();pop('Camera: '+CAM
 $('bPause').onclick=()=>state==='xb'?XB.pause():pause();$('tutS').onclick=()=>{$('tutS').blur();if(tut&&!tut.ok)tutNext()};
 // touch: a thumb near a button presses it, any other touch on the joystick's side of the screen drives the joystick
 const CTL={dp:'Joystick',tGas:'Gas',tBrk:'Brake',tKick:'Kick'};let editing=false,eSel=null,letGo=()=>{};
-let padHome=()=>{};function layCtl(){S.ctl||={};padHome();for(const i in CTL){const e=$(i),c=S.ctl[i],y=e.style;y.left=y.top=y.right=y.bottom=y.scale='';if(!c)continue;const w=e.offsetWidth,h=w*c.s/2;if(!w)continue;y.right=y.bottom='auto';y.left=clamp(c.x*IW,h+2,IW-h-2)-w/2+'px';y.top=clamp(c.y*IH,h+2,IH-h-2)-w/2+'px';y.scale=c.s}}
+function layCtl(){S.ctl||={};for(const i in CTL){const e=$(i),c=S.ctl[i],y=e.style;y.left=y.top=y.right=y.bottom=y.scale='';if(!c)continue;const w=e.offsetWidth,h=w*c.s/2;if(!w)continue;y.right=y.bottom='auto';y.left=clamp(c.x*IW,h+2,IW-h-2)-w/2+'px';y.top=clamp(c.y*IH,h+2,IH-h-2)-w/2+'px';y.scale=c.s}}
 addEventListener('resize',()=>layCtl());
 const mid=i=>{const q=$(i).getBoundingClientRect();return{x:q.left+q.width/2,y:q.top+q.height/2,r:q.width/2}};
 function editCtl(on){letGo();editing=on;document.body.classList.toggle('edit',on);$('edit').hidden=!on;$('touch').hidden=false;$('sheet').hidden=on||state!=='pause';eSel=null;if(on)eShow();else{for(const i in CTL)$(i).classList.remove('sel');save();if(state==='pause')pauseMenu()}}
 function eShow(){for(const i in CTL)$(i).classList.toggle('sel',i===eSel);$('eN').textContent=eSel?CTL[eSel]:'All sizes';$('eS').value=100*(eSel?S.ctl[eSel]?.s||1:Object.keys(CTL).reduce((a,i)=>a+(S.ctl[i]?.s||1)/4,0))}
 const eKeep=i=>S.ctl[i]||=(({x,y})=>({x:x/IW,y:y/IH,s:1}))(mid(i));
 $('eS').oninput=e=>{const v=e.target.value/100,l=eSel?[eSel]:Object.keys(CTL);l.forEach(eKeep);l.forEach(i=>S.ctl[i].s=v);layCtl()};$('eD').onclick=()=>editCtl(false);$('eR').onclick=()=>{S.ctl={};layCtl();eSel=null;eShow()};
-{const z=$('tz'),d=$('dp'),nb=$('nub'),B=[['gas','tGas'],['brk','tBrk'],['kick','tKick']],P=new Map;let id=null,ox=0,oy=0,R1=50,dr=null,sx=0,sy=0;// sx, sy: how far the joystick's picture sits from its own place
+{const z=$('tz'),d=$('dp'),nb=$('nub'),B=[['gas','tGas'],['brk','tBrk'],['kick','tKick']],P=new Map;let id=null,ox=0,oy=0,R1=50,dr=null;
  const show=()=>{for(const[i,v]of[['dL',tch.x<-.25],['dR',tch.x>.25],['dU',tch.ln<-.3],['dD',tch.ln>.3]])$(i).classList.toggle('on',v)},
  upd=()=>{const was=tch.kick;for(const[k,i]of B){let v=0;for(const p of P.values())if(p.k===k||(k==='gas'&&p.k==='kick'&&p.gas))v=1;tch[k]=v;$(i).classList.toggle('dn',!!v)}if(tch.kick&&!was)kickQ=1},
  near1=(e,m)=>{let b=null,bd=m;for(const[k,i]of B){const q=mid(i),D=Math.hypot(e.clientX-q.x,e.clientY-q.y)/Math.max(q.r,24);if(D<bd){bd=D;b=k}}return b},
@@ -1303,14 +1303,12 @@ $('eS').oninput=e=>{const v=e.target.value/100,l=eSel?[eSel]:Object.keys(CTL);l.
  const down=e=>{snd.init();
   if(editing){let b=null,bd=1.3;for(const i in CTL){const q=mid(i),D=Math.hypot(e.clientX-q.x,e.clientY-q.y)/Math.max(q.r,26);if(D<bd){bd=D;b=i}}eSel=b;if(b){const q=mid(b);eKeep(b);dr={id:e.pointerId,i:b,x:e.clientX-q.x,y:e.clientY-q.y}}eShow();return}
   const k=near1(e,1.5);if(k){P.set(e.pointerId,{k:null,gas:0});slide(e);return}
-  if(id!==null)return;const c=mid('dp');if((c.x<IW/2)!==(e.clientX<IW/2))return;id=e.pointerId;R1=c.r*.8;ox=clamp(e.clientX,c.r+4,IW-c.r-4);oy=clamp(e.clientY,c.r+4,IH-c.r-4);// the thumb always starts in the middle, wherever it lands. The picture stays where it is unless the thumb is well off it, so it doesn't hop around
-  if(Math.hypot(e.clientX-c.x,e.clientY-c.y)>c.r*1.15){sx+=ox-c.x;sy+=oy-c.y;d.style.translate=`${sx}px ${sy}px`}stick(e)};
+  if(id!==null)return;const c=mid('dp');if((c.x<IW/2)!==(e.clientX<IW/2)||Math.abs(e.clientY-c.y)>c.r*3)return;/* the picture never moves. The thumb starts in the middle wherever it lands near it; a hand at the top of the screen doesn't steer */id=e.pointerId;R1=c.r*.8;ox=clamp(e.clientX,c.r+4,IW-c.r-4);oy=clamp(e.clientY,c.r+4,IH-c.r-4);stick(e)};
  const move=e=>{if(dr&&dr.id===e.pointerId){const c=S.ctl[dr.i];c.x=clamp((e.clientX-dr.x)/IW);c.y=clamp((e.clientY-dr.y)/IH);layCtl()}else{if(e.pointerId===id)stick(e);else if(P.has(e.pointerId))slide(e)}};
  // Phones sometimes never say that a finger was lifted (a notification, a swipe from the edge, a menu opening), which left the gas or the stick pressed.
  // So every touch event compares what is held with the fingers that are really on the glass, and lets go of the rest
  const TE='ontouchstart'in window,lost=new Set,fk=t=>({pointerId:'t'+t.identifier,clientX:t.clientX,clientY:t.clientY}),held=()=>[...P.keys(),id,dr&&dr.id].filter(q=>q!==null),
  sync=e=>{const on=new Set([...e.touches].map(t=>'t'+t.identifier));for(const q of held())if(typeof q==='string'&&!on.has(q))off({pointerId:q});for(const q of lost)if(!on.has(q))lost.delete(q)};
- padHome=()=>{sx=sy=0;d.style.translate=''};
  letGo=()=>{for(const q of held()){if(typeof q==='string'&&!(dr&&dr.id===q))lost.add(q);off({pointerId:q})}P.clear();upd();tch.x=tch.ln=0;kickQ=0};
  if(TE){for(const t of['touchstart','touchend','touchcancel'])addEventListener(t,sync,{capture:true,passive:true});
   z.addEventListener('touchstart',e=>{e.preventDefault();for(const t of e.changedTouches){const q=fk(t);off(q);lost.delete(q.pointerId);down(q)}},{passive:false});
@@ -1660,7 +1658,7 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=pa
     if(half){if(f<40){half=0;capF=1}else if(f>=54){if((hW-=fAcc)<0){half=0;hN++;qW=1}}}
     else if(all&&f>27&&trF&&f<trF*1.08&&trQ>=0&&ql>=trQ+2){capF=1;qGo(trQ)}
     else if(f<54){if(++oddF>2||f<46&&oddF>1){oddF=0;if(all){if(!trF){trF=f;trQ=ql}}else trF=0;if(ql<QL.length-1)qGo(ql+1);else if(!all||f<27){half=1;hW=12*2**hN}}}else{oddF=0;trF=0}fAcc=fN=fShort=0}}else fAcc=fN=fShort=0}
-function qGo(i){setQ(i);qW=2;if(isTouch)try{localStorage.setItem(QK,JSON.stringify({l:i,t:Date.now()}))}catch{}}
+function qGo(i){setQ(i);qW=2;if(isTouch)try{localStorage.setItem(QK,JSON.stringify({l:i,t:Date.now(),v:VER}))}catch{}}
 
 /* ---------- full screen: iPhones only allow it from the Home Screen, other devices can switch right here ---------- */
 const isApp=()=>navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||!!document.fullscreenElement;
