@@ -208,7 +208,7 @@ let PR=Math.min(devicePixelRatio||1,isTouch?1.5:2);
 const DP=devicePixelRatio||1,QL=isTouch?[[1.5,4,1024],[1.25,2,1024],[1.05,2,1024],[.88,2,1024]]:[[2,4,3072],[1.6,4,2048],[1.25,4,2048],[1,2,1024],[.8,2,1024]];let ql=0,half=0;
 // resizing wipes the picture, so a new quality waits until right before the next frame is drawn: otherwise the screen flashes black
 let nq=-1;const setQ=i=>{nq=i},useQ=()=>{if(nq<0)return;ql=nq;nq=-1;PR=Math.min(DP,QL[ql][0]);size()};
-const VER='2027-01-02s';
+const VER='2027-01-02t';
 const QK='198mx-quality2';if(isTouch)try{const q=JSON.parse(localStorage.getItem(QK));if(q&&q.l>0){ql=Math.min(QL.length-1,q.v===VER&&Date.now()-q.t<36e5?q.l:q.l-1);PR=Math.min(DP,QL[ql][0])}}catch{}
 const cam=new T.PerspectiveCamera(65,1,.15,2600);
 function size(){R.setPixelRatio(PR);R.setSize(IW,IH,false);cam.aspect=IW/IH;cam.updateProjectionMatrix()}
@@ -533,12 +533,12 @@ rl.forEach((o,q)=>{o.y+=o.s*.12;const v=.8+rr()*.35;o.c=new T.Color(i?'#a8a598':
     scatter(sc,cg,new T.MeshStandardMaterial({color:'#6f8550',vertexColors:true,roughness:.85,side:T.DoubleSide}),l,{cast:1})}
   /* course dressing */
   const at=(j,o)=>{j=((Math.round(j)%k.n)+k.n)%k.n;return{x:k.x[j]+k.tz[j]*o,z:k.z[j]-k.tx[j]*o,a:Math.atan2(k.tx[j],k.tz[j]),j}};world.at=at;
-  const tb=[];for(let j=0;j<k.n;j+=t.arena?3.4:5){const J0=j|0,jump=k.fe[J0]>.3||k.fe[(J0+8)%k.n]>.3,c=k.k[J0];for(const sd of[-1,1]){if(!(t.arena||jump||(Math.abs(c)>.03&&sd===Math.sign(c))))continue;const q=at(j,sd*(hw+.9));if(!free(q.x,q.z,hw+.4))continue;tb.push({x:q.x,z:q.z,y:world.h(q.x,q.z)+.28,r:q.a,c:(tb.length%3)?'#f4f2ea':t.arena?'#e8401c':'#ff7a12'})}}
+  const tb=[];for(let j=0;j<k.n;j+=t.arena?3.4:5){const J0=j|0,jump=k.fe[J0]>.3||k.fe[(J0+8)%k.n]>.3,c=k.k[J0];for(const sd of[-1,1]){if(!(t.arena||jump||(Math.abs(c)>.03&&sd===Math.sign(c))))continue;const q=at(j,sd*(hw+.9));if(!free(q.x,q.z,hw+.4))continue;const sn=Math.sin(q.a),cs=Math.cos(q.a),hh=(u,v)=>world.h(q.x+cs*u+sn*v,q.z-sn*u+cs*v),F=tv.set(sn*1.1,hh(0,.55)-hh(0,-.55),cs*1.1).normalize().clone(),S=tv.set(cs*.44,hh(.22,0)-hh(-.22,0),-sn*.44).normalize().clone(),U=new T.Vector3().crossVectors(F,S).normalize();S.crossVectors(U,F);/* lying on the slope, not level above it */tb.push({x:q.x,z:q.z,y:(hh(0,.5)+hh(0,-.5)+hh(0,0))/3+.24,r:q.a,q:new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(S,U,F)),c:(tb.length%3)?'#f4f2ea':t.arena?'#e8401c':'#ff7a12'})}}
   const bg=new T.BoxGeometry(.5,.5,1.25,6,6,8);{const p=bg.attributes.position,a=bg.attributes.normal;for(let j=0;j<p.count;j++){const X=p.getX(j),Y=p.getY(j),Z=p.getZ(j),r=.075;tv.set(clamp(X,r-.25,.25-r),clamp(Y,r-.25,.25-r),clamp(Z,r-.625,.625-r));tv2.set(X,Y,Z).sub(tv).normalize();tv.addScaledVector(tv2,r);p.setXYZ(j,tv.x,tv.y,tv.z);a.setXYZ(j,tv2.x,tv2.y,tv2.z)}for(let j=0;j<p.count;j++){const y=p.getY(j),f=y>0?.78:1;p.setXYZ(j,p.getX(j)*f,y,p.getZ(j)*(y>0?.9:1))}}
   const bt0=ctex(256,128,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.strokeStyle='#bbb';c.lineWidth=8;c.strokeRect(4,4,w-8,h-8);c.fillStyle='#14120f';c.font='italic 900 78px '+FT;c.textAlign='center';c.textBaseline='middle';c.fillText('198MX',w/2,h/2+6,210)});scatter(sc,bg,new T.MeshStandardMaterial({map:bt0,roughness:.8}),tb,{cast:1,recv:1,color:1,far:new T.BoxGeometry(.44,.5,1.18)});world.tb=tb;
   {/* banners: strips of fence following the track */
-    const pos=[],uv=[],id=[];let ad=0;for(let j=6;j<k.n-10;j+=14){if(rr()<(t.arena?.1:.45))continue;for(const sd of[-1,1]){if(rr()<.5)continue;const o=sd*(hw+(t.arena?2.1:5.2));let ok=1;for(let u=0;u<=10;u+=2){const q=at(j+u,o);if(!free(q.x,q.z,hw+(t.arena?1.6:3.6)))ok=0}if(!ok)continue;ad=(ad+1)%6;for(let u=0;u<=10;u+=2){const q=at(j+u,o),y=world.h(q.x,q.z),b=pos.length/3;pos.push(q.x,y+.12,q.z,q.x,y+1.1,q.z);const U=sd>0?u/10:1-u/10,vv=1-(ad+1)/6;uv.push(U*.98,vv+.004,U*.98,vv+.163);if(u)id.push(b-2,b-1,b,b,b-1,b+1)}}}
-    const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(id);g.computeVertexNormals();const m=new T.Mesh(g,new T.MeshStandardMaterial({map:adT,side:T.DoubleSide,roughness:.8}));m.castShadow=true;sc.add(m)}
+    const pos=[],uv=[],id=[];let ad=0;for(let j=6;j<k.n-10;j+=14){if(rr()<(t.arena?.1:.45))continue;for(const sd of[-1,1]){if(rr()<.5)continue;const o=sd*(hw+(t.arena?2.1:5.2));let ok=1;for(let u=0;u<=10;u+=2){const q=at(j+u,o);if(!free(q.x,q.z,hw+(t.arena?1.6:3.6)))ok=0}if(!ok)continue;ad=(ad+1)%6;for(let u=0;u<=10;u+=2){const q=at(j+u,o),y=world.h(q.x,q.z),b=pos.length/3;pos.push(q.x,y+.12,q.z,q.x,y+1.1,q.z);const U=sd>0?u/10:1-u/10,vv=1-(ad+1)/6;uv.push(U*.98,vv+.004,U*.98,vv+.163);if(u)sd>0?id.push(b-2,b,b-1,b,b+1,b-1):id.push(b-2,b-1,b,b,b-1,b+1)}}}
+    const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(id);g.computeVertexNormals();const m=new T.Mesh(g,BNM);m.castShadow=true;sc.add(m)}
   {/* fans */
     const l=[];
     if(!t.arena)for(let j=0;j<k.n;j+=1){if(noise(j/26,4)<.56&&Math.abs(j-k.s0)>40)continue;for(const sd of[-1,1]){if(rr()<.45)continue;const q=at(j,sd*(hw+6.6+rr()*3.4));if(!free(q.x,q.z,hw+5.6))continue;l.push({x:q.x,z:q.z,y:world.h(q.x,q.z),r:q.a-sd*1.57+(rr()-.5)*.8,s:.9+rr()*.16})}}
@@ -914,6 +914,8 @@ const ridF=()=>Promise.all([binF('rider'),...['gear_n','gear_ao'].map((n,_,l,k=0
     if(!sl)g.uv1=ba(ar('c_v'),1/65535,2);else{const q=new Float32Array(sl.length*2);sl.forEach((v,i)=>q.set(RO[H.slots[v]],i*2));g.rm=ba(q,0,2)}
     R.S[k]={g,i:new T.BufferAttribute(ar(k+'_i'),1),a:ar(k+'_a'),sl}}
   RM=R}).catch(e=>{console.warn('rider model',e);RMR=null});let RMR=ridF();
+// banners: the front faces the track, the back has the words the right way round too
+const BNM=new T.MeshStandardMaterial({map:adT,side:T.DoubleSide,roughness:.8});BNM.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','diffuseColor*=texture2D(map,gl_FrontFacing?vMapUv:vec2(.98-vMapUv.x,vMapUv.y));')};BNM.customProgramCacheKey=()=>'bn';
 // painted helmet: shell on the top half, peak bottom right, plain white elsewhere
 function helmTex(c,P){const h=c.helmet,A0=c.accent===h?(c.jersey===h?'#17171a':c.jersey):c.accent,bk='#15151a',lt=lum(h)>.6?'#17171a':'#f4f4f2';return ctex(P,P,(g,W0)=>{const k=P/512,pl=(col,a)=>{g.fillStyle=col;g.beginPath();a.forEach((p,i)=>i%2||g.lineTo(p*k,a[i+1]*k));g.fill()};g.fillStyle='#fff';g.fillRect(0,0,W0,W0);g.fillStyle=h;g.fillRect(0,0,W0,256*k);
   // y runs from the crown (0) to the chin (256); x 256 is the front, 128 and 384 the sides
@@ -1232,7 +1234,7 @@ function mark(ax,az,bx,bz,q){const d=Math.hypot(bx-ax,bz-az)||1,nx=(bz-az)/d,nz=
 function tuff(dt){for(const o of W.tb){if(!o.v){for(const b of bikes)if(!b.crash&&Math.abs(b.x-o.x)<.75&&Math.abs(b.z-o.z)<.75&&b.y-o.y<.5){o.v=[b.vx*.7+(Math.random()-.5)*3,3.5+Math.random()*2,b.vz*.7+(Math.random()-.5)*3];o.e=new T.Euler(0,o.r,0);o.w=2.2;o.hm=[o.x,o.y,o.z];b.vx*=.94;b.vz*=.94;if(b.isMe)snd.thud(.25);break}}
   else{o.w-=dt;if(o.w>0){o.v[1]-=G*dt;o.x+=o.v[0]*dt;o.y+=o.v[1]*dt;o.z+=o.v[2]*dt;const g=W.h(o.x,o.z)+.24;if(o.y<g){o.y=g;o.v[1]=Math.abs(o.v[1])*.3;o.v[0]*=.7;o.v[2]*=.7}const k=ss(1,0,o.w);o.e.x=lerp(o.e.x+o.v[2]*dt*.8,Math.round(o.e.x/Math.PI*2)*Math.PI/2,k);o.e.z=lerp(o.e.z-o.v[0]*dt*.8,Math.round(o.e.z/Math.PI*2)*Math.PI/2,k);if(k>.3)o.y=lerp(o.y,g,.3)}
    else if(o.w<-4&&!bikes.some(b=>Math.hypot(b.x-o.hm[0],b.z-o.hm[2])<14)){[o.x,o.y,o.z]=o.hm;o.v=null;o.e.set(0,o.r,0)}else continue;
-   M4.compose(tv.set(o.x,o.y,o.z),Q.setFromEuler(o.e),tv2.set(1,1,1));if(o.lod){M4.toArray(o.lod.m,o.ii*16);o.lod.x=1e9}else{o.im.setMatrixAt(o.ii,M4);o.im.instanceMatrix.needsUpdate=true}}}}
+   M4.compose(tv.set(o.x,o.y,o.z),o.v?Q.setFromEuler(o.e):Q.copy(o.q),tv2.set(1,1,1));if(o.lod){M4.toArray(o.lod.m,o.ii*16);o.lod.x=1e9}else{o.im.setMatrixAt(o.ii,M4);o.im.instanceMatrix.needsUpdate=true}}}}
 
 /* ---------- sound ---------- */
 const snd=(()=>{let A,mg,eb,nb,cr;const ok=()=>A&&A.state==='running';
@@ -1648,7 +1650,7 @@ function render(dt){TU.value+=dt;for(const b of bikes){draw(b,dt);if(b.tag){b.ta
   {const u=FX.fin.uniforms,sp=state==='race'&&me?clamp((Math.hypot(me.vx,me.vz)-13)/14):0;u.sp.value=sp;u.ex.value=W.t.arena?1.25:1.15}
   FX.draw(W.scene,cam)}
 // browsers report each frame a little early or late. Even steps, with the difference paid back slowly, look smoother
-let odd=0,rdt=0,pA=1/60,pE=0,fShort=0,oddF=0,trF=0,trQ=-1,capF=0,qW=0,hW=0,hN=0,fps=0,jsT=0;
+let odd=0,rdt=0,pA=1/60,pE=0,fShort=0,oddF=0,trF=0,trQ=-1,capF=0,qW=0,upA=0,upN=30,upW=0,hW=0,hN=0,fps=0,jsT=0;
 function pace(d){if(Math.abs(d-pA)>pA*.35){pA+=(d-pA)*.2;pE=0;return d}pA+=(d-pA)*.06;pE+=d-pA;const c=clamp(pE*.1,-pA*.1,pA*.1);pE-=c;return pA+c}
 function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=pace(clamp(raw,.001,.05));last=now;if(state!=='load')snd.rock(state==='menu'||state==='build');if(!W||!me||state==='load')return;
   {const t=touchOn&&IW<600&&IH>IW&&(state==='race'||state==='count');if($('turn').hidden===t)$('turn').hidden=!t;if(t){snd.quiet();return}}
@@ -1660,7 +1662,11 @@ function frame(now){requestAnimationFrame(frame);const raw=(now-last)/1000,dt=pa
   // keep it smooth: go down a step when it stays under 60, then give the change two seconds to work before judging again. If every frame is late, it may be the
   // screen itself that runs at 30 (low power mode): when two smaller steps change nothing, go back to the better picture and leave it.
   // The even 30 after the last step is not for good: try 60 again after a while, and wait longer after each time it fails
+  // And a slow patch (a hot phone, something else running) isn't for good either: after a while of steady 60 try the next sharper step. If that is too much, go
+  // straight back and wait longer before the next try
   if(document.hasFocus()&&raw<.25&&state==='race'&&!capF){if(qW>0)qW-=raw;else{fAcc+=raw;fN++;if(raw<.025)fShort++}if(fAcc>1){const f=fps=fN/fAcc,all=fShort<=fN*.06;
+    if(upW>0&&!half){upW-=fAcc;if(f<54){upW=0;upN=Math.min(300,upN*2.5);upA=0;oddF=0;qGo(Math.min(ql+1,QL.length-1));fAcc=fN=fShort=0;return}}
+    if(f>=57&&!half&&ql>0){if((upA+=fAcc)>=upN){upA=0;upW=10;oddF=0;trF=0;qGo(ql-1)}}else if(f<54)upA=0;
     if(half){if(f<40){half=0;capF=1}else if(f>=54){if((hW-=fAcc)<0){half=0;hN++;qW=1}}}
     else if(all&&f>27&&trF&&f<trF*1.08&&trQ>=0&&ql>=trQ+2){capF=1;qGo(trQ)}
     else if(f<54){if(++oddF>2||f<46&&oddF>1){oddF=0;if(all){if(!trF){trF=f;trQ=ql}}else trF=0;if(ql<QL.length-1)qGo(ql+1);else if(!all||f<27){half=1;hW=12*2**hN}}}else{oddF=0;trF=0}fAcc=fN=fShort=0}}else fAcc=fN=fShort=0}
