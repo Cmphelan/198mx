@@ -20,6 +20,8 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Lean forward | Up | Stick up | Stick or pad up |
 | Preload for the big jumps | Hold Down before the ramp, then let go on the face. Pressing Up there jumps higher | Same on the stick | Same on the stick |
 | Speed on the jumps | Every jump has a right speed. Too slow lands short, too fast lands past the downslope and costs you some speed | Same | Same |
+| Big whip | Left or Right as you leave the ramp, hold it | Stick sideways as you leave the ramp, hold it | Same on the stick |
+| Turndown (flat sideways) | Left or Right once you are in the air, hold it | Stick sideways once you are in the air, hold it | Same on the stick |
 | Backflip | Down in the air | Stick down in the air | Down in the air |
 | Trick | F and an arrow in the air, let go before you land | Kick and the stick | X and the stick |
 | Kick a rider next to you | F | Kick | X |
