@@ -230,7 +230,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-02e';
+const VER='2027-01-02f';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -919,6 +919,9 @@ const ratio=(b,q)=>{const x=Math.hypot(b.vx,b.vz)/(b.vk||1)/q.vr;return b.isMe&&
 function aim(b,q){if(q.nm==='rh')return aimR(b,q);const x=ratio(b,q)-(b.pop>=.45||b.big?0:.06),D=q.L-q.clr,sw=q.clr+D*.35;let u=x>1?sw+(x-1)/.11*(q.L-.5-sw):sw-(1-x)/.09*(sw-q.clr);
   if(b.big&&b.pop<.45)u=q.clr-1.4-Math.max(0,1-x)*14;u=clamp(u,Math.max(q.lip+4,q.clr-8),q.L+2.5);b.tu=u;
   let a=.5,c=13;for(let n=0;n<12;n++){const m=(a+c)/2;if(landAt(b,q,m)<u)a=m;else c=m}b.vy=(a+c)/2}
+// too slow to clear it: still a little hop, the highest one that comes down on the back of the bump and not on the face of the next
+const hopV=v=>lerp(1.6,3,ss(4,14,v));
+function hop(b,q){const k=W.k,sp=Math.hypot(b.vx,b.vz),mx=hopV(sp),mn=lerp(.9,-1.6,ss(9,13,sp));carry(b,Math.max(b.vk,.92));let bv=mn,bc=9;for(let v=mn;v<=mx;v+=.15){const s=q.id+landAt(b,q,v),d=Math.max(k.featAt(s+1.2),k.featAt(s+2.6))-k.featAt(s-.3),c=Math.max(0,d)*9-v*.25;if(c<bc){bc=c;bv=v}}b.vy=bv}
 // rhythm sections: the bike settles onto the nearest back side, so they flow without a preload and a preload carries you further
 function aimR(b,q){const k=W.k,x=ratio(b,q);const top=b.pop>.45?13:10,v0=clamp(b.vy*(1.15+Math.max(0,x-1.05)),1,top);let best=b.vy,bc=1e9,bd=0;
   for(let v=b.pop<.45&&x<1.08?-2.6:.8;v<=(x<.85?2:top);v+=.3){const s=q.id+landAt(b,q,v),h=k.featAt(s),d=k.featAt(s+.7)-k.featAt(s-.7),c=5*Math.max(0,d)+2*Math.max(0,k.featAt(s+2)-h)-2*Math.min(.5,Math.max(0,-d))+Math.abs(v-v0)*.16;if(c<bc){bc=c;best=v;bd=d}}b.vy=bd>.12&&b.pop<.45&&x<1.08?-2.6:best}
@@ -1000,13 +1003,13 @@ function step(b,dt){
   if(w.t.arena){const r=Math.pow(Math.abs(b.x)/103,4.7)+Math.pow(Math.abs(b.z)/67,4.7);if(r>1){b.x=ox;b.z=oz;b.vx*=-.3;b.vz*=-.3}}
   const s2=Math.sin(b.yaw),c2=Math.cos(b.yaw),hf=w.h(b.x+s2*.7,b.z+c2*.7),hr=w.h(b.x-s2*.7,b.z-c2*.7),hc=w.h(b.x,b.z),gc=Math.max((hf+hr)/2,hc-.04),gp=(hf-hr)/1.4;
   b.sl=Math.atan((w.h(b.x+c2*.45,b.z-s2*.45)-w.h(b.x-c2*.45,b.z+s2*.45))/.9);
-  const v2=b.vx*s2+b.vz*c2,gv=gp*v2;b.gp=gp;b.vy-=G*dt;if(b.gnd&&b.y-gc<.22&&b.vy-gv<2.2&&!b.pop)b.vy-=16*dt;b.y+=b.vy*dt;
+  const v2=b.vx*s2+b.vz*c2,gv=gp*v2;b.gp=gp;b.vy-=G*dt;/* at the top of a jump the bike always leaves the ground, however slow it is. Fast ones (over 30 mph) do so by themselves */const cr=b.gnd&&v2>3&&b.gT>.15&&(q=>q&&(v2<13.5||q.nm!=='rh')&&b.tkN!==q.id&&q.u>=q.lip+.3&&q.u<q.lip+2.4)(k.feat(b.idx));if(b.gnd&&!cr&&b.y-gc<.22&&b.vy-gv<2.2&&!b.pop)b.vy-=16*dt;b.y+=b.vy*dt;if(b.gnd)b.gT=(b.gT||0)+dt;else b.gT=0;
   // after a short landing the bike has used up its bounce: it stays down and rolls over the rest of the jump
-  if(b.csd>0){b.csd-=dt;if(b.gnd&&b.y-gc<.7){b.y=gc;b.vy=Math.min(b.vy,gv)}}
+  if(b.csd>0){b.csd-=dt;if(b.gnd&&!cr&&b.y-gc<.7){b.y=gc;b.vy=Math.min(b.vy,gv)}}
   if(b.y<=gc+.004){const im=gv-b.vy;
     if(!b.gnd&&b.air>.12)land(b,im,Math.atan(gp),v2);
     b.y=gc;if(b.vy<gv)b.vy=gv;if(im>1.2)b.cv-=Math.min(im,12)*.22;b.gnd=1;b.air=0}
-  else if(b.y-gc>.16){if(b.gnd){b.gnd=0;b.air=0;b.lL=1;b.whv=b.rlv=0;b.vy/=b.vk||1;carry(b,1);b.vy=softV(b.vy);{const q=k.feat(b.idx),lp=q&&q.u>q.lip*.55&&q.u<q.lip+5;b.tk=lp?q:null;b.pop=0;if((!b.isMe||auto)&&lp)b.boost=Math.random()<[.7,.85,.95][S.diff]?.9:0;b.v0=b.vy;if(b.boost&&(lp||!q||q.u>q.lip)){popUp(b,b.boost);b.boost=b.pre=0}b.tu=0;b.big=lp&&(q.nm==='big'||q.nm==='trip'||q.nm==='dbl')&&b.tkN!==q.id;if(b.big||lp&&q.nm!=='rh'&&b.tkN!==q.id)aim(b,q);if(lp&&Math.hypot(b.vx,b.vz)>7)flight(b,q);b.tkN=q?q.id:null}b.pitch+=b.wh;b.wh=b.wv=0;whEnd(b);b.air0=b.y;b.maxh=0;if(!b.tk)b.pre=0;b.flip=0;b.trs={};b.trT=0;if(I.act){b.aL=1}b.sx=b.x;b.sz=b.z;b.maxW=0}b.maxh=Math.max(b.maxh,b.y-hc);b.maxW=Math.max(b.maxW||0,Math.abs(b.whip))}
+  else if(b.y-gc>(cr?.02:.16)||cr&&k.feat(b.idx).u>k.feat(b.idx).lip+.6){if(b.gnd){b.gnd=0;b.air=0;b.lL=1;b.whv=b.rlv=0;b.vy/=b.vk||1;carry(b,1);b.vy=softV(b.vy);{const q=k.feat(b.idx),lp=q&&q.u>q.lip*.55&&q.u<q.lip+5;b.tk=lp?q:null;b.pop=0;if((!b.isMe||auto)&&lp)b.boost=Math.random()<[.7,.85,.95][S.diff]?.9:0;b.v0=b.vy;if(b.boost&&(lp||!q||q.u>q.lip)){popUp(b,b.boost);b.boost=b.pre=0}b.tu=0;b.big=lp&&(q.nm==='big'||q.nm==='trip'||q.nm==='dbl')&&b.tkN!==q.id;if(b.big||lp&&q.nm!=='rh'&&b.tkN!==q.id)aim(b,q);if(lp&&Math.hypot(b.vx,b.vz)>7)flight(b,q);if(lp&&b.pop<.45&&(v2<13.5||q.nm!=='rh')&&b.vy<hopV(v2))hop(b,q);b.tkN=q?q.id:null}b.pitch+=b.wh;b.wh=b.wv=0;whEnd(b);b.air0=b.y;b.maxh=0;if(!b.tk)b.pre=0;b.flip=0;b.trs={};b.trT=0;if(I.act){b.aL=1}b.sx=b.x;b.sz=b.z;b.maxW=0}b.maxh=Math.max(b.maxh,b.y-hc);b.maxW=Math.max(b.maxW||0,Math.abs(b.whip))}
   // suspension
   b.cv+=(-b.comp*190-b.cv*(b.csd>0?25:15))*dt;b.comp=clamp(b.comp+b.cv*dt,-.2,.1);b.ab=damp(b.ab,b.gnd?0:1,12,dt);b.spin+=(b.gnd?v2/.34:(I.gas?40:v2/.34))*dt;b.spf=(b.spf||0)+v2/.35*dt;
   // where on the lap
