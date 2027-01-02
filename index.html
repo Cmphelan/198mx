@@ -230,7 +230,7 @@ const ADS=[['198MX','#ff7a12','#14120f'],['KNOBBY TIRE CO','#14120f','#fff'],['H
 const adT=ctex(1024,768,(c,w,h)=>{ADS.forEach(([t,b,f],i)=>{const y=i*128;c.fillStyle=b;c.fillRect(0,y,w,128);c.fillStyle=f;c.font='italic 900 92px "Barlow Condensed","Arial Narrow",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,w/4,y+68,440);c.fillText(t,w*3/4,y+68,440)})},true);
 
 /* ---------- photo textures (tex/), all evened out to the same brightness so the track colours tint them ---------- */
-const VER='2027-01-01z';
+const VER='2027-01-02a';
 const pic=(n,t)=>{const im=new Image;im.src='model/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})};
 const TX={},TXR=Promise.all(['sand','sand_n','soil','soil_n','mud','mud_n','rock','rock_n','cliff','cliff_n','moss','bark','sky'].map(n=>{const nm=n.endsWith('_n'),t=TX[n]=new T.Texture(cv(2,2,c=>{c.fillStyle=nm?'#8080ff':n==='sky'?'#6f93b8':'#898989';c.fillRect(0,0,2,2)}));t.wrapS=t.wrapT=T.RepeatWrapping;if(n==='sky'){t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.minFilter=T.LinearFilter}if(!nm)t.colorSpace=T.SRGBColorSpace;t.anisotropy=isTouch?4:8;t.needsUpdate=true;const im=new Image;im.src='tex/'+n+'.webp';return im.decode().then(()=>{t.dispose();t.image=im;t.needsUpdate=true}).catch(()=>{})}));
 // rock look for anything: the photo is projected from three sides
@@ -1264,7 +1264,7 @@ async function load(i,msg){state='load';$('load').hidden=false;$('loadMsg').text
 function showBike(){clearBikes();me=mkRacer(S.veh,myStyle(),S.name,true);bikes=[me];gateDown=true;const q=W.k.s0+14;place(me,q,0);me.sitB=.0}
 async function toMenu(){save();tut=null;$('tut').hidden=true;snd.quiet();series=null;$('hud').hidden=$('touch').hidden=$('top').hidden=$('sheet').hidden=true;await load(S.trk);showBike();mode='free';$('menu').hidden=false;state='menu';$('load').hidden=true;ui();checkUpd()}
 async function start(md,trk){const vs=md==='vs'&&net?net:null;if(md==='vs')md='race';if(md==='ghost')md='race';else ghR=null;tut=null;$('tut').hidden=true;document.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));document.body.classList.toggle('trn',md==='tut');mode=md==='series'?'race':md==='tut'?'free':md;if(md==='tut')trk=3;await load(trk);W.t.laps=md==='tut'?99:vs&&!vs.host?vs.laps:ghR?1:S.laps;clearBikes();$('menu').hidden=$('sheet').hidden=true;
-  const nr=vs?GRID-vs.hs.length:mode==='free'?0:ghR?5:7,sk=[.8,.91,.99][S.diff],al=[];
+  const nr=vs?GRID-vs.hs.length:mode==='free'?0:ghR?gBots():7,sk=[.8,.91,.99][S.diff],al=[];
   for(let i=0;i<nr;i++){const r=RIV[i],b=mkRacer((vs?vs.atv:S.veh==='atv')?'atv':i%2?'b450':'b250',r,r.name,false);b.base=sk*(1-.018*i+(i===0?.012:0));b.skill=b.base;al.push(b)}
   me=mkRacer(S.veh,myStyle(),S.name||'Player 1',true);if(vs){vs.hs.forEach((h,k)=>{if(k===vs.my){al.push(me);return}const o=mkRacer(h.veh,h.st,h.name,false);o.hum=1;o.pid=h.pid;o.tag=tagFor(h.name);W.scene.add(o.tag);al.push(o)});vs.sT=0;for(const b of al)b.rem=b!==me&&(!vs.host||!!b.hum)}else al.splice(nr?4:0,0,me);if(ghR){rT=0;for(const g of ghR.l){const o=mkRacer(g.veh,g.st,g.name,false);o.gh=g;o.rem=1;o.tag=tagFor(g.me?'Your best':g.name);W.scene.add(o.tag);ghLook(o);al.push(o)}rec={d:new DataView(new ArrayBuffer(GS*GMAX)),n:0,t:0,p:null}}else rec=null;bikes=al;
   bikes.forEach((b,i)=>{if(vs){const H=vs.hs.length,k=i-nr;i=k>=0?SLOT[k]:SLOT.slice(H).sort((a,b)=>a-b)[i]}place(b,W.k.s0-2.4,nr?(i-((ghR?nr+1:al.length)-1)/2)*Math.min(1.5,(W.hw*2-1.5)/7.5):0);b.prog=-3;if(b.gh)ghPlay(b,0);b.lane=b.laneG=b.lat});
@@ -1457,13 +1457,17 @@ async function lbSend(w){const key=gKey(w),o=GB[key];if(!lbOn()||!o||o.sent===S.
 /* the multiplayer screens */
 function mpHome(){if(inTab){needApp();return}if(net){mpLobby();return}sheet(`<h2>Multiplayer</h2><div class="two"><button id="mL"><b>Race live</b><span>Everyone rides at the same time, up to ${MAXP} people</span></button><button id="mG"><b>Race ghosts</b><span>A new track every week. Chase your friends' best laps any time, even when they are offline</span></button></div><button class="lnk" id="a3">Back</button>`);$('mL').onclick=()=>mpLobby();$('mG').onclick=()=>{mpBye();ghHome()};$('a3').onclick=()=>{$('sheet').hidden=true}}
 let ghSel=null,ghB=null,ghN=0;
+// how many bots ride along in a ghost race
+const GBN=[0,1,3,5,7],gBots=()=>GBN.includes(S.gbots)?S.gbots:5;
 async function ghHome(msg,w=wkNow()){if(LB.url&&!S.in){ghGate(msg);return}const now=w===wkNow(),q=++ghN;await wkLoad();if(!WEEKS.length){sheet('<h2>Weekly race</h2><p>Could not load this week\'s track. Check your internet and try again.</p><div class="acts"><button id="a3">Back</button></div>');$('a3').onclick=mpHome;return}if(q!==ghN)return;const tr=mkWeek(w);for(const k in GB)if(+k.split('-')[1]<wkNow()-1)delete GB[k];
   const show=(B,load)=>{const pick=new Set(now&&ghSel||[]),win=!now&&B?.rows[0],row=(r,k)=>`<tr ${now?`data-gh="${esc(r.id)}"`:''} class="${r.me?'u':''}"><td>${k+1}</td><td>${esc(r.name)}${r.me?' (you)':''}</td><td>${fmt(r.t)}</td><td>${pick.has(r.id)?'Racing':''}</td></tr>`;
     sheet(`<h2>${now?'Weekly race':'Last week'}</h2>${msg?`<p class="mpN">${esc(msg)}</p>`:''}<div class="tpick"><div class="wkM">${thumb(tr)}</div><div class="wkN"><b>${esc(tr.name)}</b><span>${now?wkLeft():win?esc(win.name)+' won the week':'Final results'}</span></div>${now&&w<=W0?'':`<button id="gX">${now?'Last week':'This week'}</button>`}</div>
+    ${now?`<div class="opt"><b>Bots</b><div class="seg">${GBN.map(n=>`<button data-gb="${n}" class="${n===gBots()?'on':''}">${n}</button>`).join('')}</div></div>`:''}
     ${load?'<p>Loading times...</p>':B.rows.length?`<table id="mpT"><tr class="th"><td></td><td></td><td>One lap</td><td></td></tr>${B.rows.map(row).join('')}</table>${now?'<p>Tap a rider to race that ghost, up to three.</p>':''}`:`<p>${now?'No times yet this week. Ride one lap to set the first one.':'Nobody rode last week.'}</p>`}
     ${B?.off===2?'<p class="mpN">Could not reach the leaderboard. Your own times still work.</p>':''}
     <div class="acts stk">${now?`<button id="a1">${pick.size?'Race':'Ride a lap'}</button>`:''}${LB.url?`<button id="a4">${S.in==='boss'?'Riders':'Leave'}</button>`:''}<button id="a3">Back</button></div>`);
     if($('gX'))$('gX').onclick=()=>ghHome('',now?w-1:wkNow());$('a3').onclick=()=>{ghN++;mpHome();ui()};
+    for(const e of $('sheet').querySelectorAll('[data-gb]'))e.onclick=()=>{S.gbots=+e.dataset.gb;save();show(B,load)};
     for(const e of $('sheet').querySelectorAll('[data-gh]'))e.onclick=()=>{const d=e.dataset.gh;if(pick.has(d))pick.delete(d);else{if(pick.size>2)pick.delete([...pick][0]);pick.add(d)}ghSel=[...pick];show(B)};
     if(now)$('a1').onclick=()=>{if(w!==wkNow()){ghSel=null;ghHome('A new week has started.');return}snd.init();softFull();ghStart(w,load?[]:B.rows.filter(r=>pick.has(r.id)))};if($('a4'))$('a4').onclick=()=>S.in==='boss'?ghBoss():ghLeave()};
   show(null,1);await lbSend(w);const B=ghB=await board(w);if(q!==ghN||state!=='menu'||$('sheet').hidden)return;if(B.out){ghGate('You are not on the leaderboard any more.');return}
