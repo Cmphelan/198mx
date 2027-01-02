@@ -93,9 +93,9 @@ begin
      or p_ghost is null or p_ghost !~ '^[A-Za-z0-9+/]+=*$' or pg_catalog.length(p_ghost) not between 1000 and 60000
      or p_veh is null or p_veh not in ('b250', 'b450', 'atv') or p_style is null or pg_catalog.jsonb_typeof(p_style) <> 'object' or pg_catalog.length(p_style::text) > 600
   then raise exception 'bad'; end if;
-  -- a rider has no use for more than a few tracks at once; old weeks go away after half a year
-  delete from mx.lap where at < pg_catalog.now() - interval '26 weeks';
-  if (select pg_catalog.count(*) from mx.lap where id = p_id) >= 80 and not exists (select 1 from mx.lap where id = p_id and trk = p_trk) then raise exception 'bad'; end if;
+  -- a rider has no use for more than a few tracks at once; only this week and last week are kept
+  delete from mx.lap where at < pg_catalog.now() - interval '15 days';
+  if (select pg_catalog.count(*) from mx.lap where id = p_id) >= 40 and not exists (select 1 from mx.lap where id = p_id and trk = p_trk) then raise exception 'bad'; end if;
   update mx.rider set name = mx.clean(p_name) where id = p_id;
   insert into mx.lap as l (id, trk, ms, veh, style, ghost) values (p_id, p_trk, p_ms, p_veh, p_style, p_ghost)
   on conflict (trk, id) do update set ms = excluded.ms, veh = excluded.veh, style = excluded.style, ghost = excluded.ghost, at = pg_catalog.now()

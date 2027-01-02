@@ -43,7 +43,7 @@ There are two brand new tracks every week, one motocross and one supercross, the
 
 Race ghosts opens with a code that the owner of this game gives to people they know. Everyone who is in shares one leaderboard, which shows each rider's best lap for the week, and you can race up to three ghosts at once, whether or not those friends are online.
 
-Rider names, bike colours, lap times and recorded laps are stored in an online database (Supabase). There is no account, email or password, and the code is checked by the database, not by the page. Use a nickname. **Leave** deletes everything of yours. Only the owner can remove people or change the code. Lap times older than half a year are deleted.
+Rider names, bike colours, lap times and recorded laps are stored in an online database (Supabase). There is no account, email or password, and the code is checked by the database, not by the page. Use a nickname. **Leave** deletes everything of yours. Only the owner can remove people or change the code. Only this week's and last week's lap times are kept.
 
 To run a leaderboard of your own, make a Supabase project, put an entry code in `server/leaderboard.sql`, run it there, and put the project's address and publishable key in `LB` in `index.html`. The result of the script shows an owner code. Type that one in the game to become the owner.
 
