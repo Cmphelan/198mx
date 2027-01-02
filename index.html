@@ -207,7 +207,7 @@ let PR=Math.min(devicePixelRatio||1,isTouch?1.5:2);
 const DP=devicePixelRatio||1,QL=isTouch?[[1.5,4,1024],[1.25,2,1024],[1.05,2,1024],[.88,2,1024]]:[[2,4,3072],[1.6,4,2048],[1.25,4,2048],[1,2,1024],[.8,2,1024]];let ql=0,half=0;
 // resizing wipes the picture, so a new quality waits until right before the next frame is drawn: otherwise the screen flashes black
 let nq=-1;const setQ=i=>{nq=i},useQ=()=>{if(nq<0)return;ql=nq;nq=-1;PR=Math.min(DP,QL[ql][0]);size()};
-const QK='198mx-quality';if(isTouch)try{const q=JSON.parse(localStorage.getItem(QK));if(q&&q.l>0){ql=Math.min(QL.length-1,Date.now()-q.t<432e5?q.l:q.l-1);PR=Math.min(DP,QL[ql][0])}}catch{}
+const QK='198mx-quality2';if(isTouch)try{const q=JSON.parse(localStorage.getItem(QK));if(q&&q.l>0){ql=Math.min(QL.length-1,Date.now()-q.t<432e5?q.l:q.l-1);PR=Math.min(DP,QL[ql][0])}}catch{}
 const cam=new T.PerspectiveCamera(65,1,.15,2600);
 function size(){R.setPixelRatio(PR);R.setSize(IW,IH,false);cam.aspect=IW/IH;cam.updateProjectionMatrix()}
 addEventListener('resize',()=>{size();if(W&&me&&state==='pause')FX.draw(W.scene,cam)});size();
