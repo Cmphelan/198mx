@@ -18,11 +18,11 @@ An original 3D motocross racing game for the browser. Race dirt bikes or quads a
 | Power slide | Left or Right and Space at the same moment, hold both, then gas to drive out | Stick sideways and Brake together | Stick and left trigger together |
 | Lean back: wheelie (too long and you tip over) | Down | Stick down | Stick or pad down |
 | Lean forward | Up | Stick up | Stick or pad up |
-| Preload for the big jumps | Hold Down before the ramp, then let go on the face. Pressing Up there jumps higher | Same on the stick | Same on the stick |
+| Preload | Hold Down before a jump. The longer you hold, the bigger the jump. A green bar is a full preload | Same on the stick | Same on the stick |
 | Speed on the jumps | Every jump has a right speed. Too slow lands short, too fast lands past the downslope and costs you some speed | Same | Same |
 | Big whip | Left or Right as you leave the ramp, hold it | Stick sideways as you leave the ramp, hold it | Same on the stick |
 | Turndown (flat sideways) | Left or Right once you are in the air, hold it | Stick sideways once you are in the air, hold it | Same on the stick |
-| Backflip | Hold Down in the air, let go when level | Hold the stick down in the air, let go when level | Down in the air |
+| Backflip | In the air let go, hold Down again, let go when level | Hold the stick down in the air, let go when level | Down in the air |
 | Front flip | Hold Up in the air, let go when level | Hold the stick up in the air, let go when level | Up in the air |
 | Trick | F and an arrow in the air, let go before you land | Kick and the stick | X and the stick |
 | Kick a rider next to you | F | Kick | X |
